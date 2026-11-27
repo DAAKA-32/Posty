@@ -47,14 +47,16 @@ export default function GoogleButton({ onSuccess, onError, onStartAuth, label = 
   return (
     <button
       onClick={handleClick}
-      disabled={isLoading || needsConsent}
+      /* Stays clickable without consent: handleClick stops there and shows the
+         reminder. Disabling it looked broken and made that branch unreachable. */
+      disabled={isLoading}
       aria-busy={isLoading}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className="
-        group relative flex h-[clamp(40px,6.3dvh,52px)] w-full items-center justify-center gap-3
-        overflow-hidden rounded-xl
-        border border-gray-200/90 bg-white/90
+        group relative flex h-[clamp(44px,6.3dvh,50px)] w-full items-center justify-center gap-3
+        overflow-hidden !rounded-xl
+        border border-gray-200 bg-white
         px-4 text-[15px] font-medium text-gray-700
         shadow-[0_1px_2px_rgba(15,17,21,0.04)]
         transition-[background-color,border-color,box-shadow] duration-200

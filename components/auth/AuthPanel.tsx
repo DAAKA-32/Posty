@@ -116,7 +116,7 @@ const ArrowIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
  *
  * Design contract (shared by every field on this surface):
  *  - a real <label htmlFor> above the control (never placeholder-as-label)
- *  - 52px control height → comfortable one-handed tap target on mobile
+ *  - 44–50px control height → comfortable one-handed tap target on mobile
  *  - 16px text: below that, iOS Safari zooms the page on focus
  *  - focus = warm-orange border + 3px soft ring, no transform (transforms
  *    resample the text and read as jitter on the glass card)
@@ -138,11 +138,6 @@ interface AuthFieldProps {
   required?: boolean;
   inputRef?: React.RefObject<HTMLInputElement | null>;
   rightElement?: React.ReactNode;
-  /** Right-aligned accessory rendered on the label row (e.g. "Forgot password?"). */
-  labelAccessory?: React.ReactNode;
-  /** On short screens the visible label drops out (kept for screen readers) and
-   *  the placeholder — when it simply repeats the label — takes over. */
-  compactLabel?: boolean;
   error?: string;
   prefersReducedMotion: boolean;
 }
@@ -162,25 +157,19 @@ const AuthField = ({
   required,
   inputRef,
   rightElement,
-  labelAccessory,
-  compactLabel,
   error,
   prefersReducedMotion,
 }: AuthFieldProps) => {
   const errorId = `${id}-error`;
-  const echoPlaceholder = !!compactLabel && placeholder === label;
 
   return (
     <div>
-      <div className={`mb-1.5 flex items-baseline justify-between gap-3 ${compactLabel ? "[@media(max-height:700px)]:sr-only" : ""}`}>
-        <label
-          htmlFor={id}
-          className="text-[12.5px] font-medium tracking-[0.01em] text-gray-600"
-        >
-          {label}
-        </label>
-        {labelAccessory}
-      </div>
+      <label
+        htmlFor={id}
+        className="mb-1.5 block text-[13px] font-medium text-gray-700"
+      >
+        {label}
+      </label>
 
       <div className="relative flex items-center">
         <span
@@ -208,8 +197,8 @@ const AuthField = ({
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
           className={`
-            relative h-[clamp(40px,6.3dvh,52px)] w-full rounded-xl pl-11 ${echoPlaceholder ? "[@media(min-height:701px)]:placeholder:!text-transparent" : ""}
-            border bg-white/80 text-[16px] text-gray-900 placeholder:text-gray-400
+            relative h-[clamp(44px,6.3dvh,50px)] w-full !rounded-xl pl-11
+            border bg-white text-[16px] text-gray-900 placeholder:text-gray-400
             transition-[border-color,box-shadow,background-color] duration-200 ease-out
             focus:outline-none
             ${rightElement ? "pr-14" : "pr-4"}
@@ -480,14 +469,14 @@ export default function AuthPanel({ initialMode = "login", onSuccess }: AuthPane
 
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-[400px]">
-      {/* Logo — shown wherever the desktop split-layout branding panel is not.
-          The login page switches to the two-column layout at `md`, so this must
-          hide at `md` too, otherwise tablets render the logo twice. */}
+      {/* Logo — shown wherever the desktop brand column is not. The login page
+          switches to the two-column layout at `lg`, so this must hide at `lg`
+          too, otherwise the logo renders twice. */}
       <motion.div
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: prefersReducedMotion ? 0 : dur.heavy, ease: ease.enter }}
-        className={`mb-4 justify-center md:hidden ${mode === "signup" ? "hidden" : "flex"} [@media(max-height:720px)]:hidden`}
+        className={`mb-4 justify-center lg:hidden ${mode === "signup" ? "hidden" : "flex"} [@media(max-height:720px)]:hidden`}
       >
         <div className="relative">
           <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl shadow-[0_6px_20px_-6px_rgba(248,147,93,0.55)]">
@@ -584,10 +573,8 @@ export default function AuthPanel({ initialMode = "login", onSuccess }: AuthPane
                 id={nameId}
                 label={t.auth.yourName}
                 type="text"
-                /* The label already says "Your name": the placeholder echoes it
-                   only on short screens, where the label is visually dropped. */
-                placeholder={t.auth.yourName}
-                compactLabel
+                /* The visible label is enough: no placeholder echoing it. */
+                placeholder=""
                 value={displayName}
                 onChange={(e) => { setDisplayName(e.target.value); setError(""); }}
                 icon={<UserIcon />}
@@ -605,7 +592,6 @@ export default function AuthPanel({ initialMode = "login", onSuccess }: AuthPane
             <AuthField
               id={emailId}
               label={t.auth.emailAddress}
-              compactLabel={mode === "signup"}
               type="email"
               placeholder={t.auth.emailPlaceholder}
               value={email}
@@ -625,11 +611,10 @@ export default function AuthPanel({ initialMode = "login", onSuccess }: AuthPane
               <AuthField
                 id={passwordId}
                 label={t.auth.password}
-                compactLabel={mode === "signup"}
                 type={showPassword ? "text" : "password"}
-                /* Language-neutral mask, not a translated "Your password" that
-                   just echoes the label. */
-                placeholder="••••••••"
+                /* Words, not dots: a "••••••••" mask read as a prefilled
+                   password. */
+                placeholder={t.auth.passwordPlaceholder}
                 value={password}
                 onChange={(e) => { setPassword(e.target.value); setError(""); setPasswordError(""); }}
                 icon={<LockIcon />}
@@ -640,17 +625,6 @@ export default function AuthPanel({ initialMode = "login", onSuccess }: AuthPane
                 required
                 error={passwordError || undefined}
                 prefersReducedMotion={prefersReducedMotion}
-                labelAccessory={
-                  mode === "login" ? (
-                    <button
-                      type="button"
-                      onClick={() => setShowForgotPassword(true)}
-                      className="rounded text-[12px] text-gray-500 transition-colors hover:text-warm-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-warm-orange/50 focus-visible:ring-offset-2"
-                    >
-                      {t.auth.forgotPassword}
-                    </button>
-                  ) : undefined
-                }
                 rightElement={
                   <button
                     type="button"
@@ -674,6 +648,21 @@ export default function AuthPanel({ initialMode = "login", onSuccess }: AuthPane
                   </button>
                 }
               />
+
+              {/* Forgot password — under the field, so the 44px touch target
+                  applied to buttons on mobile no longer stretches the label row
+                  (and Tab goes straight from email to password). */}
+              {mode === "login" && (
+                <div className="!mt-1 flex justify-end [@media(pointer:coarse)]:!-mb-2 [@media(pointer:coarse)]:!mt-0">
+                  <button
+                    type="button"
+                    onClick={() => setShowForgotPassword(true)}
+                    className="inline-flex min-h-[28px] items-center rounded text-[12.5px] font-medium text-gray-500 transition-colors hover:text-warm-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-warm-orange/50"
+                  >
+                    {t.auth.forgotPassword}
+                  </button>
+                </div>
+              )}
 
               {/* Password strength - Signup only */}
               <AnimatePresence>
@@ -699,7 +688,7 @@ export default function AuthPanel({ initialMode = "login", onSuccess }: AuthPane
                           />
                         </div>
                         <span
-                          className="shrink-0 text-[10.5px] font-medium"
+                          className="shrink-0 text-[11px] font-medium"
                           style={{ color: passwordStrength.color }}
                         >
                           {t.auth.passwordStrength[passwordStrength.labelKey]}
@@ -710,7 +699,7 @@ export default function AuthPanel({ initialMode = "login", onSuccess }: AuthPane
                           once every criterion is met (the checklist grid used to
                           take two extra rows). */}
                       {passwordCriteria.some((c) => !c.met) && (
-                        <p className="text-[10.5px] leading-snug text-gray-400">
+                        <p className="text-[11px] leading-snug text-gray-500">
                           {passwordCriteria
                             .filter((c) => !c.met)
                             .map((c) => t.auth.passwordCriteria[c.labelKey])
@@ -745,7 +734,7 @@ export default function AuthPanel({ initialMode = "login", onSuccess }: AuthPane
                   </PremiumCheckbox>
                 </motion.div>
 
-                <p id={consentId} className="mt-1.5 pl-[30px] text-[11px] leading-snug text-gray-400 [@media(max-height:700px)]:text-[10px]">
+                <p id={consentId} className="mt-1 pl-[30px] text-[11px] leading-snug text-gray-500 [@media(max-height:700px)]:text-[10px]">
                   {t.consent.ageConfirm}
                 </p>
 
@@ -773,7 +762,7 @@ export default function AuthPanel({ initialMode = "login", onSuccess }: AuthPane
               disabled={submitDisabled}
               aria-busy={isLoading}
               className="
-                group relative mt-1 h-[clamp(40px,6.3dvh,52px)] w-full overflow-hidden rounded-xl
+                group relative h-[clamp(44px,6.3dvh,50px)] w-full overflow-hidden !rounded-xl
                 bg-gradient-to-r from-warm-orange to-warm-coral
                 text-[15px] font-semibold tracking-[0.01em]
                 shadow-[0_1px_2px_rgba(15,17,21,0.06),0_10px_24px_-10px_rgba(248,147,93,0.75)]
@@ -821,12 +810,12 @@ export default function AuthPanel({ initialMode = "login", onSuccess }: AuthPane
           </form>
 
           {/* Divider — hairlines fading into the card, not hard rules */}
-          <div className="my-[clamp(6px,2.2dvh,24px)] flex items-center gap-3">
-            <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent to-gray-200" />
-            <span className="shrink-0 text-[10.5px] font-medium uppercase tracking-[0.14em] text-gray-400">
+          <div className="my-[clamp(8px,2dvh,20px)] flex items-center gap-3">
+            <span aria-hidden className="h-px flex-1 bg-gray-200" />
+            <span className="shrink-0 text-[12px] text-gray-500">
               {t.auth.orContinueWith}
             </span>
-            <span aria-hidden className="h-px flex-1 bg-gradient-to-l from-transparent to-gray-200" />
+            <span aria-hidden className="h-px flex-1 bg-gray-200" />
           </div>
 
           {/* Google Button */}
@@ -854,7 +843,7 @@ export default function AuthPanel({ initialMode = "login", onSuccess }: AuthPane
           </div>
 
           {/* Trust line */}
-          <div className={`mt-[clamp(8px,1.6dvh,20px)] items-center justify-center gap-1.5 text-[11px] text-gray-400 ${mode === "signup" ? "hidden" : "flex"} [@media(max-height:700px)]:hidden`}>
+          <div className={`mt-[clamp(8px,1.6dvh,20px)] items-center justify-center gap-1.5 text-[11px] text-gray-500 ${mode === "signup" ? "hidden" : "flex"} [@media(max-height:700px)]:hidden`}>
             <ShieldIcon className="h-3.5 w-3.5" />
             <span>{t.auth.securedSSL}</span>
           </div>

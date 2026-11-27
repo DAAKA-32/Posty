@@ -20,7 +20,7 @@ interface ModalProps {
   title?: string;
   children: ReactNode;
   showCloseButton?: boolean;
-  size?: "sm" | "md" | "lg" | "xl" | "full";
+  size?: "sm" | "md" | "lg" | "xl" | "composer" | "full";
   scrollable?: boolean;
   /** ARIA description for accessibility */
   description?: string;
@@ -32,6 +32,16 @@ interface ModalProps {
   footer?: ReactNode;
   /** Signature accent bar at the top edge. Defaults to `welcome` (brand). */
   accent?: ModalAccent;
+  /** Extra classes for the dialog panel (e.g. a fixed height). */
+  className?: string;
+  /** Replaces the default body padding and scrolling classes. */
+  bodyClassName?: string;
+  /** Replaces the default dark backdrop. */
+  backdropClassName?: string;
+  /** "container" keeps the ring off the close button when the dialog opens. */
+  initialFocus?: "first" | "container";
+  /** Tighter header and footer, for dialogs that need the vertical room. */
+  compact?: boolean;
 }
 
 const accentClassMap: Record<ModalAccent, string> = {
@@ -88,6 +98,11 @@ export default function Modal({
   description,
   footer,
   accent = "welcome",
+  className = "",
+  bodyClassName,
+  backdropClassName,
+  initialFocus = "first",
+  compact = false,
 }: ModalProps) {
   const { t } = useLanguage();
   const scrollPosRef = useRef(0);
@@ -103,7 +118,7 @@ export default function Modal({
   // Focus trap for accessibility
   const focusTrapRef = useFocusTrap<HTMLDivElement>({
     enabled: isOpen,
-    initialFocus: "first",
+    initialFocus,
     returnFocus: true,
   });
 
@@ -132,6 +147,7 @@ export default function Modal({
     md: "max-w-md",
     lg: "max-w-lg",
     xl: "max-w-xl",
+    composer: "max-w-[940px]",
     full: "max-w-[calc(100vw-2rem)] sm:max-w-2xl",
   };
 
@@ -152,7 +168,7 @@ export default function Modal({
           {/* Backdrop - covers entire screen including sidebar */}
           {/* Use bg-black/80 as fallback for iOS which has issues with backdrop-blur */}
           <motion.div
-            className="fixed inset-0 bg-black/80 ios-backdrop-blur cursor-pointer"
+            className={`fixed inset-0 cursor-pointer ${backdropClassName ?? "bg-black/80 ios-backdrop-blur"}`}
             variants={backdropVariants}
             initial="hidden"
             animate="visible"
@@ -175,7 +191,8 @@ export default function Modal({
               my-auto
               max-h-[85vh]
               flex flex-col
-              ios-modal-content
+              ios-modal-content focus:outline-none focus-visible:!outline-none
+              ${className}
             `}
             variants={modalVariants}
             initial="hidden"
@@ -206,7 +223,7 @@ export default function Modal({
 
             {/* Header */}
             {(title || showCloseButton) && (
-              <div className="flex items-center justify-between p-5 border-b border-light-border dark:border-dark-border flex-shrink-0">
+              <div className={`flex items-center justify-between ${compact ? "px-5 py-2.5" : "p-5"} ${compact && !title ? "" : "border-b border-light-border dark:border-dark-border"} flex-shrink-0`}>
                 {title && (
                   <h2
                     id={titleId}
@@ -249,18 +266,22 @@ export default function Modal({
 
             {/* Body - scrollable if content overflows */}
             <div
-              className={`
+              className={
+                bodyClassName
+                  ? `flex-1 min-h-0 ${bodyClassName}`
+                  : `
                 p-5 ${footer ? "" : "pb-6"}
                 ${scrollable ? "overflow-y-auto overscroll-contain gpu-scroll" : "overflow-visible"}
                 flex-1 min-h-0
-              `}
+              `
+              }
             >
               {children}
             </div>
 
             {/* Sticky footer — flush with modal bottom edge */}
             {footer && (
-              <div className="flex-shrink-0 px-5 py-4 bg-light-card dark:bg-dark-card border-t border-light-border dark:border-dark-border">
+              <div className={`flex-shrink-0 px-5 ${compact ? "py-3" : "py-4"} bg-light-card dark:bg-dark-card border-t border-light-border dark:border-dark-border`}>
                 {footer}
               </div>
             )}

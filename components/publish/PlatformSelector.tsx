@@ -5,6 +5,7 @@ import { useSubscription } from "@/contexts/SubscriptionContext";
 import { PlanType } from "@/lib/config/plans";
 import { canUsePlatform, canPublishSimultaneously } from "@/lib/config/permissions";
 import Link from "next/link";
+import { Check, Lock, Plus, Zap } from "lucide-react";
 import { triggerHaptic } from "@/hooks/ui/useHapticFeedback";
 import { useLanguage } from "@/contexts/LanguageContext";
 import toast from "@/components/ui/Toast";
@@ -12,12 +13,8 @@ import { PLATFORMS } from "./platforms-config";
 
 // Plan badge component
 function PlanBadge({ plan }: { plan: PlanType }) {
-  const colors: Record<string, string> = {
-    pro: "bg-primary/20 text-primary",
-    max: "bg-accent/20 text-accent",
-  };
   return (
-    <span className={`px-1.5 py-0.5 text-[9px] font-semibold rounded ${colors[plan] || "bg-text-muted/20 text-text-muted"}`}>
+    <span className="rounded-full bg-primary/10 px-1.5 text-[9px] font-bold leading-[14px] tracking-wider text-primary">
       {plan.toUpperCase()}
     </span>
   );
@@ -55,8 +52,8 @@ export default function PlatformSelector({
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-3">
-        <p className="text-xs text-text-muted font-medium uppercase tracking-wide">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <p className="text-[13px] font-semibold text-gray-900 dark:text-white">
           {t.publish.publishOnLabel}
         </p>
         {selectedPlatforms.length > 1 && !canMultiPublish.allowed && (
@@ -65,7 +62,8 @@ export default function PlatformSelector({
           </span>
         )}
       </div>
-      <div className="grid grid-cols-2 gap-2">
+      {/* One row on mobile, 3 × 2 in the desktop settings column */}
+      <div className="grid grid-cols-6 gap-1.5 md:grid-cols-3 md:gap-2">
         {visiblePlatforms.map((platform) => {
           const hasAccess = canUsePlatform(subscription, platform.id).allowed;
           const isConnected = connectedPlatforms.includes(platform.id);
@@ -81,9 +79,20 @@ export default function PlatformSelector({
             selectedPlatforms.length >= 1 &&
             !canMultiPublish.allowed;
 
+          const status = isLocked
+            ? platform.minPlan.toUpperCase()
+            : isConnected
+              ? t.publish.connected
+              : t.publish.notConnected;
+          const isOn = isSelected && isConnected && !isLocked;
+
           return (
             <button
               key={platform.id}
+              type="button"
+              aria-pressed={isOn}
+              aria-label={`${platform.name} — ${status}`}
+              title={status}
               onClick={() => {
                 // Plan-locked → never offer connect, just hint about upgrade.
                 if (isLocked) {
@@ -113,68 +122,61 @@ export default function PlatformSelector({
                   toast.info(`Connecte d'abord ${platform.name} dans Paramètres`);
                 }
               }}
-              disabled={false}
-              className={`
-                min-h-[72px] p-3 rounded-xl border-2 transition-all duration-200
-                flex flex-col items-center justify-center gap-1 relative
-                ${
-                  isLocked
-                    ? "bg-dark-bg/30 border-dark-border/30 cursor-not-allowed"
-                    : !isConnected
-                    ? "bg-dark-bg/40 border-dark-border/60 border-dashed text-text-secondary hover:border-dark-hover hover:bg-dark-bg/60 cursor-pointer"
-                    : wouldExceedMultiPublish && !isSelected
-                    ? "bg-dark-bg/50 border-dark-border/50 opacity-50 cursor-not-allowed"
-                    : isSelected
-                    ? `${platform.bgColor} ${platform.borderColor} ${platform.color}`
-                    : "bg-dark-bg border-dark-border text-text-secondary hover:border-dark-hover hover:text-white"
-                }
-              `}
+              className={`relative flex min-w-0 flex-col items-center gap-1 rounded-2xl border px-0.5 py-2 transition-[border-color,background-color,box-shadow,transform] duration-200 active:scale-[0.97] md:px-1 md:py-2.5 [@media(max-height:760px)]:md:py-2 ${
+                isOn
+                  ? "border-primary bg-primary/[0.07] shadow-[0_0_0_1px_var(--primary)]"
+                  : isLocked || !isConnected
+                    ? "border-gray-100 bg-gray-50 hover:border-gray-300 dark:border-dark-border dark:bg-transparent"
+                    : wouldExceedMultiPublish
+                      ? "cursor-not-allowed border-gray-200 opacity-50 dark:border-dark-border"
+                      : "border-gray-200 hover:border-primary/50 dark:border-dark-border"
+              }`}
             >
-              {/* Locked overlay — icon stays visible underneath */}
-              {isLocked && (
-                <div className="absolute inset-0 rounded-xl flex flex-col items-center justify-center bg-dark-bg/60 backdrop-blur-[1px] z-10">
-                  <svg className="w-3.5 h-3.5 text-text-muted mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                  </svg>
-                  <PlanBadge plan={platform.minPlan} />
-                </div>
-              )}
-
-              {/* Selection indicator */}
-              {isSelected && isConnected && !isLocked && (
-                <div className="absolute top-1.5 right-1.5">
-                  <svg
-                    className={`w-4 h-4 ${platform.color}`}
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </div>
-              )}
-
-              {/* Icon — always colored so it's visible behind locked overlay */}
-              <div className={isSelected && !isLocked ? platform.color : isLocked ? `${platform.color} opacity-40` : "text-text-muted"}>
-                {platform.icon}
-              </div>
-
-              {/* Name */}
-              <span className="text-xs font-medium">{platform.name}</span>
-
-              {/* Status */}
-              {!isLocked && (
+              <span className="relative">
                 <span
-                  className={`text-[10px] ${
-                    isConnected ? "text-accent/80" : "text-text-muted"
-                  }`}
+                  className={`flex h-8 w-8 items-center justify-center rounded-full ${platform.color} ${
+                    isOn ? platform.bgColor : "bg-gray-100 dark:bg-[#2A3040]"
+                  } ${isLocked || !isConnected ? "opacity-45" : ""}`}
                 >
-                  {isConnected ? t.publish.connected : t.publish.notConnected}
+                  {platform.icon}
                 </span>
-              )}
+                {/* State badge: selected, locked by the plan, or to connect */}
+                {(isOn || isLocked || !isConnected) && (
+                  <span
+                    aria-hidden
+                    className={`absolute -bottom-0.5 -right-1 flex h-4 w-4 items-center justify-center rounded-full ring-2 ring-white dark:ring-dark-card ${
+                      isOn ? "bg-primary text-white/100" : "bg-gray-200 text-gray-600 dark:bg-[#262B35] dark:text-gray-300"
+                    }`}
+                  >
+                    {isOn ? (
+                      <Check className="h-2.5 w-2.5" strokeWidth={4} />
+                    ) : isLocked ? (
+                      <Lock className="h-2.5 w-2.5" strokeWidth={2.5} />
+                    ) : (
+                      <Plus className="h-2.5 w-2.5" strokeWidth={3} />
+                    )}
+                  </span>
+                )}
+              </span>
+
+              <span
+                className={`w-full truncate text-center text-[10px] font-medium md:text-[12px] ${
+                  isLocked || !isConnected ? "text-gray-500" : "text-gray-800 dark:text-gray-100"
+                }`}
+              >
+                {platform.name}
+              </span>
+
+              {/* Status line — desktop only; mobile relies on the badge */}
+              <span className="hidden h-[14px] items-center md:flex [@media(max-height:700px)]:!hidden">
+                {isLocked ? (
+                  <PlanBadge plan={platform.minPlan} />
+                ) : (
+                  <span className={`text-[10px] ${isConnected ? "text-emerald-600 dark:text-emerald-400" : "text-gray-400"}`}>
+                    {status}
+                  </span>
+                )}
+              </span>
             </button>
           );
         })}
@@ -184,15 +186,12 @@ export default function PlatformSelector({
       {visiblePlatforms.some((p) => !canUsePlatform(subscription, p.id).allowed) && (
         <Link
           href="/subscription"
-          className="mt-3 flex items-center justify-center gap-1.5 text-xs text-primary hover:text-accent transition-colors bg-primary/5 border border-primary/10 rounded-lg py-2 px-3"
+          className="no-min-size mt-1 flex items-center justify-center gap-1.5 py-1 text-xs font-medium text-primary hover:underline"
         >
-          <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-          </svg>
+          <Zap aria-hidden className="h-3.5 w-3.5 shrink-0" />
           <span className="truncate">{t.publish.upgradeToUnlock}</span>
         </Link>
       )}
     </div>
   );
 }
-

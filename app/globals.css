@@ -2844,6 +2844,21 @@ html.light select:focus {
   box-shadow: 0 0 0 3px rgba(248, 163, 93, 0.1) !important;
 }
 
+/* Publish composer — the textarea sits flush inside the post card, which
+   shows focus itself (focus-within), so it takes no ring of its own. */
+html textarea.posty-composer-editor {
+  background-color: transparent !important;
+}
+html.dark textarea.posty-composer-editor {
+  color: #FFFFFF;
+}
+html textarea.posty-composer-editor:focus,
+html textarea.posty-composer-editor:focus-visible {
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: 0;
+}
+
 /* ===== Modal/Dialog backgrounds ===== */
 html.light [class*="bg-dark-bg/"],
 html.light [class*="bg-dark-card/"] {

@@ -33,11 +33,15 @@ export default function ConnectPlatformPopup({
 
   useEffect(() => {
     if (!isOpen) return;
+    // Capture phase + stopPropagation: Escape closes this popup only, not the
+    // composer underneath (which would discard the edited post).
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      onClose();
     };
-    document.addEventListener("keydown", handleEscape);
-    return () => document.removeEventListener("keydown", handleEscape);
+    document.addEventListener("keydown", handleEscape, true);
+    return () => document.removeEventListener("keydown", handleEscape, true);
   }, [isOpen, onClose]);
 
   if (typeof window === "undefined") return null;

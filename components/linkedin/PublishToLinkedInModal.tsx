@@ -2,12 +2,12 @@
 
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { AlertCircle, Building2, CalendarDays, Clock, Globe, ImageIcon, Lock, Send, Users, Video, Zap } from "lucide-react";
 import { stepSwap } from "@/lib/motion";
 import Modal from "@/components/ui/Modal";
 import BottomSheet from "@/components/ui/BottomSheet";
 import Button from "@/components/ui/Button";
 import UpgradeProModal from "@/components/ui/UpgradeProModal";
-import { LinkedInIcon } from "./LinkedInConnectButton";
 import ConnectPlatformPopup from "@/components/publish/ConnectPlatformPopup";
 import { PLATFORMS as ALL_PLATFORMS } from "@/components/publish/platforms-config";
 import { useLinkedIn } from "@/contexts/LinkedInContext";
@@ -32,7 +32,10 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { postToLinkedInWithMedia, postToLinkedInWithVideo } from "@/lib/platforms/linkedin";
 import { shouldShowFreeSignature, FREE_PLAN_SIGNATURE } from "@/lib/config/plans";
 import { formatTimeLocale } from "@/components/ui/IOSTimePicker";
-import TimeDropdown from "@/components/schedule/TimeDropdown";
+import PostCard from "@/components/publish/composer/PostCard";
+import SegmentedControl from "@/components/publish/composer/SegmentedControl";
+import SchedulePicker from "@/components/publish/composer/SchedulePicker";
+import { ConfirmView, ErrorView, PublishingView, SuccessView } from "@/components/publish/composer/PublishStatus";
 import FullScreenTextEditor from "@/components/publish/FullScreenTextEditor";
 import { useRouter } from "next/navigation";
 
@@ -45,24 +48,12 @@ const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/gif", "image/web
 const MAX_VIDEO_SIZE = 200 * 1024 * 1024; // 200 MB
 const ACCEPTED_VIDEO_TYPES = ["video/mp4", "video/quicktime", "video/webm"];
 
-function formatFileSize(bytes: number, lang: string): string {
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} ${lang === 'fr' ? 'Ko' : 'KB'}`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} ${lang === 'fr' ? 'Mo' : 'MB'}`;
-}
-
-function formatDuration(seconds: number): string {
-  const m = Math.floor(seconds / 60);
-  const s = Math.floor(seconds % 60);
-  return `${m}:${s.toString().padStart(2, "0")}`;
-}
-
-function getVideoFormatLabel(type: string): string {
-  const map: Record<string, string> = { "video/mp4": "MP4", "video/quicktime": "MOV", "video/webm": "WebM" };
-  return map[type] || "Vidéo";
-}
-
 // Scheduling constants
 const MIN_SCHEDULE_BUFFER_MINUTES = 5;
+
+// Softer than the app default: the page stays perceptible behind the composer.
+// Arbitrary values on purpose: light mode paints any `.backdrop-blur-md` white.
+const BACKDROP = "bg-[rgba(17,19,24,0.5)] backdrop-blur-[10px]";
 
 // Scheduling helpers
 const getUserTimezone = (): string => Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -75,20 +66,6 @@ type PublishMode = "now" | "schedule";
 
 // Visibility options for LinkedIn posts
 type PostVisibility = "PUBLIC" | "CONNECTIONS";
-
-interface VisibilityOption {
-  id: PostVisibility;
-  label: string;
-  icon: React.ReactNode;
-  description: string;
-}
-
-// Platform brand colors and labels for success links
-const PLATFORM_LINK_CONFIG: Record<string, { color: string; label: string }> = {
-  LinkedIn: { color: "text-[#0A66C2] hover:text-[#004182]", label: "LinkedIn" },
-  Facebook: { color: "text-[#1877F2] hover:text-[#0C5DC7]", label: "Facebook" },
-  Threads: { color: "text-foreground hover:text-text-secondary", label: "Threads" },
-};
 
 type PublishStep = "preview" | "confirm" | "publishing" | "success" | "error";
 
@@ -178,17 +155,17 @@ export default function PublishToLinkedInModal({
   // Image state
   const [images, setImages] = useState<File[]>([]);
   const [imagePreviews, setImagePreviews] = useState<string[]>([]);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Set once the user attaches their own media (see the preload effect).
+  const userAttachedMediaRef = useRef(false);
 
   // Video state
   const [video, setVideo] = useState<File | null>(null);
   const [videoPreview, setVideoPreview] = useState<string | null>(null);
   const [videoDuration, setVideoDuration] = useState<number | null>(null);
-  const videoInputRef = useRef<HTMLInputElement>(null);
 
   // Scheduling state
   const [publishMode, setPublishMode] = useState<PublishMode>(initialMode);
-  const [showSchedulePicker, setShowSchedulePicker] = useState(false);
   const [scheduledDate, setScheduledDate] = useState<Date>(() => {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
@@ -386,27 +363,9 @@ export default function PublishToLinkedInModal({
   ];
 
   // Localized visibility options
-  const visibilityOptions: VisibilityOption[] = [
-    {
-      id: "PUBLIC",
-      label: t.publish.publicLabel,
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-      description: t.publish.publicDesc,
-    },
-    {
-      id: "CONNECTIONS",
-      label: t.publish.connectionsLabel,
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-        </svg>
-      ),
-      description: t.publish.connectionsDesc,
-    },
+  const visibilityOptions: { id: PostVisibility; label: string; icon: React.ReactNode }[] = [
+    { id: "PUBLIC", label: t.publish.publicLabel, icon: <Globe className="h-3.5 w-3.5" /> },
+    { id: "CONNECTIONS", label: t.publish.connectionsLabel, icon: <Users className="h-3.5 w-3.5" /> },
   ];
 
   // Detect mobile - check on mount and when modal opens
@@ -446,8 +405,8 @@ export default function PublishToLinkedInModal({
       setVideoDuration(null);
       // Reset scheduling state
       scheduleAttemptRef.current = null;
+      userAttachedMediaRef.current = false;
       setPublishMode(initialMode);
-      setShowSchedulePicker(false);
       setScheduleConfirmed(false);
       setScheduleStep("date");
       setComposeView("compose");
@@ -503,7 +462,9 @@ export default function PublishToLinkedInModal({
         })
       );
 
-      if (cancelled) return;
+      /* Images take precedence over a video when publishing, so a late visual
+       * would silently push the user's own video or images aside. */
+      if (cancelled || userAttachedMediaRef.current) return;
       const files = fetched.filter((f): f is File => f !== null);
       if (files.length === 0) return;
 
@@ -575,6 +536,7 @@ export default function PublishToLinkedInModal({
     }
 
     if (newFiles.length > 0) {
+      userAttachedMediaRef.current = true;
       const previews = newFiles.map((f) => URL.createObjectURL(f));
       setImages((prev) => [...prev, ...newFiles]);
       setImagePreviews((prev) => [...prev, ...previews]);
@@ -602,6 +564,7 @@ export default function PublishToLinkedInModal({
       return;
     }
     const url = URL.createObjectURL(file);
+    userAttachedMediaRef.current = true;
     setVideo(file);
     setVideoPreview(url);
     setVideoDuration(null);
@@ -635,6 +598,11 @@ export default function PublishToLinkedInModal({
     }
 
     if (publishMode === "schedule") {
+      if (video) {
+        triggerHaptic("error");
+        toast.error(t.publish.videoScheduleUnsupported);
+        return;
+      }
       // Validate schedule is confirmed
       if (!scheduleConfirmed) {
         triggerHaptic("error");
@@ -856,6 +824,15 @@ export default function PublishToLinkedInModal({
   const handleScheduleSubmit = async () => {
     if (!scheduleConfirmed) return;
 
+    // Last line of defence: scheduling would drop the video without a word.
+    if (video) {
+      triggerHaptic("error");
+      toast.error(t.publish.videoScheduleUnsupported);
+      setStep("preview");
+      setComposeView("compose");
+      return;
+    }
+
     const scheduledAt = new Date(scheduledDate);
     scheduledAt.setHours(scheduledTime.hour, scheduledTime.minute, 0, 0);
 
@@ -866,7 +843,9 @@ export default function PublishToLinkedInModal({
       triggerHaptic("error");
       toast.error(t.scheduler.timePassedToast);
       setScheduleConfirmed(false);
-      setShowSchedulePicker(true);
+      setStep("preview");
+      setScheduleStep("date");
+      setComposeView("schedule");
       return;
     }
 
@@ -995,1276 +974,553 @@ export default function PublishToLinkedInModal({
   const blueskyLimit = 300;
   const mastodonLimit = 500;
   const discordLimit = 2000;
-  const isOverLinkedInLimit = selectedPlatforms.includes("linkedin") && characterCount > linkedInLimit;
-  const isOverThreadsLimit = selectedPlatforms.includes("threads") && characterCount > threadsLimit;
-  const isOverBlueskyLimit = selectedPlatforms.includes("bluesky") && characterCount > blueskyLimit;
-  const isOverMastodonLimit = selectedPlatforms.includes("mastodon") && characterCount > mastodonLimit;
-  const isOverDiscordLimit = selectedPlatforms.includes("discord") && characterCount > discordLimit;
-  const isOverLimit =
-    isOverLinkedInLimit ||
-    isOverThreadsLimit ||
-    isOverBlueskyLimit ||
-    isOverMastodonLimit ||
-    isOverDiscordLimit;
+  // Character limits of the selected platforms
+  const activeLimits = [
+    { id: "linkedin" as Platform, name: "LinkedIn", limit: linkedInLimit },
+    { id: "threads" as Platform, name: "Threads", limit: threadsLimit },
+    { id: "bluesky" as Platform, name: "Bluesky", limit: blueskyLimit },
+    { id: "mastodon" as Platform, name: "Mastodon", limit: mastodonLimit },
+    { id: "discord" as Platform, name: "Discord", limit: discordLimit },
+  ].filter((l) => selectedPlatforms.includes(l.id));
+  const overLimit = activeLimits.find((l) => characterCount > l.limit);
+  const isOverLimit = !!overLimit;
   const noPlatformSelected = selectedPlatforms.length === 0;
   const weeklyLimitReached = publishMode === "now" && hasWeeklyPublishLimit && !canPublishThisWeek;
   const scheduleNotReady = publishMode === "schedule" && !scheduleConfirmed;
-  const cannotPublishOrSchedule = isOverLimit || !editedContent.trim() || noPlatformSelected || weeklyLimitReached || scheduleNotReady;
+  const videoBlocksSchedule = publishMode === "schedule" && !!video;
+  const cannotPublishOrSchedule = isOverLimit || !editedContent.trim() || noPlatformSelected || weeklyLimitReached || videoBlocksSchedule || scheduleNotReady;
 
-  // Content to render inside modal/bottom sheet
-  const renderContent = () => {
-    return (
-      <>
-        {/* Preview Step */}
-        {step === "preview" && (
-          <AnimatePresence mode="wait" initial={false}>
-          {composeView === "compose" && (
-          <motion.div
-            key="compose-view"
-            {...stepSwap(-1)}
-            className="space-y-4"
-          >
-            {/* LinkedIn Profile — only shown when LinkedIn is connected.
-                Other platforms surface their own context inside their card. */}
-            {isConnected && (
-              <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-dark-bg rounded-lg">
-                {linkedInConnection?.profilePicture ? (
-                  <img
-                    src={linkedInConnection.profilePicture}
-                    alt={linkedInConnection.profileName}
-                    className="w-10 h-10 rounded-full object-cover"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="w-10 h-10 rounded-full bg-[#0A66C2]/20 flex items-center justify-center">
-                    <LinkedInIcon className="w-5 h-5 text-[#0A66C2]" />
-                  </div>
-                )}
-                <div className="flex-1 min-w-0">
-                  <p className="text-gray-900 dark:text-white font-medium truncate">{linkedInConnection?.profileName}</p>
-                  <p className="text-xs text-text-muted">{t.publish.willBePublishedOnProfile}</p>
-                </div>
-              </div>
-            )}
+  // ── Presentation ──────────────────────────────────────────────────
+  const selectedOptions = ALL_PLATFORMS.filter((p) => selectedPlatforms.includes(p.id));
+  const linkedInSelected = selectedPlatforms.includes("linkedin");
+  const organizations = linkedInConnection?.organizations ?? [];
+  const authorOrg = organizations.find((o) => o.urn === authorTargetUrn);
+  const visibilityOption = visibilityOptions.find((o) => o.id === visibility)!;
 
-            {/* Platform Selector */}
-            <PlatformSelector
-              selectedPlatforms={selectedPlatforms}
-              connectedPlatforms={connectedPlatforms}
-              onToggle={handlePlatformToggle}
-              showAllPlatforms={true}
-              onConnectRequest={(platform) => setConnectPopupPlatform(platform)}
-            />
+  // Media is a LinkedIn-only feature, immediate or scheduled: every other
+  // publisher receives the text alone.
+  const hasMedia = images.length > 0 || !!video;
+  const textOnlyNames = selectedOptions.filter((p) => p.id !== "linkedin").map((p) => p.name).join(", ");
+  const mediaNotice =
+    !hasMedia || selectedPlatforms.length === 0 || videoBlocksSchedule
+      ? undefined
+      : !linkedInSelected
+        ? t.publish.mediaNotPublished
+        : textOnlyNames
+          ? t.publish.mediaLinkedInOnly.replace("{platforms}", textOnlyNames)
+          : undefined;
 
-            {/* Quota Info — only for Pro users with a daily limit */}
-            {quota && quota.plan === "pro" && (
-              <div
-                className={`flex items-center justify-between p-3 rounded-lg border ${
-                  canPublish
-                    ? "bg-gray-50 dark:bg-dark-bg border-gray-200 dark:border-dark-border"
-                    : "bg-error/10 border-error/30"
-                }`}
-              >
-                <div className="flex items-center gap-2">
-                  <span className="text-lg">{canPublish ? "\uD83D\uDCCA" : "\u26A0\uFE0F"}</span>
-                  <span className="text-sm text-text-secondary">
-                    {canPublish ? (
-                      <>
-                        <span className="text-gray-900 dark:text-white font-medium">{quota.remaining}</span>{" "}
-                        {quota.remaining > 1 ? t.publish.remainingPublicationsPlural : t.publish.remainingPublications}{" "}
-                        {quota.remaining > 1 ? t.publish.remainingTodayPlural : t.publish.remainingToday}
-                      </>
-                    ) : (
-                      <span className="text-error">{t.publish.dailyLimitReached}</span>
-                    )}
-                  </span>
-                </div>
-                {!canPublish && (
-                  <button
-                    onClick={() => setShowUpgradeModal(true)}
-                    className="text-xs text-accent hover:text-accent/80 font-medium min-h-[44px] px-2 flex items-center"
-                  >
-                    {t.publish.upgradeToMax}
-                  </button>
-                )}
-              </div>
-            )}
+  // Brings a warning that appears below the fold into view. Stable identity, so
+  // it runs when the element mounts and never fights the user's own scrolling.
+  const revealOnMount = useCallback((el: HTMLDivElement | null) => {
+    el?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, []);
 
-            {/* Publish-as Selector — profil perso vs Company Page */}
-            {isConnected && linkedInConnection?.organizations && linkedInConnection.organizations.length > 0 && (
-              <div className={`transition-opacity duration-200 ${selectedPlatforms.includes("linkedin") ? "opacity-100" : "opacity-40 pointer-events-none"}`}>
-                <div className="flex items-center gap-2 mb-2">
-                  <p className="text-xs text-text-muted font-medium uppercase tracking-wide">
-                    {t.publish.publishAsLabel}
-                  </p>
-                  <span className="text-[10px] text-text-muted/70 font-normal normal-case tracking-normal">
-                    LinkedIn
-                  </span>
-                </div>
-                <select
-                  value={authorTargetUrn}
-                  onChange={(e) => {
-                    if (selectedPlatforms.includes("linkedin")) {
-                      triggerHaptic("selection");
-                      setAuthorTargetUrn(e.target.value);
-                    }
-                  }}
-                  disabled={!selectedPlatforms.includes("linkedin")}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-gray-200 dark:border-dark-border bg-gray-50 dark:bg-dark-bg text-sm font-medium text-text-secondary hover:border-gray-300 dark:hover:border-dark-hover focus:outline-none focus:border-[#0A66C2] disabled:cursor-not-allowed"
-                >
-                  <option value="">
-                    {linkedInConnection.profileName
-                      ? `${linkedInConnection.profileName} — ${t.publish.publishAsPersonSuffix}`
-                      : t.publish.publishAsPersonSuffix}
-                  </option>
-                  {linkedInConnection.organizations.map((org) => (
-                    <option key={org.urn} value={org.urn}>
-                      {org.name} — {t.publish.publishAsOrgSuffix}
-                    </option>
-                  ))}
-                </select>
-                {/* Explain the metrics trade-off — honest about the LinkedIn limitation */}
-                <p className="text-[11px] text-text-muted mt-1.5 flex items-start gap-1.5">
-                  <svg className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span>
-                    {authorTargetUrn
-                      ? t.publish.publishAsOrgMetricsHint
-                      : t.publish.publishAsPersonMetricsHint}
-                  </span>
-                </p>
-              </div>
-            )}
+  const openSchedulePicker = () => {
+    setScheduleStep("date");
+    setComposeView("schedule");
+  };
 
-            {/* Visibility Selector — LinkedIn-specific, conditional display */}
-            {isConnected && (
-              <div className={`transition-opacity duration-200 ${selectedPlatforms.includes("linkedin") ? "opacity-100" : "opacity-40 pointer-events-none"}`}>
-                <div className="flex items-center gap-2 mb-2">
-                  <p className="text-xs text-text-muted font-medium uppercase tracking-wide">
-                    {t.publish.visibilityLabel}
-                  </p>
-                  <span className="text-[10px] text-text-muted/70 font-normal normal-case tracking-normal">
-                    LinkedIn
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  {visibilityOptions.map((option) => (
-                    <button
-                      key={option.id}
-                      onClick={() => {
-                        if (selectedPlatforms.includes("linkedin")) {
-                          triggerHaptic("selection");
-                          setVisibility(option.id);
-                        }
-                      }}
-                      disabled={!selectedPlatforms.includes("linkedin")}
-                      className={`
-                        min-h-[44px] p-3 rounded-lg border transition-all duration-200
-                        flex items-center gap-3
-                        ${
-                          !selectedPlatforms.includes("linkedin")
-                            ? "bg-gray-50 dark:bg-dark-bg border-gray-200 dark:border-dark-border text-text-muted cursor-not-allowed"
-                            : visibility === option.id
-                            ? "bg-[#0A66C2]/20 border-[#0A66C2] text-[#0A66C2]"
-                            : "bg-gray-50 dark:bg-dark-bg border-gray-200 dark:border-dark-border text-text-secondary hover:border-gray-300 dark:hover:border-dark-hover hover:text-gray-900 dark:hover:text-white"
-                        }
-                      `}
-                    >
-                      {option.icon}
-                      <div className="text-left">
-                        <span className="text-sm font-medium block">{option.label}</span>
-                        <span className="text-xs opacity-70">{option.description}</span>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-                {!selectedPlatforms.includes("linkedin") && (
-                  <p className="text-[11px] text-text-muted mt-1.5">
-                    {t.publish.enableLinkedInVisibility}
-                  </p>
-                )}
-              </div>
-            )}
+  const closeSchedulePicker = () => {
+    triggerHaptic("light");
+    setComposeView("compose");
+    /* If the user backs out before confirming, return them to "Publish now" so
+     * the modal isn't stuck in an unfinishable "schedule" state. Their
+     * date/time selections are preserved. */
+    if (!scheduleConfirmed) setPublishMode("now");
+  };
 
-            {/* Media Picker — Images / Vidéos */}
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <p className="text-xs text-text-muted font-medium uppercase tracking-wide">
-                  {t.publish.imagesVideos}
-                </p>
-                {isMaxPlan && images.length > 0 && (
-                  <span className="text-xs text-text-muted">{images.length}/{MAX_IMAGES}</span>
-                )}
-                {isMaxPlan && video && (
-                  <span className="text-xs text-text-muted">{t.publish.videoCount}</span>
-                )}
-                {!isMaxPlan && (
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded-full">Max</span>
-                )}
-              </div>
+  const choosePublishMode = (mode: PublishMode) => {
+    triggerHaptic("selection");
+    setPublishMode(mode);
+    /* Slide into the schedule sub-view (no inline expansion). With a video
+     * attached, stay on the settings, where the reason is explained. */
+    if (mode === "schedule" && !scheduleConfirmed && canSchedule && !video) openSchedulePicker();
+  };
 
-              {/* Non-Max plan — media restricted banner */}
-              {!isMaxPlan && (
-                <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-dark-elevated rounded-xl border border-gray-200 dark:border-dark-border">
-                  <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                    <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                    </svg>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-gray-900 dark:text-white">{t.publish.mediaMaxOnly}</p>
-                    <button
-                      type="button"
-                      onClick={() => { onClose(); router.push("/subscription"); }}
-                      className="text-xs text-primary font-medium mt-0.5 hover:underline"
-                    >
-                      {t.publish.upgradeToMax}
-                    </button>
-                  </div>
-                </div>
-              )}
+  const pickScheduleDate = (date: Date) => {
+    triggerHaptic("light");
+    setScheduledDate(date);
+    setScheduledTime(isDateToday(date) ? getFirstAvailableTimeForToday() : { hour: 9, minute: 0 });
+    setScheduleStep("time");
+  };
 
-              {/* No media selected — two add buttons (Max plan only) */}
-              {isMaxPlan && images.length === 0 && !video && (
-                <div className="flex gap-3">
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="flex-1 h-11 rounded-lg border-2 border-dashed border-gray-300 dark:border-dark-border hover:border-primary/50 flex items-center justify-center gap-2 text-text-muted hover:text-primary transition-colors duration-200 text-sm"
-                    aria-label={t.publish.addImages}
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                    {t.publish.images}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => videoInputRef.current?.click()}
-                    className="flex-1 h-11 rounded-lg border-2 border-dashed border-gray-300 dark:border-dark-border hover:border-primary/50 flex items-center justify-center gap-2 text-text-muted hover:text-primary transition-colors duration-200 text-sm"
-                    aria-label={t.publish.addVideo}
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                    {t.publish.video}
-                  </button>
-                </div>
-              )}
+  const pickScheduleTime = (hour: number, minute: number) => {
+    setScheduledTime({ hour, minute });
+    setScheduleConfirmed(true);
+    setComposeView("compose");
+  };
 
-              {/* Image preview grid (Max plan only) */}
-              {isMaxPlan && images.length > 0 && (
-                <div className="flex flex-wrap gap-2">
-                  {imagePreviews.map((preview, idx) => (
-                    <div
-                      key={idx}
-                      className="relative w-20 h-20 rounded-lg overflow-hidden border border-gray-200 dark:border-dark-border group"
-                    >
-                      <img src={preview} alt={`Image ${idx + 1}`} className="w-full h-full object-cover" />
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveImage(idx)}
-                        className={`absolute top-0.5 right-0.5 w-6 h-6 rounded-full bg-black/60 text-white flex items-center justify-center transition-opacity duration-150 ${
-                          isMobile ? "opacity-100" : "opacity-0 group-hover:opacity-100 active:opacity-100"
-                        }`}
-                        aria-label={`${t.publish.removeImage} ${idx + 1}`}
-                      >
-                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                      </button>
-                    </div>
-                  ))}
-                  {images.length < MAX_IMAGES && (
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="w-20 h-20 rounded-lg border-2 border-dashed border-gray-300 dark:border-dark-border hover:border-primary/50 flex flex-col items-center justify-center gap-1 text-text-muted hover:text-primary transition-colors duration-200"
-                      aria-label={t.publish.addImage}
-                    >
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                      </svg>
-                    </button>
-                  )}
-                </div>
-              )}
+  const renderPostCard = () => (
+    <PostCard
+      author={
+        linkedInSelected && authorOrg
+          ? { name: authorOrg.name, isPage: true }
+          : {
+              name: linkedInConnection?.profileName || t.publish.postContent,
+              avatarUrl: linkedInConnection?.profilePicture,
+            }
+      }
+      subtitle={
+        linkedInSelected
+          ? {
+              icon: <span aria-hidden className="shrink-0 [&>svg]:h-3 [&>svg]:w-3">{visibilityOption.icon}</span>,
+              label: authorOrg
+                ? `${t.publish.publishAsOrgSuffix} · ${visibilityOption.label}`
+                : visibilityOption.label,
+            }
+          : { label: selectedOptions.map((p) => p.name).join(", ") || t.ui.noPlatformSelected }
+      }
+      value={editedContent}
+      onChange={setEditedContent}
+      isModified={editedContent !== initialContent}
+      onReset={() => setEditedContent(initialContent)}
+      compact={isMobile}
+      onExpand={() => setShowFullScreenEditor(true)}
+      signature={
+        shouldShowFreeSignature(currentPlan)
+          ? { text: FREE_PLAN_SIGNATURE.trim(), notice: t.publish.freeSignatureNotice }
+          : undefined
+      }
+      limits={activeLimits}
+      canAttachMedia={isMaxPlan}
+      mediaNotice={mediaNotice}
+      onUpgradeMedia={() => { onClose(); router.push("/subscription"); }}
+      maxImages={MAX_IMAGES}
+      imagePreviews={imagePreviews}
+      video={video}
+      videoPreview={videoPreview}
+      videoDuration={videoDuration}
+      onAddImages={handleAddImages}
+      onAddVideo={handleAddVideo}
+      onRemoveImage={handleRemoveImage}
+      onRemoveVideo={handleRemoveVideo}
+    />
+  );
 
-              {/* Video preview (Max plan only) */}
-              {isMaxPlan && video && videoPreview && (
-                <div className="rounded-xl overflow-hidden border border-gray-200 dark:border-dark-border">
-                  <video
-                    src={videoPreview}
-                    className="w-full max-h-44 object-contain bg-black"
-                    preload="metadata"
-                    muted
-                    playsInline
-                  />
-                  <div className="flex items-center justify-between px-3 py-2.5 bg-gray-100 dark:bg-dark-elevated/90 border-t border-gray-200 dark:border-dark-border/50">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <svg className="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                      </svg>
-                      <span className="text-sm text-gray-900 dark:text-white font-medium truncate max-w-[140px]">{video.name}</span>
-                      <span className="text-xs text-gray-500 dark:text-text-muted shrink-0">{formatFileSize(video.size, language)}</span>
-                      {videoDuration !== null && (
-                        <span className="text-xs text-gray-500 dark:text-text-muted shrink-0">{formatDuration(videoDuration)}</span>
-                      )}
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-gray-200 dark:bg-dark-hover text-gray-500 dark:text-text-muted shrink-0">
-                        {getVideoFormatLabel(video.type)}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleRemoveVideo}
-                      className="w-7 h-7 rounded-full bg-red-500/80 hover:bg-red-500 text-white flex items-center justify-center ml-2 shrink-0 transition-colors"
-                      aria-label={t.publish.removeVideo}
-                    >
-                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              )}
+  const renderSettings = () => (
+    <div className="space-y-3 md:space-y-4 [@media(max-height:760px)]:md:space-y-3">
+      <PlatformSelector
+        selectedPlatforms={selectedPlatforms}
+        connectedPlatforms={connectedPlatforms}
+        onToggle={handlePlatformToggle}
+        showAllPlatforms={true}
+        onConnectRequest={(platform) => setConnectPopupPlatform(platform)}
+      />
 
-              {/* Hidden file inputs (Max plan only) */}
-              {isMaxPlan && (
-                <>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/jpeg,image/png,image/gif,image/webp"
-                    multiple
-                    className="hidden"
-                    onChange={(e) => { handleAddImages(e.target.files); e.target.value = ""; }}
-                  />
-                  <input
-                    ref={videoInputRef}
-                    type="file"
-                    accept="video/mp4,video/quicktime,video/webm"
-                    className="hidden"
-                    onChange={(e) => { handleAddVideo(e.target.files); e.target.value = ""; }}
-                  />
-                </>
-              )}
-            </div>
+      {noPlatformSelected && (
+        <p className="rounded-xl bg-error/10 px-3 py-2.5 text-xs font-medium leading-relaxed text-error">
+          {t.ui.noPlatformSelectedFull}
+        </p>
+      )}
 
-            {/* Editable Content */}
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <p className="text-xs text-text-muted font-medium uppercase tracking-wide">
-                  {t.publish.postContent}
-                </p>
-                <button
-                  onClick={() => setEditedContent(initialContent)}
-                  className="text-xs text-accent hover:text-accent/80 transition-colors min-h-[44px] px-2 flex items-center"
-                >
-                  {t.publish.reset}
-                </button>
-              </div>
-              {/* Mobile: tap to open fullscreen editor */}
-              {isMobile ? (
-                <button
-                  type="button"
-                  onClick={() => setShowFullScreenEditor(true)}
-                  className={`
-                    w-full p-4 bg-gray-50 dark:bg-dark-bg border rounded-xl text-gray-900 dark:text-white text-sm
-                    min-h-[100px] max-h-[180px] overflow-hidden cursor-text text-left
-                    active:scale-[0.99] transition-all duration-150
-                    ${isOverLimit ? "border-error ring-1 ring-error/20" : "border-gray-200 dark:border-dark-border"}
-                  `}
-                  aria-label={t.publish.tapToEdit || "Tap to edit"}
-                >
-                  <p className="whitespace-pre-wrap line-clamp-5 leading-relaxed text-[15px]">
-                    {editedContent || <span className="text-gray-400">{t.ui.writeContentPlaceholder}</span>}
-                  </p>
-                  <div className="mt-2 flex items-center justify-center gap-2 text-primary py-2 bg-primary/5 rounded-lg border border-primary/10">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                    </svg>
-                    <span className="text-sm font-medium">{t.publish.tapToEdit || "Tap to edit"}</span>
-                  </div>
-                </button>
-              ) : (
-                <textarea
-                  value={editedContent}
-                  onChange={(e) => setEditedContent(e.target.value)}
-                  className={`
-                    w-full p-4 bg-gray-50 dark:bg-dark-bg border rounded-lg text-gray-900 dark:text-white text-sm
-                    resize-none focus:outline-none focus:ring-2 focus:ring-primary/50
-                    transition-all duration-200 min-h-[160px] max-h-[300px]
-                    ${isOverLimit ? "border-error" : "border-gray-200 dark:border-dark-border"}
-                  `}
-                  placeholder={t.ui.writeContentPlaceholder}
-                />
-              )}
-              <div className="flex justify-between items-start mt-2 text-xs">
-                <span className="text-text-muted">
-                  {editedContent !== initialContent && (
-                    <span className="text-warning">{t.publish.modified}</span>
-                  )}
-                </span>
-                <div className="flex flex-col items-end gap-0.5">
-                  {selectedPlatforms.includes("linkedin") && (
-                    <span className={isOverLinkedInLimit ? "text-error font-medium" : "text-text-muted"}>
-                      LinkedIn: {characterCount} / {linkedInLimit}
-                    </span>
-                  )}
-                  {selectedPlatforms.includes("threads") && (
-                    <span className={isOverThreadsLimit ? "text-error font-medium" : "text-text-muted"}>
-                      Threads: {characterCount} / {threadsLimit}
-                    </span>
-                  )}
-                  {!selectedPlatforms.includes("linkedin") && !selectedPlatforms.includes("threads") && (
-                    <span className="text-text-muted">{characterCount}</span>
-                  )}
-                </div>
-              </div>
-            </div>
+      {/* LinkedIn-only settings, shown while LinkedIn is selected */}
+      {isConnected && linkedInSelected && (
+        <div className="space-y-2">
+          <p className="text-[13px] font-semibold text-gray-900 dark:text-white">
+            {organizations.length > 0 ? t.publish.publishAsLabel : t.publish.visibilityLabel}
+            <span className="ml-1.5 text-[11px] font-normal text-text-muted">LinkedIn</span>
+          </p>
 
-            {/* ── Publishing Options ─────────────────────────────── */}
-            <div>
-              <p className="text-xs text-text-muted font-medium uppercase tracking-wide mb-2">
-                {t.publish.publishingOptions}
-              </p>
-              <div className="space-y-2">
-                {/* Publish Now */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPublishMode("now");
-                    setShowSchedulePicker(false);
-                    triggerHaptic("selection");
-                  }}
-                  className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 transition-all duration-200 text-left ${
-                    publishMode === "now"
-                      ? "border-primary bg-primary/10"
-                      : "border-gray-200 dark:border-dark-border bg-gray-50 dark:bg-dark-bg hover:border-gray-300 dark:hover:border-dark-hover"
-                  }`}
-                >
-                  <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                    publishMode === "now" ? "border-primary" : "border-gray-300 dark:border-dark-border"
-                  }`}>
-                    {publishMode === "now" && (
-                      <div className="w-2.5 h-2.5 rounded-full bg-primary" />
-                    )}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <span className={`text-sm font-medium block ${
-                      publishMode === "now" ? "text-gray-900 dark:text-white" : "text-text-secondary"
-                    }`}>
-                      {t.publish.publishNow}
-                    </span>
-                    <span className="text-xs text-text-muted">{t.publish.publishNowDesc}</span>
-                  </div>
-                  <svg className={`w-5 h-5 shrink-0 ${publishMode === "now" ? "text-primary" : "text-text-muted"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                  </svg>
-                </button>
-
-                {/* Schedule Post */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPublishMode("schedule");
-                    if (!scheduleConfirmed && canSchedule) {
-                      /* Slide into the schedule sub-view (no inline expansion). */
-                      setShowSchedulePicker(true);
-                      setScheduleStep("date");
-                      setComposeView("schedule");
-                    }
-                    triggerHaptic("selection");
-                  }}
-                  className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 transition-all duration-200 text-left ${
-                    publishMode === "schedule"
-                      ? "border-primary bg-primary/10"
-                      : "border-gray-200 dark:border-dark-border bg-gray-50 dark:bg-dark-bg hover:border-gray-300 dark:hover:border-dark-hover"
-                  }`}
-                >
-                  <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                    publishMode === "schedule" ? "border-primary" : "border-gray-300 dark:border-dark-border"
-                  }`}>
-                    {publishMode === "schedule" && (
-                      <div className="w-2.5 h-2.5 rounded-full bg-primary" />
-                    )}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <span className={`text-sm font-medium block ${
-                      publishMode === "schedule" ? "text-gray-900 dark:text-white" : "text-text-secondary"
-                    }`}>
-                      {t.publish.schedulePost}
-                    </span>
-                    <span className="text-xs text-text-muted">{t.publish.schedulePostDesc}</span>
-                  </div>
-                  <svg className={`w-5 h-5 shrink-0 ${publishMode === "schedule" ? "text-primary" : "text-text-muted"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
-                </button>
-              </div>
-
-              {/* Schedule confirmed preview — "Ce post sera publié le ..." */}
-              {publishMode === "schedule" && scheduleConfirmed && !showSchedulePicker && (
-                <motion.div
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mt-3 flex items-center gap-3 p-4 bg-accent/5 border border-accent/20 rounded-xl"
-                >
-                  <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
-                    <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs text-text-muted uppercase tracking-wide font-medium">
-                      {t.publish.scheduledFor}
-                    </p>
-                    <p className="text-base font-semibold text-gray-900 dark:text-white mt-0.5 tabular-nums">
-                      {formattedScheduleDateTime}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowSchedulePicker(true);
-                      setScheduleStep("date");
-                      setComposeView("schedule");
-                    }}
-                    className="shrink-0 text-sm text-primary font-medium hover:underline min-h-[44px] px-2 flex items-center"
-                  >
-                    {t.publish.changeSchedule}
-                  </button>
-                </motion.div>
-              )}
-
-              {/* Pro required notice for scheduling */}
-              {publishMode === "schedule" && !canSchedule && (
-                <motion.div
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mt-3 flex items-center gap-3 p-3 bg-warning/10 border border-warning/30 rounded-xl"
-                >
-                  <svg className="w-5 h-5 text-warning shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                  </svg>
-                  <div className="flex-1">
-                    <p className="text-sm font-medium text-gray-900 dark:text-white">{t.publish.proRequiredForSchedule}</p>
-                    <button
-                      onClick={() => { onClose(); router.push("/subscription"); }}
-                      className="text-xs text-primary font-medium mt-1 hover:underline"
-                    >
-                      {t.publish.upgradeToSchedule}
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* Schedule picker is rendered as the "schedule" sub-view below
-                  (back arrow + slide-in). The block kept here is unreachable
-                  (`{false && …}`) — the JSX is preserved so closures still
-                  resolve at parse time, but it never renders. */}
-              <AnimatePresence>
-                {false && publishMode === "schedule" && showSchedulePicker && canSchedule && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="mt-4 bg-gray-50/80 dark:bg-dark-elevated/60 rounded-2xl p-5 border border-gray-100 dark:border-dark-border/60">
-                      <AnimatePresence mode="wait">
-                        {scheduleStep === "date" && (
-                          <motion.div
-                            key="schedule-date"
-                            {...stepSwap()}
-                          >
-                            {/* Step header — left aligned, title + subtitle */}
-                            <div className="mb-4">
-                              <h4 className="text-base font-semibold text-gray-900 dark:text-white tracking-tight">
-                                {t.scheduler.whenPublish}
-                              </h4>
-                              <p className="text-xs text-text-muted mt-0.5">
-                                {t.scheduler.chooseDate}
-                              </p>
-                            </div>
-
-                            {/* Quick date shortcuts — pill chips, wrapping */}
-                            <div className="flex flex-wrap gap-2 mb-4">
-                              {[
-                                { label: t.scheduler.todayShort, days: 0, requiresValid: true },
-                                { label: t.scheduler.tomorrow, days: 1, requiresValid: false },
-                                { label: t.scheduler.in3Days, days: 3, requiresValid: false },
-                                { label: t.scheduler.oneWeek, days: 7, requiresValid: false },
-                              ].map(({ label, days, requiresValid }) => {
-                                const date = new Date();
-                                date.setDate(date.getDate() + days);
-                                date.setHours(0, 0, 0, 0);
-                                const selected = isDateSelected(date);
-                                const unavailable = requiresValid && !todayHasValidTimeSlots();
-                                return (
-                                  <button
-                                    key={days}
-                                    onClick={() => {
-                                      if (!unavailable && !isDateDisabled(date)) {
-                                        triggerHaptic("light");
-                                        setScheduledDate(date);
-                                        if (isDateToday(date)) {
-                                          setScheduledTime(getFirstAvailableTimeForToday());
-                                        } else {
-                                          setScheduledTime({ hour: 9, minute: 0 });
-                                        }
-                                        setScheduleStep("time");
-                                      }
-                                    }}
-                                    disabled={unavailable}
-                                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all min-h-[40px] whitespace-nowrap ${
-                                      unavailable ? "opacity-40 cursor-not-allowed bg-transparent text-text-muted border border-gray-200 dark:border-dark-border" :
-                                      selected ? "bg-primary text-white shadow-sm" :
-                                      "bg-white dark:bg-dark-card hover:bg-gray-50 dark:hover:bg-dark-hover text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-dark-border"
-                                    }`}
-                                  >
-                                    {label}
-                                  </button>
-                                );
-                              })}
-                            </div>
-
-                            {/* Calendar — minimal, Linear/Notion style */}
-                            <div className="bg-white dark:bg-dark-card rounded-xl p-4 border border-gray-100 dark:border-dark-border/60">
-                              <div className="flex items-center justify-between mb-3">
-                                <button
-                                  onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1))}
-                                  className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-hover min-w-[40px] min-h-[40px] flex items-center justify-center transition-colors"
-                                  aria-label="Previous month"
-                                >
-                                  <svg className="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                                  </svg>
-                                </button>
-                                <span className="text-base font-semibold text-gray-900 dark:text-white tracking-tight">
-                                  {getMonths(t)[currentMonth.getMonth()]} {currentMonth.getFullYear()}
-                                </span>
-                                <button
-                                  onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1))}
-                                  className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-hover min-w-[40px] min-h-[40px] flex items-center justify-center transition-colors"
-                                  aria-label="Next month"
-                                >
-                                  <svg className="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                                  </svg>
-                                </button>
-                              </div>
-                              <div className="grid grid-cols-7 gap-1 mb-1">
-                                {getDaysShort(t).map((day: string) => (
-                                  <div key={day} className="text-center text-[10px] text-text-muted font-semibold py-1.5 uppercase tracking-wider">
-                                    {day}
-                                  </div>
-                                ))}
-                              </div>
-                              <div className="grid grid-cols-7 gap-1">
-                                {calendarDays.map((date, index) => {
-                                  const selected = isDateSelected(date);
-                                  const today = isDateToday(date);
-                                  const disabled = isDateDisabled(date);
-                                  return (
-                                    <button
-                                      key={index}
-                                      onClick={() => {
-                                        if (date && !disabled) {
-                                          triggerHaptic("light");
-                                          setScheduledDate(date);
-                                          if (isDateToday(date)) {
-                                            setScheduledTime(getFirstAvailableTimeForToday());
-                                          } else {
-                                            setScheduledTime({ hour: 9, minute: 0 });
-                                          }
-                                          setScheduleStep("time");
-                                        }
-                                      }}
-                                      disabled={disabled}
-                                      className={`
-                                        aspect-square flex items-center justify-center text-sm rounded-lg transition-all min-h-[40px]
-                                        ${!date ? "invisible" : ""}
-                                        ${disabled ? "text-text-muted/25 cursor-not-allowed" : "cursor-pointer"}
-                                        ${selected ? "bg-primary text-white font-semibold shadow-sm" : ""}
-                                        ${today && !selected ? "ring-2 ring-inset ring-primary text-primary font-semibold" : ""}
-                                        ${!selected && !today && !disabled ? "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-dark-hover font-medium" : ""}
-                                      `}
-                                    >
-                                      {date?.getDate()}
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            </div>
-                          </motion.div>
-                        )}
-
-                        {scheduleStep === "time" && (
-                          <motion.div
-                            key="schedule-time"
-                            {...stepSwap()}
-                          >
-                            {/* Step header — left aligned with selected date subtitle */}
-                            <div className="mb-4 flex items-start justify-between gap-3">
-                              <div className="min-w-0">
-                                <h4 className="text-base font-semibold text-gray-900 dark:text-white tracking-tight">
-                                  {t.scheduler.chooseTime}
-                                </h4>
-                                <p className="text-xs text-text-muted mt-0.5 truncate">
-                                  {getDaysShort(t)[scheduledDate.getDay()]} {scheduledDate.getDate()} {getMonths(t)[scheduledDate.getMonth()]}
-                                </p>
-                              </div>
-                              <button
-                                onClick={() => setScheduleStep("date")}
-                                className="shrink-0 text-xs text-primary font-medium hover:underline min-h-[32px] px-2 flex items-center gap-1"
-                              >
-                                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                                </svg>
-                                {t.ui.changeDate}
-                              </button>
-                            </div>
-
-                            {/* Compact time dropdown — recommended slots + full list */}
-                            <TimeDropdown
-                              value={scheduledTime}
-                              isTimeDisabled={isTimeDisabled}
-                              onSelect={(hour, minute) => {
-                                setScheduledTime({ hour, minute });
-                                setScheduleConfirmed(true);
-                                setShowSchedulePicker(false);
-                                setComposeView("compose");
-                              }}
-                            />
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Free plan signature notice */}
-            {shouldShowFreeSignature(currentPlan) && (
-              <div className="flex items-start gap-2.5 p-3 bg-primary/5 border border-primary/15 rounded-lg">
-                <svg className="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <div>
-                  <p className="text-xs text-gray-700 dark:text-gray-300">
-                    {t.publish.freeSignatureNotice}
-                  </p>
-                  <p className="text-[11px] text-text-muted mt-1 italic">
-                    {FREE_PLAN_SIGNATURE.trim()}
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {/* Weekly publish quota indicator (Free plan) */}
-            {hasWeeklyPublishLimit && (
-              <div className={`flex items-start gap-2.5 p-3 rounded-lg border ${
-                weeklyLimitReached
-                  ? "bg-error/10 border-error/30"
-                  : "bg-gray-50 dark:bg-dark-bg border-gray-200 dark:border-dark-border/50"
-              }`}>
-                <svg className={`w-4 h-4 shrink-0 mt-0.5 ${weeklyLimitReached ? "text-error" : "text-text-muted"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-                <div className="flex-1">
-                  {weeklyLimitReached ? (
-                    <>
-                      <p className="text-sm font-medium text-error">
-                        {t.publish.weeklyLimitReached}
-                      </p>
-                      <p className="text-xs text-text-muted mt-1">
-                        {t.publish.weeklyLimitReachedDesc}
-                      </p>
-                      <button
-                        onClick={() => setShowUpgradeModal(true)}
-                        className="text-xs text-primary font-medium mt-2 hover:underline"
-                      >
-                        {t.publish.upgradeForUnlimited}
-                      </button>
-                    </>
-                  ) : (
-                    <p className="text-xs text-text-muted">
-                      {t.publish.weeklyPublishCount
-                        .replace("{used}", String(weeklyPublishUsed))
-                        .replace("{limit}", String(wpLimit))}
-                    </p>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* No platform selected warning */}
-            {noPlatformSelected && (
-              <div className="flex items-start gap-3 p-3 bg-error/10 border border-error/30 rounded-lg">
-                <svg className="w-5 h-5 text-error shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                </svg>
-                <p className="text-sm text-error">
-                  {t.ui.noPlatformSelectedFull}
-                </p>
-              </div>
-            )}
-
-            {/* Actions moved to Modal/BottomSheet footer prop (renderMobileFooter). */}
-          </motion.div>
+          {/* Publish-as — personal profile or an administered Company Page */}
+          {organizations.length > 0 && (
+            <select
+              value={authorTargetUrn}
+              onChange={(e) => {
+                triggerHaptic("selection");
+                setAuthorTargetUrn(e.target.value);
+              }}
+              aria-label={t.publish.publishAsLabel}
+              className="select-with-arrow h-11 w-full cursor-pointer appearance-none truncate rounded-xl border border-gray-200 pl-3 pr-9 text-[13px] font-medium focus:outline-none dark:border-dark-border dark:bg-[#0F1115] dark:text-white"
+            >
+              <option value="">
+                {linkedInConnection?.profileName
+                  ? `${linkedInConnection.profileName} — ${t.publish.publishAsPersonSuffix}`
+                  : t.publish.publishAsPersonSuffix}
+              </option>
+              {organizations.map((org) => (
+                <option key={org.urn} value={org.urn}>
+                  {org.name} — {t.publish.publishAsOrgSuffix}
+                </option>
+              ))}
+            </select>
           )}
-          {composeView === "schedule" && (
-          <motion.div
-            key="schedule-view"
-            {...stepSwap(1)}
-          >
-            {/* Back arrow header */}
-            <div className="flex items-center gap-2 mb-4 -mt-1">
+
+          <SegmentedControl
+            label={t.publish.visibilityLabel}
+            value={visibility}
+            options={visibilityOptions}
+            onChange={(id) => {
+              triggerHaptic("selection");
+              setVisibility(id);
+            }}
+          />
+
+          {/* Explain the metrics trade-off — honest about the LinkedIn limitation */}
+          {organizations.length > 0 && (
+            <p className="text-[11px] leading-snug text-text-muted">
+              {authorTargetUrn ? t.publish.publishAsOrgMetricsHint : t.publish.publishAsPersonMetricsHint}
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* When */}
+      <div className="space-y-2">
+        <p className="text-[13px] font-semibold text-gray-900 dark:text-white">{t.publish.publishingOptions}</p>
+        <SegmentedControl
+          label={t.publish.publishingOptions}
+          value={publishMode}
+          options={[
+            { id: "now" as PublishMode, label: t.publish.publishNow, icon: <Send className="h-3.5 w-3.5" /> },
+            { id: "schedule" as PublishMode, label: t.publish.schedulePost, icon: <CalendarDays className="h-3.5 w-3.5" /> },
+          ]}
+          onChange={choosePublishMode}
+        />
+
+        {videoBlocksSchedule && (
+          <div ref={revealOnMount} role="alert" className="rounded-xl border border-warning/30 bg-warning/10 px-3 py-2.5">
+            <p className="flex items-start gap-2 text-[13px] font-medium leading-snug text-gray-900 dark:text-white">
+              <Video aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
+              {t.publish.videoScheduleUnsupported}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 pl-6">
               <button
                 type="button"
-                onClick={() => {
-                  triggerHaptic("light");
-                  setComposeView("compose");
-                  /* If user backs out before confirming, keep them on
-                   * "Publish now" so the modal isn't stuck in an unfinishable
-                   * "schedule" state. Their date/time selections are preserved. */
-                  if (!scheduleConfirmed) setPublishMode("now");
-                }}
-                aria-label={t.dashboard.back}
-                className="p-2 -ml-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-hover transition-colors min-w-[40px] min-h-[40px] flex items-center justify-center"
+                onClick={() => choosePublishMode("now")}
+                className="no-min-size min-h-[32px] text-xs font-semibold text-primary hover:underline"
               >
-                <svg className="w-5 h-5 text-gray-700 dark:text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
+                {t.publish.publishNow}
               </button>
-              <h3 className="text-base font-semibold text-gray-900 dark:text-white tracking-tight">
-                {t.publish.schedulePost}
-              </h3>
-            </div>
-
-            <div className="bg-gray-50/80 dark:bg-dark-elevated/60 rounded-2xl p-5 border border-gray-100 dark:border-dark-border/60">
-              <AnimatePresence mode="wait">
-                {scheduleStep === "date" && (
-                  <motion.div
-                    key="schedule-date"
-                    {...stepSwap()}
-                  >
-                    <div className="mb-4">
-                      <h4 className="text-base font-semibold text-gray-900 dark:text-white tracking-tight">
-                        {t.scheduler.whenPublish}
-                      </h4>
-                      <p className="text-xs text-text-muted mt-0.5">
-                        {t.scheduler.chooseDate}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {[
-                        { label: t.scheduler.todayShort, days: 0, requiresValid: true },
-                        { label: t.scheduler.tomorrow, days: 1, requiresValid: false },
-                        { label: t.scheduler.in3Days, days: 3, requiresValid: false },
-                        { label: t.scheduler.oneWeek, days: 7, requiresValid: false },
-                      ].map(({ label, days, requiresValid }) => {
-                        const date = new Date();
-                        date.setDate(date.getDate() + days);
-                        date.setHours(0, 0, 0, 0);
-                        const selected = isDateSelected(date);
-                        const unavailable = requiresValid && !todayHasValidTimeSlots();
-                        return (
-                          <button
-                            key={days}
-                            onClick={() => {
-                              if (!unavailable && !isDateDisabled(date)) {
-                                triggerHaptic("light");
-                                setScheduledDate(date);
-                                if (isDateToday(date)) {
-                                  setScheduledTime(getFirstAvailableTimeForToday());
-                                } else {
-                                  setScheduledTime({ hour: 9, minute: 0 });
-                                }
-                                setScheduleStep("time");
-                              }
-                            }}
-                            disabled={unavailable}
-                            className={`px-4 py-2 rounded-full text-sm font-medium transition-all min-h-[40px] whitespace-nowrap ${
-                              unavailable ? "opacity-40 cursor-not-allowed bg-transparent text-text-muted border border-gray-200 dark:border-dark-border" :
-                              selected ? "bg-primary text-white shadow-sm" :
-                              "bg-white dark:bg-dark-card hover:bg-gray-50 dark:hover:bg-dark-hover text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-dark-border"
-                            }`}
-                          >
-                            {label}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="bg-white dark:bg-dark-card rounded-xl p-4 border border-gray-100 dark:border-dark-border/60">
-                      <div className="flex items-center justify-between mb-3">
-                        <button
-                          onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1))}
-                          className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-hover min-w-[40px] min-h-[40px] flex items-center justify-center transition-colors"
-                          aria-label="Previous month"
-                        >
-                          <svg className="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                          </svg>
-                        </button>
-                        <span className="text-base font-semibold text-gray-900 dark:text-white tracking-tight">
-                          {getMonths(t)[currentMonth.getMonth()]} {currentMonth.getFullYear()}
-                        </span>
-                        <button
-                          onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1))}
-                          className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-hover min-w-[40px] min-h-[40px] flex items-center justify-center transition-colors"
-                          aria-label="Next month"
-                        >
-                          <svg className="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                          </svg>
-                        </button>
-                      </div>
-                      <div className="grid grid-cols-7 gap-1 mb-1">
-                        {getDaysShort(t).map((day: string) => (
-                          <div key={day} className="text-center text-[10px] text-text-muted font-semibold py-1.5 uppercase tracking-wider">
-                            {day}
-                          </div>
-                        ))}
-                      </div>
-                      <div className="grid grid-cols-7 gap-1">
-                        {calendarDays.map((date, index) => {
-                          const selected = isDateSelected(date);
-                          const today = isDateToday(date);
-                          const disabled = isDateDisabled(date);
-                          return (
-                            <button
-                              key={index}
-                              onClick={() => {
-                                if (date && !disabled) {
-                                  triggerHaptic("light");
-                                  setScheduledDate(date);
-                                  if (isDateToday(date)) {
-                                    setScheduledTime(getFirstAvailableTimeForToday());
-                                  } else {
-                                    setScheduledTime({ hour: 9, minute: 0 });
-                                  }
-                                  setScheduleStep("time");
-                                }
-                              }}
-                              disabled={disabled}
-                              className={`
-                                aspect-square flex items-center justify-center text-sm rounded-lg transition-all min-h-[40px]
-                                ${!date ? "invisible" : ""}
-                                ${disabled ? "text-text-muted/25 cursor-not-allowed" : "cursor-pointer"}
-                                ${selected ? "bg-primary text-white font-semibold shadow-sm" : ""}
-                                ${today && !selected ? "ring-2 ring-inset ring-primary text-primary font-semibold" : ""}
-                                ${!selected && !today && !disabled ? "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-dark-hover font-medium" : ""}
-                              `}
-                            >
-                              {date?.getDate()}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-
-                {scheduleStep === "time" && (
-                  <motion.div
-                    key="schedule-time"
-                    {...stepSwap()}
-                  >
-                    <div className="mb-4 flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <h4 className="text-base font-semibold text-gray-900 dark:text-white tracking-tight">
-                          {t.scheduler.chooseTime}
-                        </h4>
-                        <p className="text-xs text-text-muted mt-0.5 truncate">
-                          {getDaysShort(t)[scheduledDate.getDay()]} {scheduledDate.getDate()} {getMonths(t)[scheduledDate.getMonth()]}
-                        </p>
-                      </div>
-                      <button
-                        onClick={() => setScheduleStep("date")}
-                        className="shrink-0 text-xs text-primary font-medium hover:underline min-h-[32px] px-2 flex items-center gap-1"
-                      >
-                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                        </svg>
-                        {t.ui.changeDate}
-                      </button>
-                    </div>
-
-                    <TimeDropdown
-                      value={scheduledTime}
-                      isTimeDisabled={isTimeDisabled}
-                      onSelect={(hour, minute) => {
-                        setScheduledTime({ hour, minute });
-                        setScheduleConfirmed(true);
-                        setShowSchedulePicker(false);
-                        setComposeView("compose");
-                      }}
-                    />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </motion.div>
-          )}
-          </AnimatePresence>
-        )}
-
-        {/* Confirm Step */}
-        {step === "confirm" && (
-          <div className="space-y-5 text-center">
-            <div className={`w-16 h-16 mx-auto rounded-full flex items-center justify-center ${
-              publishMode === "schedule" ? "bg-primary/20" : "bg-warning/20"
-            }`}>
-              {publishMode === "schedule" ? (
-                <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              ) : (
-                <svg className="w-8 h-8 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                </svg>
-              )}
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                {publishMode === "schedule" ? t.ui.confirmScheduling : t.ui.confirmPublish}
-              </h3>
-              {publishMode === "schedule" ? (
-                <>
-                  <p className="text-text-secondary text-sm">
-                    {t.publish.confirmScheduleDesc}
-                  </p>
-                  <p className="text-primary font-semibold text-base mt-2">{formattedScheduleDateTime}</p>
-                  <p className="text-xs text-text-muted mt-1">{timezone}</p>
-                </>
-              ) : (
-                <p className="text-text-secondary text-sm">
-                  {t.publish.confirmPublishDesc}{" "}
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {selectedPlatforms.map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(", ")}
-                  </span>
-                  {selectedPlatforms.includes("linkedin") && (
-                    <span>
-                      {" "}({visibility === "PUBLIC" ? "public" : t.publish.connectionsOnly})
-                    </span>
-                  )}
-                  .
-                </p>
-              )}
-            </div>
-            {/* Actions moved to Modal/BottomSheet footer prop (renderMobileFooter). */}
-          </div>
-        )}
-
-        {/* Publishing Step */}
-        {step === "publishing" && (
-          <div className="text-center py-8">
-            {/* Circular Progress */}
-            <div className="relative w-28 h-28 mx-auto mb-6">
-              <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="42"
-                  fill="none"
-                  stroke="rgba(248, 147, 93, 0.2)"
-                  strokeWidth="8"
-                />
-                <motion.circle
-                  cx="50"
-                  cy="50"
-                  r="42"
-                  fill="none"
-                  stroke="#F8935D"
-                  strokeWidth="8"
-                  strokeLinecap="round"
-                  strokeDasharray={2 * Math.PI * 42}
-                  initial={{ strokeDashoffset: 2 * Math.PI * 42 }}
-                  animate={{ strokeDashoffset: 2 * Math.PI * 42 * (1 - progress / 100) }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                />
-              </svg>
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <svg className="w-6 h-6 text-primary mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                </svg>
-                <span className="text-lg font-bold text-gray-900 dark:text-white">{progress}%</span>
-              </div>
-            </div>
-
-            {/* Dynamic message */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={publishMessage}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.2 }}
-              >
-                <p className="text-gray-900 dark:text-white font-semibold text-lg mb-2">
-                  {progress === 100 ? (
-                    <span className="flex items-center justify-center gap-2">
-                      {publishMode === "schedule" ? t.publish.postScheduled : t.publish.itsLive} <span className="text-xl">{publishMode === "schedule" ? "\u2705" : "\uD83D\uDE80"}</span>
-                    </span>
-                  ) : (
-                    publishMode === "schedule" ? t.publish.schedulingPost : publishMessage
-                  )}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Progress bar */}
-            <div className="mt-6 mx-auto max-w-xs">
-              <div className="h-1.5 bg-gray-200 dark:bg-dark-border rounded-full overflow-hidden">
-                <motion.div
-                  className="h-full bg-primary rounded-full"
-                  initial={{ width: 0 }}
-                  animate={{ width: `${progress}%` }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                />
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Success Step */}
-        {step === "success" && (
-          <div className="text-center py-6">
-            <motion.div
-              className="w-20 h-20 mx-auto mb-6 rounded-full bg-accent/20 flex items-center justify-center"
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", damping: 15, stiffness: 200 }}
-            >
-              <motion.svg
-                className="w-10 h-10 text-accent"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-              </motion.svg>
-            </motion.div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-              {publishMode === "schedule" ? t.publish.postScheduled : t.publish.postPublished}
-            </h3>
-            <p className="text-text-secondary text-sm mb-6">
-              {publishMode === "schedule" ? (
-                <>
-                  {t.publish.scheduledSuccessfully}
-                  <br />
-                  <span className="text-primary font-medium">{formattedScheduleDateTime}</span>
-                </>
-              ) : (
-                <>{t.publish.publishedSuccessfully}{publishedLinks.length > 1 ? t.publish.publishedOnSelectedPlatforms : ""}.</>
-              )}
-            </p>
-            {publishMode === "now" && publishedLinks.length > 0 && (
-              <div className="flex flex-col gap-2 mb-6">
-                {publishedLinks.map((link) => {
-                  const config = PLATFORM_LINK_CONFIG[link.platform] || { color: "text-primary hover:text-primary/80", label: link.platform };
-                  return (
-                    <a
-                      key={link.platform}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center justify-center gap-2 ${config.color} transition-colors min-h-[44px] px-4 text-sm font-medium`}
-                      aria-label={`${t.publish.viewPostOn} ${config.label}`}
-                    >
-                      {t.publish.viewPostOn} {config.label}
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
-                    </a>
-                  );
-                })}
-              </div>
-            )}
-            {publishMode === "schedule" && (
               <button
-                onClick={() => { handleClose(); router.push("/schedule"); }}
-                className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors min-h-[44px] px-4 text-sm font-medium mb-4"
+                type="button"
+                onClick={handleRemoveVideo}
+                className="no-min-size min-h-[32px] text-xs font-semibold text-gray-600 hover:underline dark:text-gray-300"
               >
-                {t.publish.viewSchedule}
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
+                {t.publish.removeVideo}
               </button>
-            )}
-            <Button fullWidth onClick={handleClose} className="min-h-[52px]">
-              {t.common.close}
-            </Button>
+            </div>
           </div>
         )}
 
-        {/* Error Step */}
-        {step === "error" && (
-          <div className="space-y-5 text-center">
-            <div className="w-16 h-16 mx-auto rounded-full bg-error/20 flex items-center justify-center">
-              <svg className="w-8 h-8 text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 6L18 18M6 18L18 6" />
-              </svg>
-            </div>
+        {publishMode === "schedule" && canSchedule && !video && (
+          <button
+            type="button"
+            onClick={openSchedulePicker}
+            className="flex w-full items-center gap-3 rounded-xl border border-primary/25 bg-primary/5 px-3 py-2.5 text-left transition-colors hover:border-primary/60"
+          >
+            <Clock aria-hidden className="h-4 w-4 shrink-0 text-primary" />
+            <span className="min-w-0 flex-1">
+              {scheduleConfirmed ? (
+                <>
+                  <span className="block text-[11px] text-text-muted">{t.publish.scheduledFor}</span>
+                  <span className="block text-[13px] font-semibold tabular-nums text-gray-900 dark:text-white">
+                    {formattedScheduleDateTime}
+                  </span>
+                </>
+              ) : (
+                <span className="block text-[13px] font-medium text-gray-900 dark:text-white">
+                  {t.scheduler.chooseDate}
+                </span>
+              )}
+            </span>
+            {scheduleConfirmed && (
+              <span className="shrink-0 text-xs font-semibold text-primary">{t.publish.changeSchedule}</span>
+            )}
+          </button>
+        )}
+
+        {publishMode === "schedule" && !canSchedule && (
+          <div className="flex items-start gap-2.5 rounded-xl border border-warning/30 bg-warning/10 px-3 py-2.5">
+            <Lock aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">{t.publish.publishFailed}</h3>
-              <p className="text-error text-sm">{error}</p>
+              <p className="text-[13px] font-medium text-gray-900 dark:text-white">{t.publish.proRequiredForSchedule}</p>
+              <button
+                type="button"
+                onClick={() => { onClose(); router.push("/subscription"); }}
+                className="no-min-size mt-0.5 text-xs font-semibold text-primary hover:underline"
+              >
+                {t.publish.upgradeToSchedule}
+              </button>
             </div>
-            {/* Actions moved to Modal/BottomSheet footer prop (renderMobileFooter). */}
           </div>
         )}
-      </>
+      </div>
+
+      {/* Daily quota — only for Pro users */}
+      {quota && quota.plan === "pro" && (
+        <div className={`flex items-center gap-2 text-xs ${canPublish ? "text-text-muted" : "text-error"}`}>
+          <Zap aria-hidden className="h-3.5 w-3.5 shrink-0" />
+          <span className="flex-1">
+            {canPublish ? (
+              <>
+                <span className="font-semibold text-gray-900 dark:text-white">{quota.remaining}</span>{" "}
+                {quota.remaining > 1 ? t.publish.remainingPublicationsPlural : t.publish.remainingPublications}{" "}
+                {quota.remaining > 1 ? t.publish.remainingTodayPlural : t.publish.remainingToday}
+              </>
+            ) : (
+              t.publish.dailyLimitReached
+            )}
+          </span>
+          {!canPublish && (
+            <button type="button" onClick={() => setShowUpgradeModal(true)} className="font-semibold text-primary">
+              {t.publish.upgradeToMax}
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Weekly quota — Free plan */}
+      {hasWeeklyPublishLimit && (
+        weeklyLimitReached ? (
+          <div className="rounded-xl border border-error/30 bg-error/10 px-3 py-2.5">
+            <p className="text-[13px] font-semibold text-error">{t.publish.weeklyLimitReached}</p>
+            <p className="mt-0.5 text-xs text-text-muted">{t.publish.weeklyLimitReachedDesc}</p>
+            <button
+              type="button"
+              onClick={() => setShowUpgradeModal(true)}
+              className="no-min-size mt-1.5 text-xs font-semibold text-primary hover:underline"
+            >
+              {t.publish.upgradeForUnlimited}
+            </button>
+          </div>
+        ) : (
+          <p className="flex items-center gap-2 text-xs text-text-muted">
+            <CalendarDays aria-hidden className="h-3.5 w-3.5 shrink-0" />
+            {t.publish.weeklyPublishCount
+              .replace("{used}", String(weeklyPublishUsed))
+              .replace("{limit}", String(wpLimit))}
+          </p>
+        )
+      )}
+    </div>
+  );
+
+  const renderSchedulePicker = () => (
+    <SchedulePicker
+      step={scheduleStep}
+      onStepChange={setScheduleStep}
+      onBack={closeSchedulePicker}
+      monthLabel={`${getMonths(t)[currentMonth.getMonth()]} ${currentMonth.getFullYear()}`}
+      weekdays={getDaysShort(t)}
+      calendarDays={calendarDays}
+      onShiftMonth={(offset) =>
+        setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + offset))
+      }
+      isDateDisabled={isDateDisabled}
+      isDateToday={isDateToday}
+      isDateSelected={isDateSelected}
+      todayAvailable={todayHasValidTimeSlots()}
+      onPickDate={pickScheduleDate}
+      selectedDateLabel={`${getDaysShort(t)[scheduledDate.getDay()]} ${scheduledDate.getDate()} ${getMonths(t)[scheduledDate.getMonth()]}`}
+      time={scheduledTime}
+      isTimeDisabled={isTimeDisabled}
+      onPickTime={pickScheduleTime}
+    />
+  );
+
+  /** Settings, or the schedule picker that slides over them. */
+  const renderSettingsPane = (mobilePostCard?: React.ReactNode) => (
+    <AnimatePresence mode="wait" initial={false}>
+      {composeView === "compose" ? (
+        <motion.div key="compose-view" {...stepSwap(-1)} className={mobilePostCard ? "space-y-3" : ""}>
+          {mobilePostCard}
+          {renderSettings()}
+        </motion.div>
+      ) : (
+        <motion.div key="schedule-view" {...stepSwap(1)}>
+          {renderSchedulePicker()}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+
+  const renderComposer = () => {
+    // Mobile: one column — the post, then the settings.
+    if (isMobile) return renderSettingsPane(renderPostCard());
+
+    // Desktop: the post on the left, the settings on the right, side by side so
+    // that nothing important sits below the fold.
+    return (
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_376px]">
+        <div className="flex min-h-0 flex-col overflow-y-auto overscroll-contain bg-[#FFF7F3] p-5 dark:bg-[#0F1115]">
+          {renderPostCard()}
+        </div>
+        <div className="min-h-0 overflow-y-auto overscroll-contain border-l border-gray-100 px-5 py-3 dark:border-dark-border">
+          {renderSettingsPane()}
+        </div>
+      </div>
     );
   };
 
-  // Mobile footer — fixed at bottom of BottomSheet, outside scroll.
+  // Content to render inside modal/bottom sheet
+  const renderContent = () => {
+    if (step === "confirm") {
+      const details: { icon: React.ReactNode; label: string }[] = [];
+      if (linkedInSelected) {
+        details.push({ icon: <span className="[&>svg]:h-3.5 [&>svg]:w-3.5">{visibilityOption.icon}</span>, label: visibilityOption.label });
+        if (authorOrg) details.push({ icon: <Building2 className="h-3.5 w-3.5" />, label: authorOrg.name });
+      }
+      // Media is listed only when it will actually be published (LinkedIn)
+      if (linkedInSelected && images.length > 0) {
+        details.push({ icon: <ImageIcon className="h-3.5 w-3.5" />, label: `${t.publish.images} · ${images.length}` });
+      }
+      if (linkedInSelected && video) details.push({ icon: <Video className="h-3.5 w-3.5" />, label: t.publish.video });
+
+      return (
+        <ConfirmView
+          isSchedule={publishMode === "schedule"}
+          platforms={selectedOptions}
+          scheduleLabel={formattedScheduleDateTime}
+          timezone={timezone}
+          details={details}
+          excerpt={editedContent}
+          warning={mediaNotice}
+        />
+      );
+    }
+
+    if (step === "publishing") {
+      return (
+        <PublishingView
+          progress={progress}
+          platforms={selectedOptions}
+          message={
+            progress === 100
+              ? publishMode === "schedule" ? t.publish.postScheduled : t.publish.itsLive
+              : publishMode === "schedule" ? t.publish.schedulingPost : publishMessage
+          }
+        />
+      );
+    }
+
+    if (step === "success") {
+      return (
+        <SuccessView
+          title={publishMode === "schedule" ? t.publish.postScheduled : t.publish.postPublished}
+          description={
+            publishMode === "schedule" ? (
+              <>
+                {t.publish.scheduledSuccessfully}
+                <br />
+                <span className="font-medium text-primary">{formattedScheduleDateTime}</span>
+              </>
+            ) : (
+              <>{t.publish.publishedSuccessfully}{publishedLinks.length > 1 ? t.publish.publishedOnSelectedPlatforms : ""}.</>
+            )
+          }
+          links={
+            publishMode === "now"
+              ? publishedLinks.map((link) => ({
+                  ...link,
+                  option: ALL_PLATFORMS.find((p) => p.name === link.platform),
+                }))
+              : []
+          }
+          scheduleLink={
+            publishMode === "schedule"
+              ? () => { handleClose(); router.push("/schedule"); }
+              : undefined
+          }
+          onClose={handleClose}
+        />
+      );
+    }
+
+    if (step === "error") return <ErrorView title={t.publish.publishFailed} error={error} />;
+
+    return renderComposer();
+  };
+
+  /** Why the main button is disabled, in words. */
+  const blockedReason = noPlatformSelected
+    ? t.ui.noPlatformSelected
+    : !editedContent.trim()
+    ? t.ui.writeContentPlaceholder
+    : overLimit
+    ? `${overLimit.name} : ${characterCount} / ${overLimit.limit}`
+    : weeklyLimitReached
+    ? t.publish.weeklyLimitReached
+    : videoBlocksSchedule
+    ? t.publish.videoScheduleUnsupported
+    : scheduleNotReady
+    ? t.publish.scheduleRequired
+    : null;
+
+  // The settings warning already says it, with the ways out: don't print the
+  // same sentence twice. (Behind the schedule picker, the footer says it.)
+  const explainedInSettings =
+    composeView === "compose" && blockedReason === t.publish.videoScheduleUnsupported;
+  const footerReason = explainedInSettings ? null : blockedReason;
+
+  const renderPrimaryButton = (className: string) => (
+    <Button
+      onClick={handleConfirm}
+      disabled={cannotPublishOrSchedule}
+      /* Not the gradient variant when disabled: light mode forces white text
+         on gradient buttons, which is unreadable on a grey one. */
+      variant={cannotPublishOrSchedule ? "ghost" : "primary"}
+      className={`!rounded-xl !font-semibold ${className} ${
+        cannotPublishOrSchedule ? "!bg-gray-100 !text-gray-500 !opacity-100 dark:!bg-[#2A3040] dark:!text-gray-400" : ""
+      }`}
+    >
+      {publishMode === "schedule" ? (
+        <CalendarDays aria-hidden className="mr-2 h-4 w-4" />
+      ) : (
+        <Send aria-hidden className="mr-2 h-4 w-4" />
+      )}
+      {publishMode === "schedule" ? t.scheduler.scheduleBtn : t.publish.publish}
+    </Button>
+  );
+
+  // Footer — fixed at the bottom of the dialog, outside the scroll area.
   // Always render in preview/confirm/error so the modal stays usable even when
   // LinkedIn isn't connected — the publish button is gated by
   // cannotPublishOrSchedule (which becomes true when no connected platform is
   // selected).
-  const renderMobileFooter = () => {
+  const renderFooter = () => {
     if (step === "preview") {
+      if (isMobile) {
+        return (
+          <>
+            {footerReason && (
+              <p className="mb-2 text-center text-xs font-medium text-amber-700 dark:text-amber-400">{footerReason}</p>
+            )}
+            {renderPrimaryButton("w-full min-h-[52px]")}
+          </>
+        );
+      }
       return (
-        <div className="flex gap-3">
-          <Button
-            variant="secondary"
-            fullWidth
-            onClick={handleClose}
-            className="min-h-[52px]"
-          >
+        <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1 pr-2" aria-live="polite">
+            {explainedInSettings ? null : footerReason ? (
+              <p className="flex items-center gap-2 text-[13px] font-medium text-amber-700 dark:text-amber-400">
+                <AlertCircle aria-hidden className="h-4 w-4 shrink-0" />
+                <span className="line-clamp-2 leading-snug">{footerReason}</span>
+              </p>
+            ) : (
+              <div className="flex items-center gap-2.5">
+                <span className="flex shrink-0 -space-x-1.5">
+                  {selectedOptions.map((p) => (
+                    <span
+                      key={p.id}
+                      title={p.name}
+                      className={`flex h-7 w-7 items-center justify-center rounded-full border border-gray-200 bg-white dark:border-dark-border dark:bg-[#16191F] [&>svg]:h-3.5 [&>svg]:w-3.5 ${p.color}`}
+                    >
+                      {p.icon}
+                    </span>
+                  ))}
+                </span>
+                <span className="truncate text-[13px] text-gray-600 dark:text-gray-300">
+                  {publishMode === "schedule" ? formattedScheduleDateTime : t.publish.publishNowDesc}
+                </span>
+              </div>
+            )}
+          </div>
+          <Button variant="ghost" onClick={handleClose} className="min-h-[44px] !rounded-xl px-4 text-sm">
             {t.templates.cancel}
           </Button>
-          <Button
-            fullWidth
-            onClick={handleConfirm}
-            disabled={cannotPublishOrSchedule}
-            className={`min-h-[52px] ${
-              cannotPublishOrSchedule
-                ? "bg-gray-100 dark:bg-dark-hover border-gray-200 dark:border-dark-border cursor-not-allowed opacity-50"
-                : "bg-primary hover:bg-primary-hover border-none"
-            }`}
-          >
-            {publishMode === "schedule" ? (
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-            ) : (
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-              </svg>
-            )}
-            {publishMode === "schedule" ? t.scheduler.scheduleBtn : t.publish.publish}
-          </Button>
+          {renderPrimaryButton("min-h-[44px] min-w-[168px] text-sm")}
         </div>
       );
     }
@@ -2272,19 +1528,14 @@ export default function PublishToLinkedInModal({
     if (step === "confirm") {
       return (
         <div className="flex gap-3">
-          <Button
-            variant="secondary"
-            fullWidth
-            onClick={() => setStep("preview")}
-            className="min-h-[52px]"
-          >
+          <Button variant="secondary" fullWidth onClick={() => setStep("preview")} className="min-h-[48px] !rounded-xl">
             {t.publish.back}
           </Button>
           <Button
             fullWidth
             onClick={publishMode === "schedule" ? handleScheduleSubmit : handlePublish}
             isLoading={isScheduleSubmitting || isUploading}
-            className="bg-primary hover:bg-primary-hover border-none min-h-[52px]"
+            className="min-h-[48px] !rounded-xl !font-semibold"
           >
             {publishMode === "schedule" ? t.publish.yesSchedule : t.publish.yesPublish}
           </Button>
@@ -2295,10 +1546,10 @@ export default function PublishToLinkedInModal({
     if (step === "error") {
       return (
         <div className="flex gap-3">
-          <Button variant="secondary" fullWidth onClick={handleClose} className="min-h-[52px]">
+          <Button variant="secondary" fullWidth onClick={handleClose} className="min-h-[48px] !rounded-xl">
             {t.common.close}
           </Button>
-          <Button fullWidth onClick={handleRetry} className="min-h-[52px]">
+          <Button fullWidth onClick={handleRetry} className="min-h-[48px] !rounded-xl !font-semibold">
             {t.publish.retry}
           </Button>
         </div>
@@ -2308,6 +1559,9 @@ export default function PublishToLinkedInModal({
     return undefined;
   };
 
+  const isComposer = step === "preview";
+  const dialogTitle = step === "success" ? "" : step === "error" ? t.publish.error : t.ui.publishContent;
+
   // Render mobile (BottomSheet) or desktop (Modal)
   return (
     <>
@@ -2315,9 +1569,12 @@ export default function PublishToLinkedInModal({
         <BottomSheet
           isOpen={isOpen}
           onClose={handleClose}
-          title={step === "success" ? "" : step === "error" ? t.publish.error : t.ui.publishContent}
+          title={dialogTitle}
           swipeToDismiss={step !== "publishing"}
-          footer={renderMobileFooter()}
+          footer={renderFooter()}
+          flexBody
+          backdropClassName={BACKDROP}
+          initialFocus="container"
         >
           {renderContent()}
         </BottomSheet>
@@ -2325,9 +1582,18 @@ export default function PublishToLinkedInModal({
         <Modal
           isOpen={isOpen}
           onClose={handleClose}
-          title={step === "success" ? "" : step === "error" ? t.publish.error : t.ui.publishContent}
-          size="md"
-          footer={renderMobileFooter()}
+          title={dialogTitle}
+          size={isComposer ? "composer" : "md"}
+          className={
+            isComposer
+              ? "!rounded-3xl h-[min(calc(100dvh-32px),720px)] !max-h-[min(calc(100dvh-32px),720px)]"
+              : "!rounded-3xl !max-h-[92dvh]"
+          }
+          bodyClassName={isComposer ? "flex flex-col overflow-hidden" : undefined}
+          compact
+          backdropClassName={BACKDROP}
+          initialFocus="container"
+          footer={renderFooter()}
         >
           {renderContent()}
         </Modal>
@@ -2350,13 +1616,9 @@ export default function PublishToLinkedInModal({
         onChange={setEditedContent}
         placeholder={t.ui.writeContentPlaceholder}
         title={t.publish.postContent}
-        platformLimits={[
-          ...(selectedPlatforms.includes("linkedin") ? [{ name: "LinkedIn", limit: linkedInLimit }] : []),
-          ...(selectedPlatforms.includes("threads") ? [{ name: "Threads", limit: threadsLimit }] : []),
-          ...(selectedPlatforms.includes("bluesky") ? [{ name: "Bluesky", limit: blueskyLimit }] : []),
-          ...(selectedPlatforms.includes("mastodon") ? [{ name: "Mastodon", limit: mastodonLimit }] : []),
-          ...(selectedPlatforms.includes("discord") ? [{ name: "Discord", limit: discordLimit }] : []),
-        ]}
+        cancelLabel={t.common.cancel}
+        saveLabel={t.common.confirm}
+        platformLimits={activeLimits}
       />
 
       {/* Lightweight connect popup — overlays the modal, never blocks it. */}

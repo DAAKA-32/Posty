@@ -18,6 +18,8 @@ interface FullScreenTextEditorProps {
   maxLength?: number;
   platformLimits?: { name: string; limit: number }[];
   title?: string;
+  cancelLabel?: string;
+  saveLabel?: string;
 }
 
 export default function FullScreenTextEditor({
@@ -28,6 +30,8 @@ export default function FullScreenTextEditor({
   placeholder,
   platformLimits,
   title,
+  cancelLabel,
+  saveLabel,
 }: FullScreenTextEditorProps) {
   return (
     <MobileFullScreenEditor
@@ -38,6 +42,8 @@ export default function FullScreenTextEditor({
       placeholder={placeholder}
       platformLimits={platformLimits}
       title={title}
+      cancelLabel={cancelLabel}
+      saveLabel={saveLabel}
     />
   );
 }

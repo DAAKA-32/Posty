@@ -2,7 +2,7 @@
 
 import { ReactNode, useEffect, useRef, useState, useId, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence, PanInfo, useAnimation, useMotionValue, useTransform } from "framer-motion";
+import { motion, AnimatePresence, PanInfo, useAnimation, useDragControls, useMotionValue, useTransform } from "framer-motion";
 import { useFocusTrap } from "@/hooks/input/useFocusTrap";
 import { useHapticFeedback } from "@/hooks/ui/useHapticFeedback";
 import { useScrollLock } from "@/hooks/ui/useScrollLock";
@@ -24,6 +24,17 @@ interface BottomSheetProps {
   description?: string;
   /** Snap points as percentages (e.g., [0.5, 1] for half and full) */
   snapPoints?: number[];
+  /**
+   * Lays the sheet out as a flex column: the body takes whatever height the
+   * header and footer leave (no hard-coded chrome height, so a taller footer
+   * is never clipped), and only the drag handle starts a swipe, so touch
+   * scrolling inside the body is never captured by the sheet.
+   */
+  flexBody?: boolean;
+  /** Replaces the default dark backdrop. */
+  backdropClassName?: string;
+  /** "container" keeps the ring off the close button when the sheet opens. */
+  initialFocus?: "first" | "container";
 }
 
 // iOS-native spring animation - slightly bouncy feel
@@ -65,9 +76,13 @@ export default function BottomSheet({
   height = "auto",
   swipeToDismiss = true,
   description,
+  flexBody = false,
+  backdropClassName,
+  initialFocus = "first",
 }: BottomSheetProps) {
   const { t } = useLanguage();
   const controls = useAnimation();
+  const dragControls = useDragControls();
   const sheetRef = useRef<HTMLDivElement>(null);
   const [sheetHeight, setSheetHeight] = useState(0);
   const [isMounted, setIsMounted] = useState(false);
@@ -101,7 +116,7 @@ export default function BottomSheet({
   // Focus trap for accessibility
   const focusTrapRef = useFocusTrap<HTMLDivElement>({
     enabled: isOpen,
-    initialFocus: "first",
+    initialFocus,
     returnFocus: true,
   });
 
@@ -260,7 +275,7 @@ export default function BottomSheet({
           {/* Backdrop - covers entire screen including sidebar */}
           {/* Use bg-black/80 as fallback for iOS which has issues with backdrop-blur */}
           <motion.div
-            className="absolute inset-0 bg-black/80 ios-backdrop-blur"
+            className={`absolute inset-0 ${backdropClassName ?? "bg-black/80 ios-backdrop-blur"}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -278,13 +293,15 @@ export default function BottomSheet({
               relative w-full bg-white dark:bg-dark-card border-t border-gray-200 dark:border-dark-border
               rounded-t-3xl shadow-elevated overflow-hidden
               ios-bottomsheet-content will-change-transform
+              focus:outline-none focus-visible:!outline-none
+              ${flexBody ? 'flex flex-col' : ''}
               ${isDragging ? 'cursor-grabbing' : ''}
             `}
             style={{
               ...getHeightStyle(),
               scale: isDragging ? sheetScale : 1,
               // dvh updates dynamically when virtual keyboard opens/closes
-              maxHeight: 'min(90dvh, 90vh)',
+              maxHeight: flexBody ? 'min(94dvh, 94vh)' : 'min(90dvh, 90vh)',
               // Safe area handled via content padding — sheet itself needs no bottom padding
             }}
             initial={{ y: "100%" }}
@@ -292,6 +309,8 @@ export default function BottomSheet({
             exit={{ y: "100%", transition: exitSpring }}
             transition={springConfig}
             drag={swipeToDismiss ? "y" : false}
+            dragControls={dragControls}
+            dragListener={!flexBody}
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0.05, bottom: 0.6 }}
             onDragStart={handleDragStart}
@@ -316,7 +335,8 @@ export default function BottomSheet({
             {/* Drag handle - iOS style pill */}
             {swipeToDismiss && (
               <div
-                className="flex justify-center pt-3 pb-2 cursor-grab active:cursor-grabbing touch-none"
+                className={`flex shrink-0 justify-center ${flexBody ? "pt-2.5 pb-1" : "pt-3 pb-2"} cursor-grab active:cursor-grabbing touch-none`}
+                onPointerDown={flexBody ? (e) => dragControls.start(e) : undefined}
                 aria-hidden="true"
               >
                 <div
@@ -327,7 +347,7 @@ export default function BottomSheet({
 
             {/* Header */}
             {(title || showCloseButton) && (
-              <div className="flex items-center justify-between px-5 py-3 border-b border-gray-200 dark:border-dark-border">
+              <div className={`flex shrink-0 items-center justify-between px-5 ${flexBody ? "py-1" : "py-3"} border-b border-gray-200 dark:border-dark-border`}>
                 {title && (
                   <h2
                     id={titleId}
@@ -366,15 +386,18 @@ export default function BottomSheet({
                 so action buttons at the bottom are never hidden behind it.
                 max-height uses dvh for proper keyboard handling. */}
             <div
-              className="overflow-y-auto gpu-scroll overscroll-contain scrollbar-none"
+              className={`overflow-y-auto gpu-scroll overscroll-contain scrollbar-none ${flexBody ? "min-h-0 flex-1" : ""}`}
+              data-scrollable={flexBody || undefined}
               style={{
-                padding: '20px',
+                padding: flexBody ? '16px' : '20px',
                 // Extra bottom clearance = 20px standard + safe area (home indicator)
                 paddingBottom: footer ? '20px' : 'max(24px, calc(16px + env(safe-area-inset-bottom, 0px)))',
                 // 90dvh - drag handle (~22px) - header (~58px) - footer (~80px if present)
-                maxHeight: footer
-                  ? 'calc(min(90dvh, 90vh) - 160px)'
-                  : 'calc(min(90dvh, 90vh) - 80px)',
+                maxHeight: flexBody
+                  ? undefined
+                  : footer
+                    ? 'calc(min(90dvh, 90vh) - 160px)'
+                    : 'calc(min(90dvh, 90vh) - 80px)',
                 WebkitOverflowScrolling: 'touch',
                 scrollbarWidth: 'none',
               }}
@@ -385,7 +408,7 @@ export default function BottomSheet({
             {/* Fixed footer — always visible at bottom, outside scroll */}
             {footer && (
               <div
-                className="border-t border-gray-200 dark:border-dark-border bg-white dark:bg-dark-card shadow-[0_-2px_8px_rgba(0,0,0,0.05)] dark:shadow-[0_-2px_8px_rgba(0,0,0,0.15)]"
+                className="shrink-0 border-t border-gray-200 dark:border-dark-border bg-white dark:bg-dark-card shadow-[0_-2px_8px_rgba(0,0,0,0.05)] dark:shadow-[0_-2px_8px_rgba(0,0,0,0.15)]"
                 style={{
                   padding: '14px 20px',
                   paddingBottom: 'max(16px, calc(12px + env(safe-area-inset-bottom, 0px)))',

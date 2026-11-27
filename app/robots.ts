@@ -40,10 +40,19 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: privatePaths,
       },
+      // Training crawlers.
       aiCrawlerRule("GPTBot"),
       aiCrawlerRule("ClaudeBot"),
-      aiCrawlerRule("PerplexityBot"),
       aiCrawlerRule("Google-Extended"),
+      aiCrawlerRule("Applebot-Extended"),
+      // AI search and answer crawlers: these decide whether Posty can be cited
+      // in ChatGPT Search, Claude, Perplexity and Apple Intelligence answers.
+      aiCrawlerRule("OAI-SearchBot"),
+      aiCrawlerRule("ChatGPT-User"),
+      aiCrawlerRule("Claude-SearchBot"),
+      aiCrawlerRule("Claude-User"),
+      aiCrawlerRule("PerplexityBot"),
+      aiCrawlerRule("Perplexity-User"),
       {
         userAgent: "CCBot",
         allow: ["/", "/llms.txt"],

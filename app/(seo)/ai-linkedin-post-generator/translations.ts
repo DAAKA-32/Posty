@@ -3,7 +3,7 @@ export const translations = {
     meta: {
       title: "AI LinkedIn Post Generator That Knows Your Business | Posty",
       description:
-        "Posty is an AI marketing agent for LinkedIn. It learns your business, writes posts for your audience, and helps you edit, schedule and publish — all in one place.",
+        "Posty is an AI marketing agent for LinkedIn. It learns your business, writes posts for your audience and helps you edit, schedule and publish in one place.",
     },
     badge: "AI Marketing Agent for LinkedIn",
     heroTitle: "An AI LinkedIn post generator",
@@ -67,7 +67,7 @@ export const translations = {
         {
           icon: "\u{1F4CA}",
           title: "A strategy behind every post",
-          desc: "On Max, the Marketing Strategist reviews your LinkedIn presence, plans your week around your goals and drafts the posts for you to approve.",
+          desc: "On Pro and Max, the Marketing Strategist reviews your LinkedIn presence, plans your week around your goals and drafts the posts for you to approve.",
         },
       ],
     },
@@ -118,7 +118,7 @@ export const translations = {
       {
         question: "What's included in the free plan?",
         answer:
-          "You can start free, with no credit card required, and try Posty's core writing features. Pro and Max unlock scheduling, higher limits, URL analysis and real-time context for your posts, and Max adds the Marketing Strategist.",
+          "You can start free, with no credit card required, and try Posty's core writing features. Pro and Max unlock scheduling, higher limits, URL analysis, real-time context for your posts and the Marketing Strategist.",
       },
     ],
     howTo: {
@@ -225,7 +225,7 @@ export const translations = {
         {
           icon: "\u{1F4CA}",
           title: "Une stratégie derrière chaque post",
-          desc: "Avec Max, le Marketing Strategist analyse votre présence LinkedIn, planifie votre semaine selon vos objectifs et rédige les posts que vous validez.",
+          desc: "Avec Pro et Max, le Marketing Strategist analyse votre présence LinkedIn, planifie votre semaine selon vos objectifs et rédige les posts que vous validez.",
         },
       ],
     },
@@ -276,7 +276,7 @@ export const translations = {
       {
         question: "Que comprend le plan gratuit ?",
         answer:
-          "Vous pouvez démarrer gratuitement, sans carte bancaire, et tester les fonctions d'écriture de Posty. Les plans Pro et Max débloquent la planification, des limites plus élevées, l'analyse d'URL et le contexte en temps réel pour vos posts ; Max ajoute le Marketing Strategist.",
+          "Vous pouvez démarrer gratuitement, sans carte bancaire, et tester les fonctions d'écriture de Posty. Les plans Pro et Max débloquent la planification, des limites plus élevées, l'analyse d'URL, le contexte en temps réel pour vos posts et le Marketing Strategist.",
       },
     ],
     howTo: {
@@ -383,7 +383,7 @@ export const translations = {
         {
           icon: "\u{1F4CA}",
           title: "Una estrategia detrás de cada post",
-          desc: "Con Max, el Marketing Strategist analiza tu presencia en LinkedIn, planifica tu semana según tus objetivos y redacta los posts para que los apruebes.",
+          desc: "Con Pro y Max, el Marketing Strategist analiza tu presencia en LinkedIn, planifica tu semana según tus objetivos y redacta los posts para que los apruebes.",
         },
       ],
     },
@@ -429,12 +429,12 @@ export const translations = {
       {
         question: "Necesito conectar mi cuenta de LinkedIn?",
         answer:
-          "No es obligatorio. Puedes generar posts y copiarlos manualmente. Conectar tu cuenta desbloquea la publicacion con un clic y la programacion, para que puedas planificar una semana de contenido en una sola sesion.",
+          "No es obligatorio. Puedes generar posts y copiarlos manualmente. Conectar tu cuenta desbloquea la publicación con un clic y, con Pro y Max, la programación, para que puedas planificar una semana de contenido en una sola sesión.",
       },
       {
         question: "Qué incluye el plan gratuito?",
         answer:
-          "Puedes empezar gratis, sin tarjeta de crédito, y probar las funciones de escritura de Posty. Pro y Max desbloquean la programación, límites más altos, análisis de URL y contexto en tiempo real para tus posts; Max añade el Marketing Strategist.",
+          "Puedes empezar gratis, sin tarjeta de crédito, y probar las funciones de escritura de Posty. Pro y Max desbloquean la programación, límites más altos, análisis de URL, contexto en tiempo real para tus posts y el Marketing Strategist.",
       },
     ],
     howTo: {
@@ -541,7 +541,7 @@ export const translations = {
         {
           icon: "\u{1F4CA}",
           title: "Uma estratégia por trás de cada post",
-          desc: "Com o Max, o Marketing Strategist analisa a sua presença no LinkedIn, planeia a sua semana em função dos seus objetivos e redige os posts para si aprovar.",
+          desc: "Com o Pro e o Max, o Marketing Strategist analisa a sua presença no LinkedIn, planeia a sua semana em função dos seus objetivos e redige os posts para si aprovar.",
         },
       ],
     },
@@ -587,12 +587,12 @@ export const translations = {
       {
         question: "Preciso de conectar a minha conta LinkedIn?",
         answer:
-          "Nao e obrigatorio. Pode gerar posts e copia-los manualmente. Conectar a sua conta desbloqueia a publicacao com um clique e o agendamento, para planear uma semana inteira de conteudo numa unica sessao.",
+          "Não é obrigatório. Pode gerar posts e copiá-los manualmente. Conectar a sua conta desbloqueia a publicação com um clique e, com o Pro e o Max, o agendamento, para planear uma semana inteira de conteúdo numa única sessão.",
       },
       {
         question: "O que inclui o plano gratuito?",
         answer:
-          "Pode começar gratuitamente, sem cartão de crédito, e experimentar as funções de escrita do Posty. Os planos Pro e Max desbloqueiam o agendamento, limites mais altos, análise de URL e contexto em tempo real para os seus posts; o Max acrescenta o Marketing Strategist.",
+          "Pode começar gratuitamente, sem cartão de crédito, e experimentar as funções de escrita do Posty. Os planos Pro e Max desbloqueiam o agendamento, limites mais altos, análise de URL, contexto em tempo real para os seus posts e o Marketing Strategist.",
       },
     ],
     howTo: {
@@ -699,7 +699,7 @@ export const translations = {
         {
           icon: "\u{1F4CA}",
           title: "Eine Strategie hinter jedem Beitrag",
-          desc: "Mit Max analysiert der Marketing Strategist deine LinkedIn-Präsenz, plant deine Woche entlang deiner Ziele und entwirft die Beiträge, die du freigibst.",
+          desc: "Mit Pro und Max analysiert der Marketing Strategist deine LinkedIn-Präsenz, plant deine Woche entlang deiner Ziele und entwirft die Beiträge, die du freigibst.",
         },
       ],
     },
@@ -745,12 +745,12 @@ export const translations = {
       {
         question: "Muss ich mein LinkedIn-Konto verbinden?",
         answer:
-          "Nicht erforderlich. Du kannst Posts generieren und sie manuell kopieren. Die Kontoverknupfung schaltet Ein-Klick-Veroffentlichung und Planung frei, sodass du eine ganze Woche Content in einer Sitzung vorbereiten kannst.",
+          "Nicht erforderlich. Du kannst Posts generieren und sie manuell kopieren. Die Kontoverknupfung schaltet Ein-Klick-Veroffentlichung frei, mit Pro und Max auch die Planung, sodass du eine ganze Woche Content in einer Sitzung vorbereiten kannst.",
       },
       {
         question: "Was ist im kostenlosen Plan enthalten?",
         answer:
-          "Du kannst kostenlos und ohne Kreditkarte starten und die Schreibfunktionen von Posty testen. Pro und Max schalten Planung, höhere Limits, URL-Analyse und Echtzeit-Kontext für deine Beiträge frei; Max ergänzt den Marketing Strategist.",
+          "Du kannst kostenlos und ohne Kreditkarte starten und die Schreibfunktionen von Posty testen. Pro und Max schalten Planung, höhere Limits, URL-Analyse, Echtzeit-Kontext für deine Beiträge und den Marketing Strategist frei.",
       },
     ],
     howTo: {
@@ -857,7 +857,7 @@ export const translations = {
         {
           icon: "\u{1F4CA}",
           title: "Una strategia dietro ogni post",
-          desc: "Con Max, il Marketing Strategist analizza la tua presenza su LinkedIn, pianifica la tua settimana in base ai tuoi obiettivi e prepara i post da approvare.",
+          desc: "Con Pro e Max, il Marketing Strategist analizza la tua presenza su LinkedIn, pianifica la tua settimana in base ai tuoi obiettivi e prepara i post da approvare.",
         },
       ],
     },
@@ -903,12 +903,12 @@ export const translations = {
       {
         question: "Devo collegare il mio account LinkedIn?",
         answer:
-          "Non e obbligatorio. Puoi generare post e copiarli manualmente. Collegare il tuo account sblocca la pubblicazione con un clic e la programmazione, cosi puoi pianificare un'intera settimana di contenuti in una sola sessione.",
+          "Non è obbligatorio. Puoi generare post e copiarli manualmente. Collegare il tuo account sblocca la pubblicazione con un clic e, con Pro e Max, la programmazione, così puoi pianificare un'intera settimana di contenuti in una sola sessione.",
       },
       {
         question: "Cosa include il piano gratuito?",
         answer:
-          "Puoi iniziare gratis, senza carta di credito, e provare le funzioni di scrittura di Posty. Pro e Max sbloccano la programmazione, limiti più alti, analisi degli URL e contesto in tempo reale per i tuoi post; Max aggiunge il Marketing Strategist.",
+          "Puoi iniziare gratis, senza carta di credito, e provare le funzioni di scrittura di Posty. Pro e Max sbloccano la programmazione, limiti più alti, analisi degli URL, contesto in tempo reale per i tuoi post e il Marketing Strategist.",
       },
     ],
     howTo: {
@@ -1015,7 +1015,7 @@ export const translations = {
         {
           icon: "\u{1F4CA}",
           title: "Een strategie achter elke post",
-          desc: "Met Max analyseert de Marketing Strategist je LinkedIn-aanwezigheid, plant hij je week rond je doelen en schrijft hij de posts die jij goedkeurt.",
+          desc: "Met Pro en Max analyseert de Marketing Strategist je LinkedIn-aanwezigheid, plant hij je week rond je doelen en schrijft hij de posts die jij goedkeurt.",
         },
       ],
     },
@@ -1061,12 +1061,12 @@ export const translations = {
       {
         question: "Moet ik mijn LinkedIn-account koppelen?",
         answer:
-          "Niet verplicht. Je kunt posts genereren en handmatig kopieren. Het koppelen van je account ontgrendelt publicatie met een klik en planning, zodat je een hele week content in een sessie kunt voorbereiden.",
+          "Niet verplicht. Je kunt posts genereren en handmatig kopieren. Het koppelen van je account ontgrendelt publicatie met een klik, en met Pro en Max ook het inplannen, zodat je een hele week content in een sessie kunt voorbereiden.",
       },
       {
         question: "Wat zit er in het gratis plan?",
         answer:
-          "Je kunt gratis starten, zonder creditcard, en de schrijffuncties van Posty uitproberen. Pro en Max ontgrendelen inplannen, hogere limieten, URL-analyse en realtime context voor je posts; Max voegt de Marketing Strategist toe.",
+          "Je kunt gratis starten, zonder creditcard, en de schrijffuncties van Posty uitproberen. Pro en Max ontgrendelen inplannen, hogere limieten, URL-analyse, realtime context voor je posts en de Marketing Strategist.",
       },
     ],
     howTo: {
@@ -1173,7 +1173,7 @@ export const translations = {
         {
           icon: "\u{1F4CA}",
           title: "每篇帖子背后都有策略",
-          desc: "使用 Max 时，Marketing Strategist 会分析你的 LinkedIn 现状，围绕你的目标规划一周内容，并起草帖子供你确认。",
+          desc: "使用 Pro 和 Max 时，Marketing Strategist 会分析你的 LinkedIn 现状，围绕你的目标规划一周内容，并起草帖子供你确认。",
         },
       ],
     },
@@ -1219,12 +1219,12 @@ export const translations = {
       {
         question: "我需要连接LinkedIn账户吗？",
         answer:
-          "不是必需的。你可以生成帖子后手动复制。连接账户可解锁一键发布和定时发布功能，让你在一次会话中规划好一整周的内容。",
+          "不是必需的。你可以生成帖子后手动复制。连接账户可解锁一键发布，使用 Pro 和 Max 还可定时发布，让你在一次会话中规划好一整周的内容。",
       },
       {
         question: "免费计划包含什么？",
         answer:
-          "你可以免费开始，无需信用卡，并体验 Posty 的核心写作功能。Pro 和 Max 解锁排期、更高的使用上限、网址分析和帖子的实时背景信息；Max 另含 Marketing Strategist。",
+          "你可以免费开始，无需信用卡，并体验 Posty 的核心写作功能。Pro 和 Max 解锁排期、更高的使用上限、网址分析、帖子的实时背景信息和 Marketing Strategist。",
       },
     ],
     howTo: {
@@ -1331,7 +1331,7 @@ export const translations = {
         {
           icon: "\u{1F4CA}",
           title: "すべての投稿に戦略を",
-          desc: "Max では Marketing Strategist があなたの LinkedIn の状況を分析し、目標に沿って 1 週間の計画を立て、承認用の投稿案を作成します。",
+          desc: "Pro と Max では Marketing Strategist があなたの LinkedIn の状況を分析し、目標に沿って 1 週間の計画を立て、承認用の投稿案を作成します。",
         },
       ],
     },
@@ -1377,12 +1377,12 @@ export const translations = {
       {
         question: "LinkedInアカウントの接続は必要ですか？",
         answer:
-          "必須ではありません。投稿を生成して手動でコピーできます。アカウントを接続すると、ワンクリック公開とスケジュール機能が解除され、1回のセッションで1週間分のコンテンツを計画できます。",
+          "必須ではありません。投稿を生成して手動でコピーできます。アカウントを接続するとワンクリック公開が可能になり、Pro と Max ではスケジュール機能も使えるため、1回のセッションで1週間分のコンテンツを計画できます。",
       },
       {
         question: "無料プランには何が含まれますか？",
         answer:
-          "クレジットカード不要で無料で始められ、Posty の基本的な執筆機能をお試しいただけます。Pro と Max では予約投稿、より高い利用上限、URL 分析、投稿用のリアルタイム情報が使え、Max には Marketing Strategist も含まれます。",
+          "クレジットカード不要で無料で始められ、Posty の基本的な執筆機能をお試しいただけます。Pro と Max では予約投稿、より高い利用上限、URL 分析、投稿用のリアルタイム情報に加え、Marketing Strategist も使えます。",
       },
     ],
     howTo: {
@@ -1489,7 +1489,7 @@ export const translations = {
         {
           icon: "\u{1F4CA}",
           title: "모든 게시물 뒤에 전략이 있습니다",
-          desc: "Max에서는 Marketing Strategist가 링크드인 현황을 분석하고, 목표에 맞춰 한 주를 계획하며, 승인할 게시물 초안을 작성합니다.",
+          desc: "Pro와 Max에서는 Marketing Strategist가 링크드인 현황을 분석하고, 목표에 맞춰 한 주를 계획하며, 승인할 게시물 초안을 작성합니다.",
         },
       ],
     },
@@ -1535,12 +1535,12 @@ export const translations = {
       {
         question: "LinkedIn 계정을 연결해야 하나요?",
         answer:
-          "필수는 아닙니다. 게시물을 생성하고 수동으로 복사할 수 있습니다. 계정을 연결하면 원클릭 게시와 예약 기능이 활성화되어 한 번의 세션에서 일주일치 콘텐츠를 계획할 수 있습니다.",
+          "필수는 아닙니다. 게시물을 생성하고 수동으로 복사할 수 있습니다. 계정을 연결하면 원클릭 게시가 가능하고, Pro와 Max에서는 예약 기능도 활성화되어 한 번의 세션에서 일주일치 콘텐츠를 계획할 수 있습니다.",
       },
       {
         question: "무료 플랜에는 무엇이 포함되나요?",
         answer:
-          "신용카드 없이 무료로 시작해 Posty의 핵심 작성 기능을 체험할 수 있습니다. Pro와 Max에서는 예약 게시, 더 높은 사용 한도, URL 분석, 게시물용 실시간 컨텍스트를 사용할 수 있으며, Max에는 Marketing Strategist가 추가됩니다.",
+          "신용카드 없이 무료로 시작해 Posty의 핵심 작성 기능을 체험할 수 있습니다. Pro와 Max에서는 예약 게시, 더 높은 사용 한도, URL 분석, 게시물용 실시간 컨텍스트와 Marketing Strategist를 사용할 수 있습니다.",
       },
     ],
     howTo: {

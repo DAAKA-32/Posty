@@ -1,9 +1,9 @@
 export const translations = {
   en: {
     meta: {
-      title: "LinkedIn Content Strategy Tool — Plan, Create, Publish | Posty",
+      title: "LinkedIn Content Strategy — Plan, Create, Publish | Posty",
       description:
-        "Posty is your AI marketing assistant for LinkedIn. Build a content strategy around your business, create posts, then schedule and publish them — without the weekly scramble.",
+        "Posty is your AI marketing assistant for LinkedIn. Build a content strategy for your business, then create, schedule and publish posts without the weekly rush.",
     },
     badge: "LinkedIn Content Strategy",
     heroTitle: "LinkedIn consistency,",
@@ -67,7 +67,7 @@ export const translations = {
         {
           icon: "🗺️",
           title: "A plan, not just posts",
-          desc: "On Max, the Marketing Strategist reviews your LinkedIn presence, plans your week around your goals and drafts the posts for you to approve.",
+          desc: "On Pro and Max, the Marketing Strategist reviews your LinkedIn presence, plans your week around your goals and drafts the posts for you to approve.",
         },
         {
           icon: "\u270D\uFE0F",
@@ -109,7 +109,7 @@ export const translations = {
         {
           plan: "Free",
           price: "0",
-          period: "forever",
+          period: "for 30 days",
           features: ["No credit card required","Core AI post writing","Up to 3 publications per week"],
           cta: "Get Started",
           highlight: false,
@@ -118,7 +118,7 @@ export const translations = {
           plan: "Pro",
           price: "12.90",
           period: "/month",
-          features: ["Post scheduling","Unlimited publications","Personalized AI responses","URL analysis & real-time context"],
+          features: ["Post scheduling","Unlimited publications","Personalized AI responses","URL analysis & real-time context","Marketing Strategist"],
           cta: "Choose Pro",
           highlight: true,
         },
@@ -126,7 +126,7 @@ export const translations = {
           plan: "Max",
           price: "19.90",
           period: "/month",
-          features: ["Everything in Pro","Marketing Strategist","Priority processing","Multi-platform publishing"],
+          features: ["Everything in Pro","Unlimited creations","Priority processing","Simultaneous multi-platform publishing"],
           cta: "Choose Max",
           highlight: false,
         },
@@ -245,7 +245,7 @@ export const translations = {
         {
           icon: "🗺️",
           title: "Un plan, pas seulement des posts",
-          desc: "Avec Max, le Marketing Strategist analyse votre présence LinkedIn, planifie votre semaine selon vos objectifs et rédige les posts que vous validez.",
+          desc: "Avec Pro et Max, le Marketing Strategist analyse votre présence LinkedIn, planifie votre semaine selon vos objectifs et rédige les posts que vous validez.",
         },
         {
           icon: "\u270D\uFE0F",
@@ -287,7 +287,7 @@ export const translations = {
         {
           plan: "Gratuit",
           price: "0",
-          period: "pour toujours",
+          period: "pendant 30 jours",
           features: ["Sans carte bancaire","Rédaction IA des posts","Jusqu'à 3 publications par semaine"],
           cta: "Commencer",
           highlight: false,
@@ -296,7 +296,7 @@ export const translations = {
           plan: "Pro",
           price: "12.90",
           period: "/mois",
-          features: ["Planification de posts","Publications illimitées","Réponses IA personnalisées","Analyse d'URL et contexte en temps réel"],
+          features: ["Planification de posts","Publications illimitées","Réponses IA personnalisées","Analyse d'URL et contexte en temps réel","Marketing Strategist"],
           cta: "Choisir Pro",
           highlight: true,
         },
@@ -304,7 +304,7 @@ export const translations = {
           plan: "Max",
           price: "19.90",
           period: "/mois",
-          features: ["Tout ce qui est inclus dans Pro","Marketing Strategist","Traitement prioritaire","Publication multi-plateformes"],
+          features: ["Tout ce qui est inclus dans Pro","Créations illimitées","Traitement prioritaire","Publication simultanée multi-plateformes"],
           cta: "Choisir Max",
           highlight: false,
         },
@@ -423,7 +423,7 @@ export const translations = {
         {
           icon: "🗺️",
           title: "Un plan, no solo posts",
-          desc: "Con Max, el Marketing Strategist analiza tu presencia en LinkedIn, planifica tu semana según tus objetivos y redacta los posts para que los apruebes.",
+          desc: "Con Pro y Max, el Marketing Strategist analiza tu presencia en LinkedIn, planifica tu semana según tus objetivos y redacta los posts para que los apruebes.",
         },
         {
           icon: "\u270D\uFE0F",
@@ -465,7 +465,7 @@ export const translations = {
         {
           plan: "Gratis",
           price: "0",
-          period: "para siempre",
+          period: "durante 30 días",
           features: ["Sin tarjeta de crédito","Redacción de posts con IA","Hasta 3 publicaciones por semana"],
           cta: "Empezar",
           highlight: false,
@@ -474,7 +474,7 @@ export const translations = {
           plan: "Pro",
           price: "12.90",
           period: "/mes",
-          features: ["Programación de posts","Publicaciones ilimitadas","Respuestas de IA personalizadas","Análisis de URL y contexto en tiempo real"],
+          features: ["Programación de posts","Publicaciones ilimitadas","Respuestas de IA personalizadas","Análisis de URL y contexto en tiempo real","Marketing Strategist"],
           cta: "Elegir Pro",
           highlight: true,
         },
@@ -482,7 +482,7 @@ export const translations = {
           plan: "Max",
           price: "19.90",
           period: "/mes",
-          features: ["Todo lo de Pro","Marketing Strategist","Procesamiento prioritario","Publicación en varias plataformas"],
+          features: ["Todo lo de Pro","Creaciones ilimitadas","Procesamiento prioritario","Publicación simultánea en varias plataformas"],
           cta: "Elegir Max",
           highlight: false,
         },
@@ -601,7 +601,7 @@ export const translations = {
         {
           icon: "🗺️",
           title: "Um plano, não apenas posts",
-          desc: "Com o Max, o Marketing Strategist analisa a sua presença no LinkedIn, planeia a sua semana em função dos seus objetivos e redige os posts para si aprovar.",
+          desc: "Com o Pro e o Max, o Marketing Strategist analisa a sua presença no LinkedIn, planeia a sua semana em função dos seus objetivos e redige os posts para si aprovar.",
         },
         {
           icon: "\u270D\uFE0F",
@@ -643,7 +643,7 @@ export const translations = {
         {
           plan: "Grátis",
           price: "0",
-          period: "para sempre",
+          period: "durante 30 dias",
           features: ["Sem cartão de crédito","Escrita de posts com IA","Até 3 publicações por semana"],
           cta: "Começar",
           highlight: false,
@@ -652,7 +652,7 @@ export const translations = {
           plan: "Pro",
           price: "12.90",
           period: "/mes",
-          features: ["Agendamento de posts","Publicações ilimitadas","Respostas de IA personalizadas","Análise de URL e contexto em tempo real"],
+          features: ["Agendamento de posts","Publicações ilimitadas","Respostas de IA personalizadas","Análise de URL e contexto em tempo real","Marketing Strategist"],
           cta: "Escolher Pro",
           highlight: true,
         },
@@ -660,7 +660,7 @@ export const translations = {
           plan: "Max",
           price: "19.90",
           period: "/mes",
-          features: ["Tudo do Pro","Marketing Strategist","Processamento prioritário","Publicação em várias plataformas"],
+          features: ["Tudo do Pro","Criações ilimitadas","Processamento prioritário","Publicação simultânea em várias plataformas"],
           cta: "Escolher Max",
           highlight: false,
         },
@@ -779,7 +779,7 @@ export const translations = {
         {
           icon: "🗺️",
           title: "Ein Plan, nicht nur Beiträge",
-          desc: "Mit Max analysiert der Marketing Strategist deine LinkedIn-Präsenz, plant deine Woche entlang deiner Ziele und entwirft die Beiträge, die du freigibst.",
+          desc: "Mit Pro und Max analysiert der Marketing Strategist deine LinkedIn-Präsenz, plant deine Woche entlang deiner Ziele und entwirft die Beiträge, die du freigibst.",
         },
         {
           icon: "\u270D\uFE0F",
@@ -821,7 +821,7 @@ export const translations = {
         {
           plan: "Kostenlos",
           price: "0",
-          period: "fuer immer",
+          period: "30 Tage lang",
           features: ["Keine Kreditkarte nötig","KI-Beitragserstellung","Bis zu 3 Veröffentlichungen pro Woche"],
           cta: "Loslegen",
           highlight: false,
@@ -830,7 +830,7 @@ export const translations = {
           plan: "Pro",
           price: "12.90",
           period: "/Monat",
-          features: ["Beitragsplanung","Unbegrenzte Veröffentlichungen","Personalisierte KI-Antworten","URL-Analyse und Echtzeit-Kontext"],
+          features: ["Beitragsplanung","Unbegrenzte Veröffentlichungen","Personalisierte KI-Antworten","URL-Analyse und Echtzeit-Kontext","Marketing Strategist"],
           cta: "Pro wählen",
           highlight: true,
         },
@@ -838,7 +838,7 @@ export const translations = {
           plan: "Max",
           price: "19.90",
           period: "/Monat",
-          features: ["Alles aus Pro","Marketing Strategist","Priorisierte Verarbeitung","Plattformübergreifendes Veröffentlichen"],
+          features: ["Alles aus Pro","Unbegrenzte Beitragserstellung","Priorisierte Verarbeitung","Gleichzeitiges Veröffentlichen auf mehreren Plattformen"],
           cta: "Max wählen",
           highlight: false,
         },
@@ -957,7 +957,7 @@ export const translations = {
         {
           icon: "🗺️",
           title: "Un piano, non solo post",
-          desc: "Con Max, il Marketing Strategist analizza la tua presenza su LinkedIn, pianifica la tua settimana in base ai tuoi obiettivi e prepara i post da approvare.",
+          desc: "Con Pro e Max, il Marketing Strategist analizza la tua presenza su LinkedIn, pianifica la tua settimana in base ai tuoi obiettivi e prepara i post da approvare.",
         },
         {
           icon: "\u270D\uFE0F",
@@ -999,7 +999,7 @@ export const translations = {
         {
           plan: "Gratuito",
           price: "0",
-          period: "per sempre",
+          period: "per 30 giorni",
           features: ["Nessuna carta di credito","Scrittura di post con IA","Fino a 3 pubblicazioni a settimana"],
           cta: "Inizia",
           highlight: false,
@@ -1008,7 +1008,7 @@ export const translations = {
           plan: "Pro",
           price: "12.90",
           period: "/mese",
-          features: ["Programmazione dei post","Pubblicazioni illimitate","Risposte IA personalizzate","Analisi URL e contesto in tempo reale"],
+          features: ["Programmazione dei post","Pubblicazioni illimitate","Risposte IA personalizzate","Analisi URL e contesto in tempo reale","Marketing Strategist"],
           cta: "Scegli Pro",
           highlight: true,
         },
@@ -1016,7 +1016,7 @@ export const translations = {
           plan: "Max",
           price: "19.90",
           period: "/mese",
-          features: ["Tutto di Pro","Marketing Strategist","Elaborazione prioritaria","Pubblicazione multi-piattaforma"],
+          features: ["Tutto di Pro","Creazioni illimitate","Elaborazione prioritaria","Pubblicazione simultanea multi-piattaforma"],
           cta: "Scegli Max",
           highlight: false,
         },
@@ -1135,7 +1135,7 @@ export const translations = {
         {
           icon: "🗺️",
           title: "Een plan, niet alleen posts",
-          desc: "Met Max analyseert de Marketing Strategist je LinkedIn-aanwezigheid, plant hij je week rond je doelen en schrijft hij de posts die jij goedkeurt.",
+          desc: "Met Pro en Max analyseert de Marketing Strategist je LinkedIn-aanwezigheid, plant hij je week rond je doelen en schrijft hij de posts die jij goedkeurt.",
         },
         {
           icon: "\u270D\uFE0F",
@@ -1177,7 +1177,7 @@ export const translations = {
         {
           plan: "Gratis",
           price: "0",
-          period: "voor altijd",
+          period: "30 dagen lang",
           features: ["Geen creditcard nodig","AI-posts schrijven","Tot 3 publicaties per week"],
           cta: "Aan de slag",
           highlight: false,
@@ -1186,7 +1186,7 @@ export const translations = {
           plan: "Pro",
           price: "12.90",
           period: "/maand",
-          features: ["Posts inplannen","Onbeperkte publicaties","Gepersonaliseerde AI-antwoorden","URL-analyse en realtime context"],
+          features: ["Posts inplannen","Onbeperkte publicaties","Gepersonaliseerde AI-antwoorden","URL-analyse en realtime context","Marketing Strategist"],
           cta: "Kies Pro",
           highlight: true,
         },
@@ -1194,7 +1194,7 @@ export const translations = {
           plan: "Max",
           price: "19.90",
           period: "/maand",
-          features: ["Alles uit Pro","Marketing Strategist","Prioritaire verwerking","Publiceren op meerdere platforms"],
+          features: ["Alles uit Pro","Onbeperkt posts maken","Prioritaire verwerking","Gelijktijdig publiceren op meerdere platforms"],
           cta: "Kies Max",
           highlight: false,
         },
@@ -1313,7 +1313,7 @@ export const translations = {
         {
           icon: "🗺️",
           title: "不只是帖子，更有规划",
-          desc: "使用 Max 时，Marketing Strategist 会分析你的 LinkedIn 现状，围绕目标规划一周内容，并起草帖子供你确认。",
+          desc: "使用 Pro 和 Max 时，Marketing Strategist 会分析你的 LinkedIn 现状，围绕目标规划一周内容，并起草帖子供你确认。",
         },
         {
           icon: "\u270D\uFE0F",
@@ -1355,7 +1355,7 @@ export const translations = {
         {
           plan: "\u514d\u8d39",
           price: "0",
-          period: "\u6c38\u4e45",
+          period: "30 天",
           features: ["无需信用卡","AI 撰写帖子","每周最多发布 3 次"],
           cta: "\u7acb\u5373\u5f00\u59cb",
           highlight: false,
@@ -1364,7 +1364,7 @@ export const translations = {
           plan: "Pro",
           price: "12.90",
           period: "/\u6708",
-          features: ["帖子排期","不限发布次数","个性化 AI 回复","网址分析与实时背景信息"],
+          features: ["帖子排期","不限发布次数","个性化 AI 回复","网址分析与实时背景信息","Marketing Strategist"],
           cta: "选择 Pro",
           highlight: true,
         },
@@ -1372,7 +1372,7 @@ export const translations = {
           plan: "Max",
           price: "19.90",
           period: "/\u6708",
-          features: ["包含 Pro 全部功能","Marketing Strategist","优先处理","多平台发布"],
+          features: ["包含 Pro 全部功能","不限创作次数","优先处理","多平台同步发布"],
           cta: "选择 Max",
           highlight: false,
         },
@@ -1491,7 +1491,7 @@ export const translations = {
         {
           icon: "🗺️",
           title: "投稿だけでなく計画も",
-          desc: "Max では Marketing Strategist があなたの LinkedIn の状況を分析し、目標に沿って 1 週間の計画を立て、承認用の投稿案を作成します。",
+          desc: "Pro と Max では Marketing Strategist があなたの LinkedIn の状況を分析し、目標に沿って 1 週間の計画を立て、承認用の投稿案を作成します。",
         },
         {
           icon: "\u270D\uFE0F",
@@ -1533,7 +1533,7 @@ export const translations = {
         {
           plan: "\u7121\u6599",
           price: "0",
-          period: "\u6c38\u4e45",
+          period: "30日間",
           features: ["クレジットカード不要","AI による投稿作成","週 3 回まで公開可能"],
           cta: "\u59cb\u3081\u308b",
           highlight: false,
@@ -1542,7 +1542,7 @@ export const translations = {
           plan: "Pro",
           price: "12.90",
           period: "/\u6708",
-          features: ["投稿の予約","公開回数の制限なし","パーソナライズされた AI 応答","URL 分析とリアルタイム情報"],
+          features: ["投稿の予約","公開回数の制限なし","パーソナライズされた AI 応答","URL 分析とリアルタイム情報","Marketing Strategist"],
           cta: "Pro を選ぶ",
           highlight: true,
         },
@@ -1550,7 +1550,7 @@ export const translations = {
           plan: "Max",
           price: "19.90",
           period: "/\u6708",
-          features: ["Pro のすべての機能","Marketing Strategist","優先処理","複数プラットフォームへの公開"],
+          features: ["Pro のすべての機能","作成回数の制限なし","優先処理","複数プラットフォームへの同時公開"],
           cta: "Max を選ぶ",
           highlight: false,
         },
@@ -1669,7 +1669,7 @@ export const translations = {
         {
           icon: "🗺️",
           title: "게시물뿐 아니라 계획까지",
-          desc: "Max에서는 Marketing Strategist가 링크드인 현황을 분석하고, 목표에 맞춰 한 주를 계획하며, 승인할 게시물 초안을 작성합니다.",
+          desc: "Pro와 Max에서는 Marketing Strategist가 링크드인 현황을 분석하고, 목표에 맞춰 한 주를 계획하며, 승인할 게시물 초안을 작성합니다.",
         },
         {
           icon: "\u270D\uFE0F",
@@ -1711,7 +1711,7 @@ export const translations = {
         {
           plan: "\ubb34\ub8cc",
           price: "0",
-          period: "\uc601\uad6c",
+          period: "30일간",
           features: ["신용카드 불필요","AI 게시물 작성","주 최대 3회 게시"],
           cta: "\uc2dc\uc791\ud558\uae30",
           highlight: false,
@@ -1720,7 +1720,7 @@ export const translations = {
           plan: "Pro",
           price: "12.90",
           period: "/\uc6d4",
-          features: ["게시물 예약","게시 횟수 무제한","개인 맞춤형 AI 응답","URL 분석 및 실시간 컨텍스트"],
+          features: ["게시물 예약","게시 횟수 무제한","개인 맞춤형 AI 응답","URL 분석 및 실시간 컨텍스트","Marketing Strategist"],
           cta: "Pro 선택",
           highlight: true,
         },
@@ -1728,7 +1728,7 @@ export const translations = {
           plan: "Max",
           price: "19.90",
           period: "/\uc6d4",
-          features: ["Pro의 모든 기능","Marketing Strategist","우선 처리","멀티 플랫폼 게시"],
+          features: ["Pro의 모든 기능","생성 횟수 무제한","우선 처리","멀티 플랫폼 동시 게시"],
           cta: "Max 선택",
           highlight: false,
         },

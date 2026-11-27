@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { defaultOgImage } from "@/lib/seo/config";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://postyapp.ai";
 
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
       "Multi-account, advanced automation, dedicated support, custom integrations.",
     url: `${baseUrl}/business`,
     type: "website",
+    siteName: "Posty AI",
+    images: [defaultOgImage],
   },
   robots: {
     index: true,

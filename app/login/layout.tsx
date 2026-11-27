@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { defaultOgImage } from "@/lib/seo/config";
 
 const baseUrl =
   process.env.NEXT_PUBLIC_BASE_URL || "https://postyapp.ai";
@@ -18,9 +19,10 @@ export const metadata: Metadata = {
     url: `${baseUrl}/login`,
     type: "website",
     siteName: "Posty AI",
+    images: [defaultOgImage],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Sign in · Posty AI",
     description: "Sign in to your Posty AI account.",
   },

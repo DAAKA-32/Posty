@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { defaultOgImage } from "@/lib/seo/config";
 
 const baseUrl =
   process.env.NEXT_PUBLIC_BASE_URL || "https://postyapp.ai";
@@ -20,9 +21,10 @@ export const metadata: Metadata = {
     url: `${baseUrl}/signup`,
     type: "website",
     siteName: "Posty AI",
+    images: [defaultOgImage],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Create your account · Posty AI",
     description:
       "Create your Posty AI account and start with a 30-day free trial of your AI marketing agent.",

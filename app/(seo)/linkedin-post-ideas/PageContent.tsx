@@ -33,7 +33,9 @@ export default function PageContent({ lang: initialLang = "en" }: { lang?: strin
               <span className="bg-gradient-to-r from-[#F8935D] to-[#F76B54] bg-clip-text text-transparent">
                 {t.heroTitleHighlight}
               </span>
-              {t.heroAfter ? ` ${t.heroAfter}` : ""}
+              {/* heroAfter carries its own leading space where the language
+                  needs one (fr " ?", de " posten?"); en "?" sits flush. */}
+              {t.heroAfter}
             </h1>
             <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto mb-10">
               {t.heroSubtitle}

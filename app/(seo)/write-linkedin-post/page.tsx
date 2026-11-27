@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { defaultOgImage } from "@/lib/seo/config";
 import { getAlternateLanguages } from "@/components/seo/HreflangTags";
 import PageContent from "./PageContent";
 import { translations } from "./translations";
@@ -23,6 +24,7 @@ export async function generateMetadata(
       url: `https://postyapp.ai${path}`,
       siteName: "Posty AI",
       type: "website",
+      images: [defaultOgImage],
     },
   };
 }

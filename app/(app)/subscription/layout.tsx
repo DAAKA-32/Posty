@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { defaultOgImage } from "@/lib/seo/config";
 import SwipeBackProvider from "@/components/providers/SwipeBackProvider";
 import { ProductJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
@@ -20,9 +21,10 @@ export const metadata: Metadata = {
     url: `${baseUrl}/subscription`,
     type: "website",
     siteName: "Posty AI",
+    images: [defaultOgImage],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Pricing — Pro and Max plans · Posty AI",
     description:
       "Pro at €12.90/month and Max at €19.90/month, after a 30-day free trial.",

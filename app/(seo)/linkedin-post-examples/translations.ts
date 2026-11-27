@@ -1,9 +1,9 @@
 export const translations = {
   en: {
     meta: {
-      title: "LinkedIn Post Templates & Examples — Formats That Work | Posty",
+      title: "LinkedIn Post Templates & Examples That Work | Posty",
       description:
-        "Proven LinkedIn post templates with examples: storytelling, data-driven, question-based, lists and hot takes. Adapt them yourself, or let Posty write them around your business.",
+        "Proven LinkedIn post templates with examples: storytelling, data-driven, questions, lists and hot takes. Use them as-is, or let Posty write them for you.",
     },
     badge: "Templates & Frameworks",
     heroTitle: "Steal these LinkedIn post",

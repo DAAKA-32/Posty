@@ -1,9 +1,9 @@
 export const translations = {
   en: {
     meta: {
-      title: "How to Write a LinkedIn Post That Gets Engagement — The Playbook | Posty",
+      title: "How to Write a LinkedIn Post That Gets Engagement | Posty",
       description:
-        "The four-part structure behind high-performing LinkedIn posts: hooks, storytelling, value and CTAs. Then let Posty, your AI marketing assistant, handle the execution.",
+        "The four-part structure behind high-performing LinkedIn posts: hooks, storytelling, value and CTAs. Then let Posty, your AI marketing agent, do the writing.",
     },
     badge: "The Writing Playbook",
     heroTitle: "Write LinkedIn Posts That ",

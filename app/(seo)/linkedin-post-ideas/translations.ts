@@ -1,9 +1,9 @@
 export const translations = {
   en: {
     meta: {
-      title: "50+ LinkedIn Post Ideas by Category — What to Post on LinkedIn | Posty",
+      title: "50+ LinkedIn Post Ideas: What to Post on LinkedIn | Posty",
       description:
-        "Not sure what to post on LinkedIn? Browse 50+ post ideas by category — personal stories, industry takes, career advice, how-tos and bold opinions — and turn them into a content plan for your business.",
+        "Not sure what to post on LinkedIn? 50+ post ideas by category: personal stories, industry takes, career advice, how-tos and opinions for your content plan.",
     },
     badge: "LinkedIn Content Ideas",
     heroTitle: "What should I post on",

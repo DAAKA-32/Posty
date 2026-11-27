@@ -43,9 +43,25 @@ export const seoConfig = {
     country: "France",
   },
 
-  // Mission - E-E-A-T: Expertise
+  // Mission - E-E-A-T: Expertise. One definition of the entity, reused by the
+  // Organization schema, so search and AI engines read the same sentence as
+  // the homepage (app/page.tsx) and the SoftwareApplication schema.
   mission:
-    "Posty is an AI marketing agent for LinkedIn: it learns your business, builds your content strategy, and helps you create, schedule and publish content that attracts the right audience.",
+    "Posty AI is an AI marketing agent for professionals: it learns your business, writes your content and publishes it on your professional networks, starting with LinkedIn.",
+};
+
+/**
+ * Default social preview image. A page that sets its own `openGraph` replaces
+ * the root layout's whole `openGraph` object (Next.js does not deep-merge it),
+ * so every such page must list the image again or LinkedIn/X show no preview.
+ * Twitter cards inherit it from `openGraph.images` when they set none.
+ */
+export const defaultOgImage = {
+  url: "/og-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Posty AI — Your AI Marketing Agent for Professionals",
+  type: "image/jpeg",
 };
 
 /**
@@ -345,8 +361,12 @@ export const structuredData = {
     })),
     // Identity cluster — ONLY verified profiles. The company LinkedIn page and
     // the X handle were removed (2026-10-22) because they are not confirmed to
-    // exist; add them back here once claimed.
-    sameAs: seoConfig.founders.map((f) => f.linkedIn).filter(Boolean),
+    // exist; add them back here once claimed. Trustpilot is keyed on our own
+    // domain and is the review page the landing links to.
+    sameAs: [
+      ...seoConfig.founders.map((f) => f.linkedIn).filter(Boolean),
+      "https://www.trustpilot.com/review/postyapp.ai",
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       email: seoConfig.supportEmail,
@@ -380,15 +400,36 @@ export const structuredData = {
     // Only features that exist in the product (see lib/config/plans.ts).
     featureList: [
       "AI LinkedIn post generation based on your business context",
-      "LinkedIn content strategy and weekly planning with the Marketing Strategist (Max plan)",
+      "LinkedIn content strategy and weekly planning with the Marketing Strategist (Pro and Max plans)",
       "Post scheduling (Pro and Max plans)",
       "Direct publishing to LinkedIn",
+      "Publishing to Bluesky, Mastodon and Discord (Pro and Max plans)",
+      "Storytelling and Business writing styles",
     ],
-    // Prices mirror lib/config/plans.ts (EUR / month). The Free plan is a trial.
+    // Prices mirror lib/config/plans.ts (EUR / month). The Free plan is a
+    // 30-day trial (FREE_TRIAL_DURATION_DAYS).
     offers: [
-      { "@type": "Offer", name: "Free", price: "0", priceCurrency: "EUR" },
-      { "@type": "Offer", name: "Pro", price: "12.90", priceCurrency: "EUR" },
-      { "@type": "Offer", name: "Max", price: "19.90", priceCurrency: "EUR" },
+      {
+        "@type": "Offer",
+        name: "Free",
+        price: "0",
+        priceCurrency: "EUR",
+        description: "30-day free trial: 3 posts per month on LinkedIn, no credit card required.",
+      },
+      {
+        "@type": "Offer",
+        name: "Pro",
+        price: "12.90",
+        priceCurrency: "EUR",
+        description: "Marketing Strategist, post scheduling, unlimited publications, LinkedIn plus Bluesky, Mastodon and Discord.",
+      },
+      {
+        "@type": "Offer",
+        name: "Max",
+        price: "19.90",
+        priceCurrency: "EUR",
+        description: "Everything in Pro, unlimited creations, priority processing and simultaneous multi-platform publishing.",
+      },
     ],
     // aggregateRating / review intentionally absent: no verified reviews yet.
   },

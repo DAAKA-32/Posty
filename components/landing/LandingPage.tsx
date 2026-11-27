@@ -5261,6 +5261,7 @@ function FaqItem({
         onClick={onToggle}
         className="relative w-full flex items-center justify-between py-6 text-left group rounded-xl px-2 -mx-2 hover:bg-[#F8935D]/[0.04] transition-colors duration-300"
         aria-expanded={isOpen}
+        aria-controls={`faq-answer-${index}`}
       >
         <span
           className={`text-lg font-semibold pr-4 transition-colors duration-200 ${
@@ -5283,21 +5284,23 @@ function FaqItem({
           </svg>
         </motion.div>
       </button>
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
-          >
-            <p className="pb-6 text-gray-600 leading-relaxed max-w-3xl">
-              {item.answer}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* The answer stays in the DOM when closed (collapsed to 0 height, inert)
+          so the server HTML carries every answer: crawlers that do not run JS
+          (most AI crawlers) read them, and they match the FAQPage schema
+          rendered in app/page.tsx. */}
+      <motion.div
+        id={`faq-answer-${index}`}
+        initial={false}
+        animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        className="overflow-hidden"
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+      >
+        <p className="pb-6 text-gray-600 leading-relaxed max-w-3xl">
+          {item.answer}
+        </p>
+      </motion.div>
     </motion.div>
   );
 }

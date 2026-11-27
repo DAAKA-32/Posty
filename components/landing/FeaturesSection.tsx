@@ -241,7 +241,7 @@ export default function FeaturesSection() {
             className="text-lg md:text-xl text-text-secondary max-w-3xl mx-auto"
           >
             {t.landing.contentValidatedDesc ||
-              "POSTY génère deux versions optimisées pour maximiser votre engagement sur LinkedIn"}
+              "Posty génère deux versions optimisées pour maximiser votre engagement sur LinkedIn"}
           </motion.p>
         </motion.div>
 

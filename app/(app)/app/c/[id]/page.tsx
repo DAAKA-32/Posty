@@ -842,7 +842,7 @@ function ConversationContent() {
       <div className="flex items-center justify-center h-full">
         <div className="text-center">
           <div className="w-12 h-12 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-text-muted">Chargement de la conversation...</p>
+          <p className="text-text-muted">{t.common.loading}</p>
         </div>
       </div>
     );
@@ -939,7 +939,7 @@ function ConversationContent() {
                                     className="w-full h-full object-contain"
                                   />
                                 </div>
-                                <span className="text-xs text-text-muted font-medium">POSTY</span>
+                                <span className="text-xs text-text-muted font-medium">Posty</span>
                               </div>
                               <ModernAIResponsePair
                                 storytellingResponse={{
@@ -1007,7 +1007,7 @@ function ConversationContent() {
                                     className="w-full h-full object-contain"
                                   />
                                 </div>
-                                <span className="text-xs text-text-muted font-medium">POSTY</span>
+                                <span className="text-xs text-text-muted font-medium">Posty</span>
                               </div>
 
                               {/* Conversational (Support / ASSISTANCE) → plain prose, no
@@ -1161,7 +1161,7 @@ function ConversationContent() {
                                 <div className="w-8 h-8 shrink-0 rounded-xl overflow-hidden shadow-sm">
                                   <img src="/logo.png" alt="Posty" className="w-full h-full object-contain" />
                                 </div>
-                                <span className="text-xs text-text-muted font-medium">POSTY</span>
+                                <span className="text-xs text-text-muted font-medium">Posty</span>
                               </div>
                               <ActionConfirmCard
                                 action={action}

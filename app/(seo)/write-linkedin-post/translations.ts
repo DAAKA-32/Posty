@@ -127,207 +127,207 @@ export const translations = {
   },
   fr: {
     meta: {
-      title: "Comment Ecrire un Post LinkedIn qui Genere de l'Engagement — Le Guide | Posty",
+      title: "Comment Écrire un Post LinkedIn qui Génère de l'Engagement — Le Guide | Posty",
       description:
         "La structure en quatre parties derrière les posts LinkedIn performants : accroche, storytelling, valeur et appel à l'action. Laissez ensuite Posty, votre assistant marketing IA, s'occuper de l'exécution.",
     },
-    badge: "Le guide de redaction",
-    heroTitle: "Redigez des Posts LinkedIn que ",
+    badge: "Le guide de rédaction",
+    heroTitle: "Rédigez des Posts LinkedIn que ",
     heroTitleHighlight: "les gens lisent vraiment",
     heroSubtitle:
-      "La plupart des posts disparaissent parce qu'ils font les memes erreurs. Voici le framework en quatre parties derriere chaque post qui genere de la portee, des commentaires et des sauvegardes — que vous ecriviez vous-meme ou avec l'aide de l'IA.",
+      "La plupart des posts disparaissent parce qu'ils font les mêmes erreurs. Voici le framework en quatre parties derrière chaque post qui génère de la portée, des commentaires et des sauvegardes — que vous écriviez vous-même ou avec l'aide de l'IA.",
     ctaPrimary: "Essayer l'assistant IA",
     anatomy: {
       title: "Les quatre parties d'un post LinkedIn performant",
       subtitle:
-        "En oubliez une et votre post sous-performe. Reussissez les quatre et vous avez cree quelque chose que l'algorithme veut distribuer.",
+        "En oubliez une et votre post sous-performe. Réussissez les quatre et vous avez créé quelque chose que l'algorithme veut distribuer.",
       items: [
         {
           number: "01",
-          title: "L'accroche — Decrochez le clic",
+          title: "L'accroche — Décrochez le clic",
           content:
-            "LinkedIn affiche environ trois lignes avant le bouton « Voir plus ». Votre accroche a un seul objectif : faire cliquer. Les meilleures accroches creent une boucle ouverte — elles commencent une histoire en pleine action, lancent une affirmation audacieuse ou presentent quelque chose d'assez surprenant pour exiger une resolution. « J'ai refuse une offre a 200 000 euros. Voici pourquoi. » Ce clic signale l'interet a l'algorithme, qui montre alors votre post a une audience plus large. Pas de clic, pas de distribution.",
+            "LinkedIn affiche environ trois lignes avant le bouton « Voir plus ». Votre accroche a un seul objectif : faire cliquer. Les meilleures accroches créent une boucle ouverte — elles commencent une histoire en pleine action, lancent une affirmation audacieuse ou présentent quelque chose d'assez surprenant pour exiger une résolution. « J'ai refusé une offre à 200 000 euros. Voici pourquoi. » Ce clic signale l'intérêt à l'algorithme, qui montre alors votre post à une audience plus large. Pas de clic, pas de distribution.",
           color: "from-orange-500 to-red-500",
         },
         {
           number: "02",
-          title: "L'histoire — Rendez-la reelle",
+          title: "L'histoire — Rendez-la réelle",
           content:
-            "Apres l'accroche, posez le contexte. Une experience personnelle, une situation client, un scenario concret dans lequel votre audience se reconnait. Ecrivez en paragraphes courts — une a deux phrases chacun — avec de l'espace entre eux. Plus de 60 % de LinkedIn est lu sur mobile, et les blocs de texte denses sont ignores. Utilisez des details concrets : noms, chiffres, dates, lieux. « Mardi dernier » est plus credible que « recemment ». Ecrivez comme vous parleriez a un collegue, pas comme si vous redigiez un communique de presse.",
+            "Après l'accroche, posez le contexte. Une expérience personnelle, une situation client, un scénario concret dans lequel votre audience se reconnaît. Écrivez en paragraphes courts — une à deux phrases chacun — avec de l'espace entre eux. Plus de 60 % de LinkedIn est lu sur mobile, et les blocs de texte denses sont ignorés. Utilisez des détails concrets : noms, chiffres, dates, lieux. « Mardi dernier » est plus crédible que « récemment ». Écrivez comme vous parleriez à un collègue, pas comme si vous rédigiez un communiqué de presse.",
           color: "from-amber-500 to-orange-500",
         },
         {
           number: "03",
-          title: "La valeur — Delivrez l'insight",
+          title: "La valeur — Délivrez l'insight",
           content:
-            "C'est le « et alors ? » de votre post. Transformez votre histoire en quelque chose d'applicable aujourd'hui — un framework, une lecon contre-intuitive, une action precise. Ne dites pas « soyez un meilleur leader ». Dites « posez trois questions a votre equipe chaque vendredi : qu'est-ce qui a bien fonctionne, qu'est-ce qui vous bloque, de quoi avez-vous besoin de ma part ? » La specificite est ce qui differencie les posts sauvegardes et partages de ceux qu'on ignore.",
+            "C'est le « et alors ? » de votre post. Transformez votre histoire en quelque chose d'applicable aujourd'hui — un framework, une leçon contre-intuitive, une action précise. Ne dites pas « soyez un meilleur leader ». Dites « posez trois questions à votre équipe chaque vendredi : qu'est-ce qui a bien fonctionne, qu'est-ce qui vous bloque, de quoi avez-vous besoin de ma part ? » La spécificité est ce qui différencie les posts sauvegardés et partagés de ceux qu'on ignore.",
           color: "from-yellow-500 to-amber-500",
         },
         {
           number: "04",
-          title: "Le CTA — Donnez une raison de reagir",
+          title: "Le CTA — Donnez une raison de réagir",
           content:
-            "Terminez par quelque chose qui rend le commentaire naturel. Une question precise fonctionne le mieux : « Quel est le pire conseil de carriere que vous ayez recu ? » bat un simple « Vos avis ? ». L'engagement dans la premiere heure est le facteur le plus determinant dans l'algorithme de distribution de LinkedIn. Une bonne question finale peut doubler vos commentaires — et chaque commentaire elargit la portee de votre post.",
+            "Terminez par quelque chose qui rend le commentaire naturel. Une question précise fonctionne le mieux : « Quel est le pire conseil de carrière que vous ayez reçu ? » bat un simple « Vos avis ? ». L'engagement dans la première heure est le facteur le plus déterminant dans l'algorithme de distribution de LinkedIn. Une bonne question finale peut doubler vos commentaires — et chaque commentaire élargit la portée de votre post.",
           color: "from-orange-400 to-rose-500",
         },
       ],
     },
     mistakes: {
-      title: "Cinq erreurs qui tuent votre portee en silence",
+      title: "Cinq erreurs qui tuent votre portée en silence",
       subtitle: "La plupart des gens en font au moins deux. Corrigez-les et votre engagement change du jour au lendemain.",
       items: [
         {
           mistake: "Commencer par « Je suis ravi de vous annoncer... »",
-          fix: "C'est l'ouverture la plus galvaudee de LinkedIn. Les lecteurs la voient et scrollent — ils savent qu'un post corporate arrive. Menez avec le resultat ou l'insight. « On a passe 18 mois a construire quelque chose qui nous manquait — aujourd'hui c'est en ligne » est la meme annonce, mais elle decroche le clic.",
+          fix: "C'est l'ouverture la plus galvaudée de LinkedIn. Les lecteurs la voient et scrollent — ils savent qu'un post corporate arrive. Menez avec le résultat ou l'insight. « On a passé 18 mois à construire quelque chose qui nous manquait — aujourd'hui c'est en ligne » est la même annonce, mais elle décroche le clic.",
         },
         {
-          mistake: "Ecrire des paves sans respiration",
-          fix: "Sur un ecran de telephone, un paragraphe dense ressemble a un devoir. Decoupez votre post en segments courts — une a deux phrases — avec des lignes vides entre chaque. Chaque saut de ligne est un micro-repos qui garde le lecteur en mouvement.",
+          mistake: "Écrire des pavés sans respiration",
+          fix: "Sur un écran de téléphone, un paragraphe dense ressemble à un devoir. Découpez votre post en segments courts — une à deux phrases — avec des lignes vides entre chaque. Chaque saut de ligne est un micro-repos qui garde le lecteur en mouvement.",
         },
         {
-          mistake: "Rester vague alors qu'on peut etre precis",
+          mistake: "Rester vague alors qu'on peut être précis",
           fix: "« Le travail finit par payer » n'apprend rien. « J'ai interrogé 20 clients en 30 jours. Les mêmes trois problèmes revenaient à chaque fois — et l'un d'eux a changé la façon dont nous présentons notre offre » — voilà qui reste en tête. Ce sont les détails concrets qui font ressortir votre post dans un océan de contenu motivationnel.",
         },
         {
-          mistake: "Ne publier qu'a propos de soi ou de son entreprise",
-          fix: "LinkedIn n'est pas un canal de communiques de presse. La regle 80/20 tient : 80 % de vos posts doivent apporter de la valeur — insights, lecons, frameworks. 20 % peuvent etre promotionnels. Quand vous menez par la valeur de maniere constante, les posts promotionnels sont mieux accueillis.",
+          mistake: "Ne publier qu'à propos de soi ou de son entreprise",
+          fix: "LinkedIn n'est pas un canal de communiqués de presse. La règle 80/20 tient : 80 % de vos posts doivent apporter de la valeur — insights, leçons, frameworks. 20 % peuvent être promotionnels. Quand vous menez par la valeur de manière constante, les posts promotionnels sont mieux accueillis.",
         },
         {
-          mistake: "Publier et disparaitre",
-          fix: "L'algorithme LinkedIn evalue la performance de votre post dans les 60 premieres minutes. Si vous publiez et partez, vous manquez la fenetre d'engagement critique. Repondez a chaque commentaire rapidement, posez des questions de suivi, et restez present dans la conversation que votre post a lancee.",
+          mistake: "Publier et disparaître",
+          fix: "L'algorithme LinkedIn évalue la performance de votre post dans les 60 premières minutes. Si vous publiez et partez, vous manquez la fenêtre d'engagement critique. Répondez à chaque commentaire rapidement, posez des questions de suivi, et restez présent dans la conversation que votre post a lancée.",
         },
       ],
     },
     aiSection: {
-      title: "Vous connaissez la formule. Laissez l'IA l'executer.",
+      title: "Vous connaissez la formule. Laissez l'IA l'exécuter.",
       paragraphs: [
-        "Comprendre la structure d'un post, c'est une chose. Le faire de maniere constante — trois a cinq fois par semaine — c'en est une autre. Rediger un seul bon post manuellement prend 30 a 60 minutes de brainstorming, redaction, relecture et hesitations.",
+        "Comprendre la structure d'un post, c'est une chose. Le faire de manière constante — trois à cinq fois par semaine — c'en est une autre. Rédiger un seul bon post manuellement prend 30 à 60 minutes de brainstorming, rédaction, relecture et hésitations.",
         "Posty applique les principes de ce guide à chaque brouillon — accroches percutantes, récits clairs, valeur concrète et appels à l'action qui invitent à échanger — et les écrit autour de votre activité, pour que chaque post parle de ce que vous faites réellement. Deux versions pour chaque idée ; vous modifiez et publiez ce qui vous correspond.",
       ],
       ctaPrimary: "Essayer Posty gratuitement",
-      ctaSecondary: "Decouvrir le generateur IA",
+      ctaSecondary: "Découvrir le générateur IA",
     },
     faq: [
       {
-        question: "Quelle longueur ideale pour un post LinkedIn ?",
+        question: "Quelle longueur idéale pour un post LinkedIn ?",
         answer:
-          "Entre 150 et 300 mots, c'est le point ideal. Assez long pour apporter de la valeur, assez court pour que la plupart des gens lisent jusqu'au bout. En dessous de 100 mots, ca semble leger. Au-dela de 500, la majorite decroche avant le CTA.",
+          "Entre 150 et 300 mots, c'est le point idéal. Assez long pour apporter de la valeur, assez court pour que la plupart des gens lisent jusqu'au bout. En dessous de 100 mots, ça semble léger. Au-delà de 500, la majorité décroche avant le CTA.",
       },
       {
-        question: "A quelle frequence publier ?",
+        question: "À quelle fréquence publier ?",
         answer:
-          "Trois a cinq fois par semaine pour une croissance significative. Mais la regularite compte plus que la frequence — publier trois bons posts chaque semaine pendant six mois bat une publication quotidienne pendant deux semaines suivie de silence.",
+          "Trois à cinq fois par semaine pour une croissance significative. Mais la régularité compte plus que la fréquence — publier trois bons posts chaque semaine pendant six mois bat une publication quotidienne pendant deux semaines suivie de silence.",
       },
       {
         question: "Faut-il utiliser des hashtags ?",
         answer:
-          "Trois a cinq pertinents, places a la fin pour ne pas distraire du contenu. Mixez des tags larges (comme #Leadership) avec des tags de niche (comme #SaaSMarketing). Evitez les tags generiques sursatures comme #Motivation.",
+          "Trois à cinq pertinents, placés à la fin pour ne pas distraire du contenu. Mixez des tags larges (comme #Leadership) avec des tags de niche (comme #SaaSMarketing). Évitez les tags génériques sursaturés comme #Motivation.",
       },
       {
         question: "Quel est le meilleur moment pour publier ?",
         answer:
-          "Generalement du mardi au jeudi, entre 8h et 10h dans le fuseau horaire de votre audience. Mais chaque audience est differente — testez differents horaires et suivez vos statistiques. Le meilleur moment est celui qui fonctionne regulierement pour vos abonnes specifiques.",
+          "Généralement du mardi au jeudi, entre 8h et 10h dans le fuseau horaire de votre audience. Mais chaque audience est différente — testez différents horaires et suivez vos statistiques. Le meilleur moment est celui qui fonctionne régulièrement pour vos abonnés spécifiques.",
       },
       {
-        question: "Comment ecrire une bonne accroche ?",
+        question: "Comment écrire une bonne accroche ?",
         answer:
-          "Creez de la curiosite ou dites quelque chose d'inattendu des la premiere ligne. Une affirmation audacieuse (« J'ai ete licencie et c'est la meilleure chose qui me soit arrivee »), un chiffre surprenant, une question directe ou une rupture de pattern — tout fonctionne. La seule regle : evitez « Je suis ravi de partager... »",
+          "Créez de la curiosité ou dites quelque chose d'inattendu dès la première ligne. Une affirmation audacieuse (« J'ai été licencié et c'est la meilleure chose qui me soit arrivée »), un chiffre surprenant, une question directe ou une rupture de pattern — tout fonctionne. La seule règle : évitez « Je suis ravi de partager... »",
       },
     ],
-    breadcrumb: "Ecrire un post LinkedIn",
+    breadcrumb: "Écrire un post LinkedIn",
     internalLinks: [
-      { label: "Generateur de Posts LinkedIn IA", href: "/ai-linkedin-post-generator" },
-      { label: "Idees de posts LinkedIn", href: "/linkedin-post-ideas" },
+      { label: "Générateur de Posts LinkedIn IA", href: "/ai-linkedin-post-generator" },
+      { label: "Idées de posts LinkedIn", href: "/linkedin-post-ideas" },
       { label: "Exemples de posts LinkedIn", href: "/linkedin-post-examples" },
-      { label: "Generer du contenu LinkedIn", href: "/generate-linkedin-content" },
+      { label: "Générer du contenu LinkedIn", href: "/generate-linkedin-content" },
       { label: "Tarifs", href: "/subscription" },
     ],
     exploreMore: "Plus de ressources",
-    faqTitle: "Questions frequentes",
+    faqTitle: "Questions fréquentes",
     finalCta: {
       title: "Les bons posts suivent une formule. Maintenant vous l'avez.",
       subtitle:
-        "Appliquez ces principes manuellement, ou laissez Posty gerer la structure pendant que vous vous concentrez sur les idees. Dans les deux cas — ecrivez des posts qui captent l'attention.",
-      button: "Commencer a ecrire de meilleurs posts",
+        "Appliquez ces principes manuellement, ou laissez Posty gérer la structure pendant que vous vous concentrez sur les idées. Dans les deux cas — écrivez des posts qui captent l'attention.",
+      button: "Commencer à écrire de meilleurs posts",
     },
   },
   es: {
     meta: {
-      title: "Como Escribir un Post en LinkedIn que Genere Engagement — La Guia | Posty",
+      title: "Cómo Escribir un Post en LinkedIn que Genere Engagement — La Guía | Posty",
       description:
         "La estructura en cuatro partes detrás de los posts de LinkedIn que funcionan: ganchos, storytelling, valor y llamadas a la acción. Luego deja que Posty, tu asistente de marketing con IA, se encargue de la ejecución.",
     },
-    badge: "La guia de redaccion",
+    badge: "La guía de redacción",
     heroTitle: "Escribe Posts en LinkedIn que ",
     heroTitleHighlight: "la gente realmente lea",
     heroSubtitle:
-      "La mayoria de los posts desaparecen porque cometen los mismos errores. Aqui tienes el framework de cuatro partes detras de cada post que consigue alcance, comentarios y guardados — ya sea que lo escribas tu o dejes que la IA te ayude.",
+      "La mayoría de los posts desaparecen porque cometen los mismos errores. Aquí tienes el framework de cuatro partes detrás de cada post que consigue alcance, comentarios y guardados — ya sea que lo escribas tú o dejes que la IA te ayude.",
     ctaPrimary: "Probar el asistente de IA",
     anatomy: {
       title: "Las cuatro partes de un post de LinkedIn que funciona",
       subtitle:
-        "Omite una y tu post tendra un rendimiento bajo. Clava las cuatro y habras creado algo que el algoritmo quiere distribuir.",
+        "Omite una y tu post tendrá un rendimiento bajo. Clava las cuatro y habrás creado algo que el algoritmo quiere distribuir.",
       items: [
         {
           number: "01",
           title: "El gancho — Consigue el clic",
           content:
-            "LinkedIn muestra aproximadamente tres lineas antes del boton 'Ver mas'. Tu gancho tiene un solo trabajo: lograr que alguien haga clic. Los mejores ganchos crean un bucle abierto — comienzan una historia en plena accion, hacen una afirmacion audaz o presentan algo lo suficientemente sorprendente como para necesitar resolucion. 'Rechace una oferta de 200.000 euros. Esto es lo que paso.' Ese clic senala interes al algoritmo, que luego muestra tu post a una audiencia mas amplia. Sin clic, sin distribucion.",
+            "LinkedIn muestra aproximadamente tres líneas antes del botón 'Ver más'. Tu gancho tiene un solo trabajo: lograr que alguien haga clic. Los mejores ganchos crean un bucle abierto — comienzan una historia en plena acción, hacen una afirmación audaz o presentan algo lo suficientemente sorprendente como para necesitar resolución. 'Rechacé una oferta de 200.000 euros. Esto es lo que pasó.' Ese clic señala interés al algoritmo, que luego muestra tu post a una audiencia más amplia. Sin clic, sin distribución.",
           color: "from-orange-500 to-red-500",
         },
         {
           number: "02",
           title: "La historia — Hazla real",
           content:
-            "Despues del gancho, aporta contexto. Una experiencia personal, una situacion de un cliente, un escenario real que tu audiencia reconozca. Escribe en parrafos cortos — una o dos frases cada uno — con espacio en blanco entre ellos. Mas del 60% de LinkedIn se lee en movil, y los bloques de texto densos se saltan. Usa detalles concretos: nombres, numeros, fechas, lugares. 'El martes pasado' es mas creible que 'recientemente'. Escribe como le hablarias a un colega, no como si redactaras un comunicado de prensa.",
+            "Después del gancho, aporta contexto. Una experiencia personal, una situación de un cliente, un escenario real que tu audiencia reconozca. Escribe en párrafos cortos — una o dos frases cada uno — con espacio en blanco entre ellos. Más del 60% de LinkedIn se lee en móvil, y los bloques de texto densos se saltan. Usa detalles concretos: nombres, números, fechas, lugares. 'El martes pasado' es más creíble que 'recientemente'. Escribe como le hablarías a un colega, no como si redactaras un comunicado de prensa.",
           color: "from-amber-500 to-orange-500",
         },
         {
           number: "03",
           title: "El valor — Entrega el insight",
           content:
-            "Este es el 'y que' de tu post. Transforma tu historia en algo que el lector pueda aplicar hoy — un framework, una leccion contraintuitiva, una accion concreta. No digas 'se un mejor lider'. Di 'hazle tres preguntas a tu equipo cada viernes: que salio bien, que te esta bloqueando y que necesitas de mi parte'. La especificidad es lo que separa los posts que se guardan y comparten de los que se ignoran.",
+            "Este es el 'y qué' de tu post. Transforma tu historia en algo que el lector pueda aplicar hoy — un framework, una lección contraintuitiva, una acción concreta. No digas 'sé un mejor líder'. Di 'hazle tres preguntas a tu equipo cada viernes: qué salió bien, qué te está bloqueando y qué necesitas de mi parte'. La especificidad es lo que separa los posts que se guardan y comparten de los que se ignoran.",
           color: "from-yellow-500 to-amber-500",
         },
         {
           number: "04",
-          title: "El CTA — Dales una razon para interactuar",
+          title: "El CTA — Dales una razón para interactuar",
           content:
-            "Termina con algo que haga que comentar se sienta natural. Una pregunta concreta funciona mejor: 'Cual es el peor consejo profesional que hayas recibido?' supera a un generico 'Opiniones?'. El engagement en la primera hora es el factor mas determinante en el algoritmo de distribucion de LinkedIn. Una buena pregunta final puede duplicar tus comentarios — y cada comentario amplifica el alcance de tu post.",
+            "Termina con algo que haga que comentar se sienta natural. Una pregunta concreta funciona mejor: 'Cuál es el peor consejo profesional que hayas recibido?' supera a un genérico 'Opiniones?'. El engagement en la primera hora es el factor más determinante en el algoritmo de distribución de LinkedIn. Una buena pregunta final puede duplicar tus comentarios — y cada comentario amplifica el alcance de tu post.",
           color: "from-orange-400 to-rose-500",
         },
       ],
     },
     mistakes: {
       title: "Cinco errores que matan tu alcance en silencio",
-      subtitle: "La mayoria de las personas cometen al menos dos. Corrigenlos y tu engagement cambia de la noche a la manana.",
+      subtitle: "La mayoría de las personas cometen al menos dos. Corrígenlos y tu engagement cambia de la noche a la mañana.",
       items: [
         {
           mistake: "Empezar con 'Estoy encantado de anunciar...'",
-          fix: "Es la apertura mas usada en LinkedIn. Los lectores la ven y siguen de largo — saben que viene un post corporativo. Empieza con el resultado o el insight. 'Pasamos 18 meses construyendo algo que deseabamos que existiera — hoy esta en linea' es el mismo anuncio, pero consigue el clic.",
+          fix: "Es la apertura más usada en LinkedIn. Los lectores la ven y siguen de largo — saben que viene un post corporativo. Empieza con el resultado o el insight. 'Pasamos 18 meses construyendo algo que deseábamos que existiera — hoy está en línea' es el mismo anuncio, pero consigue el clic.",
         },
         {
           mistake: "Escribir bloques de texto sin respiro",
-          fix: "En una pantalla de movil, un parrafo denso parece tarea escolar. Divide tu post en segmentos cortos — una o dos frases — con lineas en blanco entre cada uno. Cada salto de linea es un micro-descanso que mantiene al lector avanzando.",
+          fix: "En una pantalla de móvil, un párrafo denso parece tarea escolar. Divide tu post en segmentos cortos — una o dos frases — con líneas en blanco entre cada uno. Cada salto de línea es un micro-descanso que mantiene al lector avanzando.",
         },
         {
-          mistake: "Ser vago cuando podrias ser concreto",
+          mistake: "Ser vago cuando podrías ser concreto",
           fix: "'El esfuerzo siempre da frutos' no enseña nada. 'Entrevisté a 20 clientes en 30 días. Los mismos tres problemas aparecían siempre, y uno cambió la forma en que explicamos nuestra oferta': eso sí es memorable. Los detalles concretos hacen que tu post destaque en un mar de ruido motivacional.",
         },
         {
           mistake: "Solo publicar sobre ti o tu empresa",
-          fix: "LinkedIn no es un canal de comunicados de prensa. La regla 80/20 aplica: el 80% de tus posts deben aportar valor — insights, lecciones, frameworks. El 20% puede ser autopromocion. Cuando lideras con valor de forma constante, los posts promocionales realmente funcionan.",
+          fix: "LinkedIn no es un canal de comunicados de prensa. La regla 80/20 aplica: el 80% de tus posts deben aportar valor — insights, lecciones, frameworks. El 20% puede ser autopromoción. Cuando lideras con valor de forma constante, los posts promocionales realmente funcionan.",
         },
         {
           mistake: "Publicar y desaparecer",
-          fix: "LinkedIn evalua el rendimiento de tu post en los primeros 60 minutos. Si publicas y te vas, pierdes la ventana critica de engagement. Responde a cada comentario rapidamente, haz preguntas de seguimiento y mantente presente en la conversacion que tu post inicio.",
+          fix: "LinkedIn evalúa el rendimiento de tu post en los primeros 60 minutos. Si publicas y te vas, pierdes la ventana crítica de engagement. Responde a cada comentario rápidamente, haz preguntas de seguimiento y mantente presente en la conversación que tu post inició.",
         },
       ],
     },
     aiSection: {
-      title: "Ya conoces la formula. Deja que la IA la ejecute.",
+      title: "Ya conoces la fórmula. Deja que la IA la ejecute.",
       paragraphs: [
-        "Entender la estructura de un post es una cosa. Hacerlo de forma constante — tres a cinco veces por semana — es otra. Redactar un solo post solido de forma manual toma de 30 a 60 minutos entre brainstorming, escritura, edicion y dudas.",
+        "Entender la estructura de un post es una cosa. Hacerlo de forma constante — tres a cinco veces por semana — es otra. Redactar un solo post sólido de forma manual toma de 30 a 60 minutos entre brainstorming, escritura, edición y dudas.",
         "Posty aplica los principios de esta guía a cada borrador (ganchos convincentes, relatos claros, valor concreto y llamadas a la acción que invitan a participar) y los escribe en torno a tu negocio, para que cada post trate de lo que realmente haces. Dos versiones por idea; tú editas y publicas lo que te represente.",
       ],
       ctaPrimary: "Probar Posty gratis",
@@ -335,29 +335,29 @@ export const translations = {
     },
     faq: [
       {
-        question: "Que longitud debe tener un post de LinkedIn?",
+        question: "Qué longitud debe tener un post de LinkedIn?",
         answer:
-          "Entre 150 y 300 palabras es el punto ideal. Suficiente para aportar valor real pero lo bastante corto para que la mayoria lo termine de leer. Posts de menos de 100 palabras suelen sentirse vacios. Mas de 500 y la mayoria de lectores abandona antes del CTA.",
+          "Entre 150 y 300 palabras es el punto ideal. Suficiente para aportar valor real pero lo bastante corto para que la mayoría lo termine de leer. Posts de menos de 100 palabras suelen sentirse vacíos. Más de 500 y la mayoría de lectores abandona antes del CTA.",
       },
       {
-        question: "Con que frecuencia debo publicar?",
+        question: "Con qué frecuencia debo publicar?",
         answer:
-          "Tres a cinco veces por semana para un crecimiento significativo. Pero la constancia importa mas que la frecuencia — publicar tres posts solidos cada semana durante seis meses supera publicar a diario durante dos semanas y luego desaparecer.",
+          "Tres a cinco veces por semana para un crecimiento significativo. Pero la constancia importa más que la frecuencia — publicar tres posts sólidos cada semana durante seis meses supera publicar a diario durante dos semanas y luego desaparecer.",
       },
       {
         question: "Debo usar hashtags?",
         answer:
-          "Tres a cinco relevantes, colocados al final para no distraer del contenido. Combina tags amplios (como #Leadership) con tags de nicho (como #SaaSMarketing). Evita los tags genericos saturados como #Motivation.",
+          "Tres a cinco relevantes, colocados al final para no distraer del contenido. Combina tags amplios (como #Leadership) con tags de nicho (como #SaaSMarketing). Evita los tags genéricos saturados como #Motivation.",
       },
       {
-        question: "Cual es el mejor momento para publicar?",
+        question: "Cuál es el mejor momento para publicar?",
         answer:
-          "Generalmente de martes a jueves, entre las 8 y las 10 de la manana en la zona horaria de tu audiencia. Pero cada audiencia es diferente — prueba distintos horarios y analiza tus estadisticas. El mejor momento es el que funciona de forma consistente para tus seguidores especificos.",
+          "Generalmente de martes a jueves, entre las 8 y las 10 de la mañana en la zona horaria de tu audiencia. Pero cada audiencia es diferente — prueba distintos horarios y analiza tus estadísticas. El mejor momento es el que funciona de forma consistente para tus seguidores específicos.",
       },
       {
-        question: "Como escribo un buen gancho?",
+        question: "Cómo escribo un buen gancho?",
         answer:
-          "Genera curiosidad o di algo inesperado en tu primera linea. Una afirmacion audaz ('Me despidieron y fue lo mejor que me paso'), un numero sorprendente, una pregunta directa o una ruptura de patron — todo funciona. La unica regla: evita 'Estoy encantado de compartir...'",
+          "Genera curiosidad o di algo inesperado en tu primera línea. Una afirmación audaz ('Me despidieron y fue lo mejor que me pasó'), un número sorprendente, una pregunta directa o una ruptura de patrón — todo funciona. La única regla: evita 'Estoy encantado de compartir...'",
       },
     ],
     breadcrumb: "Escribir un post en LinkedIn",
@@ -368,12 +368,12 @@ export const translations = {
       { label: "Generar contenido para LinkedIn", href: "/generate-linkedin-content" },
       { label: "Precios", href: "/subscription" },
     ],
-    exploreMore: "Mas recursos",
+    exploreMore: "Más recursos",
     faqTitle: "Preguntas frecuentes",
     finalCta: {
-      title: "Los buenos posts siguen una formula. Ahora la tienes.",
+      title: "Los buenos posts siguen una fórmula. Ahora la tienes.",
       subtitle:
-        "Aplica estos principios de forma manual, o deja que Posty se encargue de la estructura mientras tu te concentras en las ideas. En cualquier caso — empieza a escribir posts que capten la atencion.",
+        "Aplica estos principios de forma manual, o deja que Posty se encargue de la estructura mientras tú te concentras en las ideas. En cualquier caso — empieza a escribir posts que capten la atención.",
       button: "Empezar a escribir mejores posts",
     },
   },
@@ -383,43 +383,43 @@ export const translations = {
       description:
         "A estrutura em quatro partes por trás dos posts de LinkedIn de bom desempenho: ganchos, storytelling, valor e chamadas à ação. Depois deixe o Posty, o seu assistente de marketing com IA, tratar da execução.",
     },
-    badge: "O guia de redacao",
+    badge: "O guia de redação",
     heroTitle: "Escreva Posts no LinkedIn que ",
     heroTitleHighlight: "as pessoas realmente leiam",
     heroSubtitle:
-      "A maioria dos posts desaparece porque comete os mesmos erros. Aqui esta o framework de quatro partes por tras de cada post que gera alcance, comentarios e salvamentos — seja escrevendo voce mesmo ou com a ajuda da IA.",
+      "A maioria dos posts desaparece porque comete os mesmos erros. Aqui está o framework de quatro partes por trás de cada post que gera alcance, comentários e salvamentos — seja escrevendo você mesmo ou com a ajuda da IA.",
     ctaPrimary: "Experimentar o assistente de IA",
     anatomy: {
       title: "As quatro partes de um post de LinkedIn que performa",
       subtitle:
-        "Pule uma e seu post tera baixo desempenho. Acerte as quatro e voce tera criado algo que o algoritmo quer distribuir.",
+        "Pule uma e seu post terá baixo desempenho. Acerte as quatro e você terá criado algo que o algoritmo quer distribuir.",
       items: [
         {
           number: "01",
           title: "O gancho — Conquiste o clique",
           content:
-            "O LinkedIn mostra aproximadamente tres linhas antes do botao 'Ver mais'. Seu gancho tem uma unica funcao: fazer alguem clicar. Os melhores ganchos criam um loop aberto — comecam uma historia no meio da acao, fazem uma afirmacao ousada ou apresentam algo surpreendente o bastante para exigir uma resolucao. 'Recusei uma oferta de 200 mil euros. Eis o motivo.' Esse clique sinaliza interesse ao algoritmo, que entao mostra seu post para uma audiencia maior. Sem clique, sem distribuicao.",
+            "O LinkedIn mostra aproximadamente três linhas antes do botão 'Ver mais'. Seu gancho tem uma única função: fazer alguém clicar. Os melhores ganchos criam um loop aberto — começam uma história no meio da ação, fazem uma afirmação ousada ou apresentam algo surpreendente o bastante para exigir uma resolução. 'Recusei uma oferta de 200 mil euros. Eis o motivo.' Esse clique sinaliza interesse ao algoritmo, que então mostra seu post para uma audiência maior. Sem clique, sem distribuição.",
           color: "from-orange-500 to-red-500",
         },
         {
           number: "02",
-          title: "A historia — Torne-a real",
+          title: "A história — Torne-a real",
           content:
-            "Depois do gancho, entregue contexto. Uma experiencia pessoal, uma situacao de cliente, um cenario real que sua audiencia reconheca. Escreva em paragrafos curtos — uma a duas frases cada — com espaco em branco entre eles. Mais de 60% do LinkedIn e lido no celular, e blocos de texto densos sao ignorados. Use detalhes concretos: nomes, numeros, datas, lugares. 'Na terca passada' e mais credivel do que 'recentemente'. Escreva como falaria com um colega, nao como se estivesse redigindo um comunicado de imprensa.",
+            "Depois do gancho, entregue contexto. Uma experiência pessoal, uma situação de cliente, um cenário real que sua audiência reconheça. Escreva em parágrafos curtos — uma a duas frases cada — com espaço em branco entre eles. Mais de 60% do LinkedIn é lido no celular, e blocos de texto densos são ignorados. Use detalhes concretos: nomes, números, datas, lugares. 'Na terça passada' é mais credível do que 'recentemente'. Escreva como falaria com um colega, não como se estivesse redigindo um comunicado de imprensa.",
           color: "from-amber-500 to-orange-500",
         },
         {
           number: "03",
           title: "O valor — Entregue o insight",
           content:
-            "Este e o 'e dai' do seu post. Transforme sua historia em algo que o leitor possa aplicar hoje — um framework, uma licao contraintuitiva, uma acao especifica. Nao diga 'seja um lider melhor'. Diga 'faca tres perguntas ao seu time toda sexta: o que deu certo, o que esta te travando e o que voce precisa de mim'. A especificidade e o que separa posts que sao salvos e compartilhados daqueles que sao ignorados.",
+            "Este é o 'e daí' do seu post. Transforme sua história em algo que o leitor possa aplicar hoje — um framework, uma lição contraintuitiva, uma ação específica. Não diga 'seja um líder melhor'. Diga 'faça três perguntas ao seu time toda sexta: o que deu certo, o que está te travando e o que você precisa de mim'. A especificidade é o que separa posts que são salvos e compartilhados daqueles que são ignorados.",
           color: "from-yellow-500 to-amber-500",
         },
         {
           number: "04",
           title: "O CTA — De um motivo para interagir",
           content:
-            "Termine com algo que torne comentar algo natural. Uma pergunta especifica funciona melhor: 'Qual o pior conselho de carreira que voce ja recebeu?' supera um generico 'O que acham?'. O engagement na primeira hora e o fator mais determinante no algoritmo de distribuicao do LinkedIn. Uma boa pergunta final pode dobrar seus comentarios — e cada comentario amplia o alcance do seu post.",
+            "Termine com algo que torne comentar algo natural. Uma pergunta específica funciona melhor: 'Qual o pior conselho de carreira que você já recebeu?' supera um genérico 'O que acham?'. O engagement na primeira hora é o fator mais determinante no algoritmo de distribuição do LinkedIn. Uma boa pergunta final pode dobrar seus comentários — e cada comentário amplia o alcance do seu post.",
           color: "from-orange-400 to-rose-500",
         },
       ],
@@ -429,61 +429,61 @@ export const translations = {
       subtitle: "A maioria das pessoas comete pelo menos dois. Corrija-os e seu engagement muda da noite para o dia.",
       items: [
         {
-          mistake: "Comecar com 'Tenho o prazer de anunciar...'",
-          fix: "E a abertura mais usada no LinkedIn. Os leitores veem e continuam rolando — sabem que vem um post corporativo. Comece pelo resultado ou pelo insight. 'Passamos 18 meses construindo algo que queriamos que existisse — hoje esta no ar' e o mesmo anuncio, mas conquista o clique.",
+          mistake: "Começar com 'Tenho o prazer de anunciar...'",
+          fix: "É a abertura mais usada no LinkedIn. Os leitores veem e continuam rolando — sabem que vem um post corporativo. Comece pelo resultado ou pelo insight. 'Passamos 18 meses construindo algo que queríamos que existisse — hoje está no ar' é o mesmo anúncio, mas conquista o clique.",
         },
         {
           mistake: "Escrever blocos de texto sem respiro",
-          fix: "Na tela de um celular, um paragrafo denso parece dever de casa. Divida seu post em trechos curtos — uma a duas frases — com linhas em branco entre eles. Cada quebra de linha e um micro-descanso que mantem o leitor avancando.",
+          fix: "Na tela de um celular, um parágrafo denso parece dever de casa. Divida seu post em trechos curtos — uma a duas frases — com linhas em branco entre eles. Cada quebra de linha é um micro-descanso que mantém o leitor avançando.",
         },
         {
-          mistake: "Ser vago quando voce poderia ser especifico",
+          mistake: "Ser vago quando você poderia ser específico",
           fix: "'O esforço compensa' não ensina nada. 'Entrevistei 20 clientes em 30 dias. Os mesmos três problemas surgiam sempre, e um deles mudou a forma como explicamos a nossa oferta': isso sim é memorável. Os detalhes concretos fazem o seu post destacar-se num mar de ruído motivacional.",
         },
         {
-          mistake: "So postar sobre voce ou sua empresa",
-          fix: "O LinkedIn nao e um canal de press releases. A regra 80/20 se aplica: 80% dos seus posts devem entregar valor — insights, licoes, frameworks. 20% podem ser autopromocionais. Quando voce lidera com valor de forma consistente, os posts promocionais realmente funcionam.",
+          mistake: "Só postar sobre você ou sua empresa",
+          fix: "O LinkedIn não é um canal de press releases. A regra 80/20 se aplica: 80% dos seus posts devem entregar valor — insights, lições, frameworks. 20% podem ser autopromocionais. Quando você lidera com valor de forma consistente, os posts promocionais realmente funcionam.",
         },
         {
           mistake: "Publicar e desaparecer",
-          fix: "O LinkedIn avalia o desempenho do seu post nos primeiros 60 minutos. Se voce publica e sai, perde a janela critica de engagement. Responda a cada comentario rapidamente, faca perguntas de acompanhamento e permaneca presente na conversa que seu post iniciou.",
+          fix: "O LinkedIn avalia o desempenho do seu post nos primeiros 60 minutos. Se você publica e sai, perde a janela crítica de engagement. Responda a cada comentário rapidamente, faça perguntas de acompanhamento e permaneça presente na conversa que seu post iniciou.",
         },
       ],
     },
     aiSection: {
-      title: "Voce conhece a formula. Deixe a IA executar.",
+      title: "Você conhece a fórmula. Deixe a IA executar.",
       paragraphs: [
-        "Entender a estrutura de um post e uma coisa. Fazer isso de forma consistente — tres a cinco vezes por semana — e outra. Escrever um unico post forte manualmente leva de 30 a 60 minutos entre brainstorming, redacao, edicao e indecisao.",
+        "Entender a estrutura de um post é uma coisa. Fazer isso de forma consistente — três a cinco vezes por semana — é outra. Escrever um único post forte manualmente leva de 30 a 60 minutos entre brainstorming, redação, edição e indecisão.",
         "O Posty aplica os princípios deste guia a cada rascunho (ganchos convincentes, narrativas claras, valor concreto e chamadas à ação que convidam à participação) e escreve-os em torno do seu negócio, para que cada post fale do que realmente faz. Duas versões por ideia; você edita e publica o que o representa.",
       ],
-      ctaPrimary: "Experimentar Posty gratis",
+      ctaPrimary: "Experimentar Posty grátis",
       ctaSecondary: "Conhecer o gerador com IA",
     },
     faq: [
       {
         question: "Qual o tamanho ideal de um post no LinkedIn?",
         answer:
-          "Entre 150 e 300 palavras e o ponto ideal. O suficiente para entregar valor real, mas curto o bastante para que a maioria das pessoas leia ate o fim. Posts com menos de 100 palavras parecem rasos. Acima de 500, a maioria dos leitores desiste antes do CTA.",
+          "Entre 150 e 300 palavras é o ponto ideal. O suficiente para entregar valor real, mas curto o bastante para que a maioria das pessoas leia até o fim. Posts com menos de 100 palavras parecem rasos. Acima de 500, a maioria dos leitores desiste antes do CTA.",
       },
       {
-        question: "Com que frequencia devo publicar?",
+        question: "Com que frequência devo publicar?",
         answer:
-          "Tres a cinco vezes por semana para um crescimento significativo. Mas a consistencia importa mais que a frequencia — publicar tres posts solidos toda semana durante seis meses supera publicar diariamente por duas semanas e depois sumir.",
+          "Três a cinco vezes por semana para um crescimento significativo. Mas a consistência importa mais que a frequência — publicar três posts sólidos toda semana durante seis meses supera publicar diariamente por duas semanas e depois sumir.",
       },
       {
         question: "Devo usar hashtags?",
         answer:
-          "Tres a cinco relevantes, colocados no final para nao distrair do conteudo. Misture tags amplos (como #Leadership) com tags de nicho (como #SaaSMarketing). Evite tags genericos saturados como #Motivation.",
+          "Três a cinco relevantes, colocados no final para não distrair do conteúdo. Misture tags amplos (como #Leadership) com tags de nicho (como #SaaSMarketing). Evite tags genéricos saturados como #Motivation.",
       },
       {
-        question: "Qual o melhor horario para publicar?",
+        question: "Qual o melhor horário para publicar?",
         answer:
-          "Geralmente de terca a quinta, entre 8h e 10h no fuso horario da sua audiencia. Mas cada audiencia e diferente — teste horarios diferentes e acompanhe suas metricas. O melhor horario e aquele que funciona de forma consistente para seus seguidores especificos.",
+          "Geralmente de terça a quinta, entre 8h e 10h no fuso horário da sua audiência. Mas cada audiência é diferente — teste horários diferentes e acompanhe suas métricas. O melhor horário é aquele que funciona de forma consistente para seus seguidores específicos.",
       },
       {
         question: "Como escrever um bom gancho?",
         answer:
-          "Crie curiosidade ou diga algo inesperado na primeira linha. Uma afirmacao ousada ('Fui demitido e foi a melhor coisa que me aconteceu'), um numero surpreendente, uma pergunta direta ou uma quebra de padrao — tudo funciona. A unica regra: evite 'Tenho o prazer de compartilhar...'",
+          "Crie curiosidade ou diga algo inesperado na primeira linha. Uma afirmação ousada ('Fui demitido e foi a melhor coisa que me aconteceu'), um número surpreendente, uma pergunta direta ou uma quebra de padrão — tudo funciona. A única regra: evite 'Tenho o prazer de compartilhar...'",
       },
     ],
     breadcrumb: "Escrever um post no LinkedIn",
@@ -491,16 +491,16 @@ export const translations = {
       { label: "Gerador de Posts LinkedIn com IA", href: "/ai-linkedin-post-generator" },
       { label: "Ideias de posts para LinkedIn", href: "/linkedin-post-ideas" },
       { label: "Exemplos de posts no LinkedIn", href: "/linkedin-post-examples" },
-      { label: "Gerar conteudo para LinkedIn", href: "/generate-linkedin-content" },
-      { label: "Precos", href: "/subscription" },
+      { label: "Gerar conteúdo para LinkedIn", href: "/generate-linkedin-content" },
+      { label: "Preços", href: "/subscription" },
     ],
     exploreMore: "Mais recursos",
     faqTitle: "Perguntas frequentes",
     finalCta: {
-      title: "Bons posts seguem uma formula. Agora voce tem ela.",
+      title: "Bons posts seguem uma fórmula. Agora você tem ela.",
       subtitle:
-        "Aplique estes principios manualmente, ou deixe o Posty cuidar da estrutura enquanto voce se concentra nas ideias. De qualquer forma — comece a escrever posts que capturam atencao.",
-      button: "Comecar a escrever posts melhores",
+        "Aplique estes princípios manualmente, ou deixe o Posty cuidar da estrutura enquanto você se concentra nas ideias. De qualquer forma — comece a escrever posts que capturam atenção.",
+      button: "Começar a escrever posts melhores",
     },
   },
   de: {
@@ -639,7 +639,7 @@ export const translations = {
     heroTitle: "Scrivi Post su LinkedIn che ",
     heroTitleHighlight: "le persone leggono davvero",
     heroSubtitle:
-      "La maggior parte dei post scompare perche commette gli stessi errori. Ecco il framework in quattro parti dietro ogni post che ottiene portata, commenti e salvataggi — che tu scriva da solo o lasci che l'IA ti aiuti.",
+      "La maggior parte dei post scompare perché commette gli stessi errori. Ecco il framework in quattro parti dietro ogni post che ottiene portata, commenti e salvataggi — che tu scriva da solo o lasci che l'IA ti aiuti.",
     ctaPrimary: "Prova l'assistente IA",
     anatomy: {
       title: "Le quattro parti di un post LinkedIn che funziona",
@@ -650,28 +650,28 @@ export const translations = {
           number: "01",
           title: "L'hook — Guadagna il clic",
           content:
-            "LinkedIn mostra circa tre righe prima del pulsante 'Vedi altro'. Il tuo hook ha un solo compito: far cliccare qualcuno. I migliori hook creano un loop aperto — iniziano una storia nel mezzo dell'azione, fanno un'affermazione audace o presentano qualcosa di abbastanza sorprendente da richiedere una risoluzione. 'Ho rifiutato un'offerta da 200.000 euro. Ecco perche.' Quel clic segnala interesse all'algoritmo, che poi mostra il tuo post a un pubblico piu ampio. Nessun clic, nessuna distribuzione.",
+            "LinkedIn mostra circa tre righe prima del pulsante 'Vedi altro'. Il tuo hook ha un solo compito: far cliccare qualcuno. I migliori hook creano un loop aperto — iniziano una storia nel mezzo dell'azione, fanno un'affermazione audace o presentano qualcosa di abbastanza sorprendente da richiedere una risoluzione. 'Ho rifiutato un'offerta da 200.000 euro. Ecco perché.' Quel clic segnala interesse all'algoritmo, che poi mostra il tuo post a un pubblico più ampio. Nessun clic, nessuna distribuzione.",
           color: "from-orange-500 to-red-500",
         },
         {
           number: "02",
           title: "La storia — Rendila reale",
           content:
-            "Dopo l'hook, fornisci contesto. Un'esperienza personale, una situazione con un cliente, uno scenario reale che il tuo pubblico riconosce. Scrivi in paragrafi brevi — una o due frasi ciascuno — con spazio bianco tra di essi. Oltre il 60% di LinkedIn viene letto da mobile, e i blocchi di testo densi vengono saltati. Usa dettagli concreti: nomi, numeri, date, luoghi. 'Martedi scorso' e piu credibile di 'recentemente'. Scrivi come parleresti a un collega, non come se stessi redigendo un comunicato stampa.",
+            "Dopo l'hook, fornisci contesto. Un'esperienza personale, una situazione con un cliente, uno scenario reale che il tuo pubblico riconosce. Scrivi in paragrafi brevi — una o due frasi ciascuno — con spazio bianco tra di essi. Oltre il 60% di LinkedIn viene letto da mobile, e i blocchi di testo densi vengono saltati. Usa dettagli concreti: nomi, numeri, date, luoghi. 'Martedì scorso' è più credibile di 'recentemente'. Scrivi come parleresti a un collega, non come se stessi redigendo un comunicato stampa.",
           color: "from-amber-500 to-orange-500",
         },
         {
           number: "03",
           title: "Il valore — Consegna l'insight",
           content:
-            "Questo e il 'e quindi?' del tuo post. Trasforma la tua storia in qualcosa che il lettore possa applicare oggi — un framework, una lezione controintuitiva, un'azione specifica. Non dire 'sii un leader migliore'. Di' 'fai tre domande al tuo team ogni venerdi: cosa e andato bene, cosa ti blocca e cosa ti serve da me'. La specificita e cio che separa i post che vengono salvati e condivisi da quelli che vengono ignorati.",
+            "Questo è il 'e quindi?' del tuo post. Trasforma la tua storia in qualcosa che il lettore possa applicare oggi — un framework, una lezione controintuitiva, un'azione specifica. Non dire 'sii un leader migliore'. Di' 'fai tre domande al tuo team ogni venerdì: cosa è andato bene, cosa ti blocca e cosa ti serve da me'. La specificità è ciò che separa i post che vengono salvati e condivisi da quelli che vengono ignorati.",
           color: "from-yellow-500 to-amber-500",
         },
         {
           number: "04",
           title: "La CTA — Dai un motivo per interagire",
           content:
-            "Concludi con qualcosa che renda naturale commentare. Una domanda specifica funziona meglio: 'Qual e il peggior consiglio di carriera che tu abbia mai ricevuto?' batte un generico 'Opinioni?'. L'engagement nella prima ora e il singolo fattore piu importante nell'algoritmo di distribuzione di LinkedIn. Una buona domanda finale puo raddoppiare i tuoi commenti — e ogni commento espande la portata del tuo post.",
+            "Concludi con qualcosa che renda naturale commentare. Una domanda specifica funziona meglio: 'Qual è il peggior consiglio di carriera che tu abbia mai ricevuto?' batte un generico 'Opinioni?'. L'engagement nella prima ora è il singolo fattore più importante nell'algoritmo di distribuzione di LinkedIn. Una buona domanda finale può raddoppiare i tuoi commenti — e ogni commento espande la portata del tuo post.",
           color: "from-orange-400 to-rose-500",
         },
       ],
@@ -682,11 +682,11 @@ export const translations = {
       items: [
         {
           mistake: "Iniziare con 'Sono entusiasta di annunciare...'",
-          fix: "E l'apertura piu abusata su LinkedIn. I lettori la vedono e scorrono — sanno che sta arrivando un post aziendale. Apri con il risultato o l'insight. 'Abbiamo passato 18 mesi a costruire qualcosa che desideravamo esistesse — oggi e live' e lo stesso annuncio, ma guadagna il clic.",
+          fix: "È l'apertura più abusata su LinkedIn. I lettori la vedono e scorrono — sanno che sta arrivando un post aziendale. Apri con il risultato o l'insight. 'Abbiamo passato 18 mesi a costruire qualcosa che desideravamo esistesse — oggi è live' è lo stesso annuncio, ma guadagna il clic.",
         },
         {
           mistake: "Scrivere muri di testo senza respiro",
-          fix: "Sullo schermo di un telefono, un paragrafo denso sembra un compito a casa. Dividi il tuo post in segmenti brevi — una o due frasi — con righe vuote tra l'uno e l'altro. Ogni interruzione di riga e un micro-riposo che mantiene il lettore in movimento.",
+          fix: "Sullo schermo di un telefono, un paragrafo denso sembra un compito a casa. Dividi il tuo post in segmenti brevi — una o due frasi — con righe vuote tra l'uno e l'altro. Ogni interruzione di riga è un micro-riposo che mantiene il lettore in movimento.",
         },
         {
           mistake: "Restare vaghi quando si potrebbe essere specifici",
@@ -694,7 +694,7 @@ export const translations = {
         },
         {
           mistake: "Pubblicare solo su di te o sulla tua azienda",
-          fix: "LinkedIn non e un canale di comunicati stampa. La regola 80/20 vale: l'80% dei tuoi post dovrebbe offrire valore — insight, lezioni, framework. Il 20% puo essere autopromozione. Quando guidi con valore in modo costante, i post promozionali funzionano davvero.",
+          fix: "LinkedIn non è un canale di comunicati stampa. La regola 80/20 vale: l'80% dei tuoi post dovrebbe offrire valore — insight, lezioni, framework. Il 20% può essere autopromozione. Quando guidi con valore in modo costante, i post promozionali funzionano davvero.",
         },
         {
           mistake: "Pubblicare e scomparire",
@@ -705,7 +705,7 @@ export const translations = {
     aiSection: {
       title: "Conosci la formula. Lascia che l'IA la esegua.",
       paragraphs: [
-        "Capire la struttura di un post e una cosa. Farlo in modo costante — da tre a cinque volte a settimana — e un'altra. Scrivere un singolo post forte manualmente richiede dai 30 ai 60 minuti tra brainstorming, stesura, revisione e ripensamenti.",
+        "Capire la struttura di un post è una cosa. Farlo in modo costante — da tre a cinque volte a settimana — è un'altra. Scrivere un singolo post forte manualmente richiede dai 30 ai 60 minuti tra brainstorming, stesura, revisione e ripensamenti.",
         "Posty applica i principi di questa guida a ogni bozza (hook efficaci, narrazioni chiare, valore concreto e call to action che invitano al dialogo) e li scrive attorno alla tua attività, così ogni post parla di ciò che fai davvero. Due versioni per ogni idea; tu modifichi e pubblichi ciò che ti rappresenta.",
       ],
       ctaPrimary: "Prova Posty gratis",
@@ -715,12 +715,12 @@ export const translations = {
       {
         question: "Quanto dovrebbe essere lungo un post su LinkedIn?",
         answer:
-          "Tra 150 e 300 parole e il punto ideale. Abbastanza per offrire valore reale ma sufficientemente breve perche la maggior parte delle persone finisca di leggere. Post sotto le 100 parole spesso sembrano superficiali. Oltre 500 la maggior parte dei lettori abbandona prima della CTA.",
+          "Tra 150 e 300 parole è il punto ideale. Abbastanza per offrire valore reale ma sufficientemente breve perché la maggior parte delle persone finisca di leggere. Post sotto le 100 parole spesso sembrano superficiali. Oltre 500 la maggior parte dei lettori abbandona prima della CTA.",
       },
       {
         question: "Con quale frequenza dovrei pubblicare?",
         answer:
-          "Da tre a cinque volte a settimana per una crescita significativa. Ma la costanza conta piu della frequenza — pubblicare tre post solidi ogni settimana per sei mesi batte la pubblicazione quotidiana per due settimane seguita dal silenzio.",
+          "Da tre a cinque volte a settimana per una crescita significativa. Ma la costanza conta più della frequenza — pubblicare tre post solidi ogni settimana per sei mesi batte la pubblicazione quotidiana per due settimane seguita dal silenzio.",
       },
       {
         question: "Dovrei usare gli hashtag?",
@@ -728,14 +728,14 @@ export const translations = {
           "Da tre a cinque pertinenti, posizionati alla fine per non distrarre dal contenuto. Mescola tag ampi (come #Leadership) con tag di nicchia (come #SaaSMarketing). Evita i tag generici saturi come #Motivation.",
       },
       {
-        question: "Qual e il momento migliore per pubblicare?",
+        question: "Qual è il momento migliore per pubblicare?",
         answer:
-          "Generalmente da martedi a giovedi, dalle 8 alle 10 nel fuso orario del tuo pubblico. Ma ogni pubblico e diverso — testa gli orari di pubblicazione e monitora le tue analisi. Il momento migliore e quello che funziona in modo costante per i tuoi follower specifici.",
+          "Generalmente da martedì a giovedì, dalle 8 alle 10 nel fuso orario del tuo pubblico. Ma ogni pubblico è diverso — testa gli orari di pubblicazione e monitora le tue analisi. Il momento migliore è quello che funziona in modo costante per i tuoi follower specifici.",
       },
       {
         question: "Come si scrive un hook efficace?",
         answer:
-          "Crea curiosita o di' qualcosa di inaspettato nella prima riga. Un'affermazione audace ('Sono stato licenziato ed e stata la cosa migliore che mi sia successa'), un numero sorprendente, una domanda diretta o un'interruzione di schema — tutto funziona. L'unica regola: evita 'Sono entusiasta di condividere...'",
+          "Crea curiosità o di' qualcosa di inaspettato nella prima riga. Un'affermazione audace ('Sono stato licenziato ed è stata la cosa migliore che mi sia successa'), un numero sorprendente, una domanda diretta o un'interruzione di schema — tutto funziona. L'unica regola: evita 'Sono entusiasta di condividere...'",
       },
     ],
     breadcrumb: "Scrivere un post su LinkedIn",

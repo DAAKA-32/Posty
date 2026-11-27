@@ -168,7 +168,7 @@ export const translations = {
     heroTitleHighlight: "qui connaît votre entreprise",
     heroSubtitle:
       "Posty apprend ce que vous vendez et à qui vous vous adressez, puis rédige des posts LinkedIn à l'image de votre activité — dans un style narratif ou orienté business, à vous de choisir. Modifiez, planifiez et publiez au même endroit.",
-    ctaPrimary: "Ecrire votre premier post",
+    ctaPrimary: "Écrire votre premier post",
     ctaSecondary: "Voir les tarifs",
     howItWorks: {
       title: "De votre activité au post publié",
@@ -193,24 +193,24 @@ export const translations = {
       ],
     },
     benefits: {
-      title: "Pourquoi les professionnels passent a Posty",
+      title: "Pourquoi les professionnels passent à Posty",
       subtitle:
-        "Il ne s'agit pas de remplacer votre voix. Mais de supprimer la friction entre vos idees et votre audience.",
+        "Il ne s'agit pas de remplacer votre voix. Mais de supprimer la friction entre vos idées et votre audience.",
       items: [
         {
           icon: "\u23F1\uFE0F",
           title: "30 secondes, pas 30 minutes",
-          desc: "Une semaine de contenu LinkedIn dans le temps que la plupart des gens consacrent a un seul post. Creez en lot le lundi matin, publiez toute la semaine.",
+          desc: "Une semaine de contenu LinkedIn dans le temps que la plupart des gens consacrent à un seul post. Créez en lot le lundi matin, publiez toute la semaine.",
         },
         {
           icon: "\u{1F9E9}",
-          title: "Concu pour l'algorithme LinkedIn",
+          title: "Conçu pour l'algorithme LinkedIn",
           desc: "Accroches fortes, mise en forme aérée, question finale claire. Posty applique des schémas d'écriture LinkedIn éprouvés à chaque brouillon.",
         },
         {
           icon: "\u{1F3A4}",
           title: "Un ton qui vous ressemble",
-          desc: "Pas de jargon corporate. Pas de « Je suis ravi de vous annoncer ». Posty ecrit dans un ton professionnel et humain, adapte a votre secteur et votre personnalite.",
+          desc: "Pas de jargon corporate. Pas de « Je suis ravi de vous annoncer ». Posty écrit dans un ton professionnel et humain, adapté à votre secteur et votre personnalité.",
         },
         {
           icon: "\u{1F500}",
@@ -230,13 +230,13 @@ export const translations = {
       ],
     },
     useCases: {
-      title: "Pour ceux qui ont quelque chose a dire",
+      title: "Pour ceux qui ont quelque chose à dire",
       subtitle:
-        "Que vous publiez tous les jours ou une fois par mois, Posty s'adapte a votre rythme.",
+        "Que vous publiez tous les jours ou une fois par mois, Posty s'adapte à votre rythme.",
       items: [
         {
           title: "Fondateurs qui partagent leur parcours",
-          desc: "Racontez votre aventure sans y passer la matinee. Restez visible aupres des investisseurs, partenaires et futurs talents — avec des posts qui captent vraiment votre voix.",
+          desc: "Racontez votre aventure sans y passer la matinée. Restez visible auprès des investisseurs, partenaires et futurs talents — avec des posts qui captent vraiment votre voix.",
         },
         {
           title: "Équipes de développement commercial",
@@ -247,14 +247,14 @@ export const translations = {
           desc: "Votre expertise est votre produit. Transformez-la en contenu régulier et utile qui montre ce que vous savez et qui vous aidez — pour que les bonnes personnes puissent vous trouver.",
         },
         {
-          title: "Professionnels en transition de carriere",
-          desc: "Une presence LinkedIn visible ouvre des portes avant meme de postuler. Construisez votre credibilite aupres des recruteurs grace a des posts reguliers et reflechis.",
+          title: "Professionnels en transition de carrière",
+          desc: "Une présence LinkedIn visible ouvre des portes avant même de postuler. Construisez votre crédibilité auprès des recruteurs grâce à des posts réguliers et réfléchis.",
         },
       ],
     },
     faq: [
       {
-        question: "Que genere Posty exactement ?",
+        question: "Que génère Posty exactement ?",
         answer:
           "Posty est un agent marketing IA pour LinkedIn. Vous entrez un sujet ou une ébauche d'idée, et il rédige un post complet en s'appuyant sur ce qu'il sait de votre activité, dans un style Storytelling (personnel, narratif) ou Business (factuel, professionnel). Avec Max, les deux versions sont rédigées côte à côte ; Pro peut demander les deux à la demande. Tout est prêt à modifier ou à publier.",
       },
@@ -264,9 +264,9 @@ export const translations = {
           "Posty écrit dans un ton professionnel et humain, en s'appuyant sur votre contexte d'entreprise et vos préférences de style. Vous pouvez modifier chaque mot avant de publier pour ajouter vos anecdotes et votre voix.",
       },
       {
-        question: "Puis-je modifier les posts apres generation ?",
+        question: "Puis-je modifier les posts après génération ?",
         answer:
-          "Tout est entierement modifiable. Considerez les posts generes comme un premier brouillon solide que vous pouvez facon a votre guise — changer l'accroche, remplacer des exemples, ajuster le ton, ou combiner des elements des deux versions.",
+          "Tout est entièrement modifiable. Considérez les posts générés comme un premier brouillon solide que vous pouvez retravailler à votre guise : changer l'accroche, remplacer des exemples, ajuster le ton, ou combiner des éléments des deux versions.",
       },
       {
         question: "Dois-je connecter mon compte LinkedIn ?",
@@ -280,36 +280,36 @@ export const translations = {
       },
     ],
     howTo: {
-      name: "Comment generer un post LinkedIn avec l'IA",
+      name: "Comment générer un post LinkedIn avec l'IA",
       description:
-        "Creez des posts LinkedIn professionnels en trois etapes avec l'IA Posty.",
+        "Créez des posts LinkedIn professionnels en trois étapes avec l'IA Posty.",
       steps: [
         {
-          name: "Decrivez votre sujet ou idee",
-          text: "Entrez brievement ce dont vous souhaitez parler — un retour d'experience, une perspective sectorielle, une actualite ou une lecon personnelle.",
+          name: "Décrivez votre sujet ou idée",
+          text: "Entrez brièvement ce dont vous souhaitez parler — un retour d'expérience, une perspective sectorielle, une actualité ou une leçon personnelle.",
         },
         {
-          name: "Laissez l'IA ecrire vos posts",
+          name: "Laissez l'IA écrire vos posts",
           text: "Posty rédige un post en quelques secondes, en style Storytelling ou Business, avec une accroche engageante et un appel à l'action. Avec Max, les deux versions sont rédigées côte à côte.",
         },
         {
           name: "Modifiez, personnalisez et publiez",
-          text: "Relisez les posts generes, apportez vos modifications, puis publiez directement sur LinkedIn ou copiez le texte.",
+          text: "Relisez les posts générés, apportez vos modifications, puis publiez directement sur LinkedIn ou copiez le texte.",
         },
       ],
     },
-    breadcrumb: "Generateur de Posts LinkedIn IA",
+    breadcrumb: "Générateur de Posts LinkedIn IA",
     internalLinks: [
-      { label: "Comment ecrire un post LinkedIn", href: "/write-linkedin-post" },
-      { label: "Idees de posts LinkedIn", href: "/linkedin-post-ideas" },
+      { label: "Comment écrire un post LinkedIn", href: "/write-linkedin-post" },
+      { label: "Idées de posts LinkedIn", href: "/linkedin-post-ideas" },
       { label: "Exemples de posts LinkedIn", href: "/linkedin-post-examples" },
-      { label: "Generer du contenu LinkedIn", href: "/generate-linkedin-content" },
-      { label: "A propos de Posty", href: "/about" },
+      { label: "Générer du contenu LinkedIn", href: "/generate-linkedin-content" },
+      { label: "À propos de Posty", href: "/about" },
     ],
     exploreMore: "Plus de ressources",
-    faqTitle: "Questions frequentes",
+    faqTitle: "Questions fréquentes",
     finalCta: {
-      title: "Votre audience est deja sur LinkedIn",
+      title: "Votre audience est déjà sur LinkedIn",
       subtitle:
         "Laissez Posty apprendre votre activité et vous aider à publier du contenu utile, avec régularité.",
       button: "Commencer gratuitement avec Posty",
@@ -331,49 +331,49 @@ export const translations = {
     howItWorks: {
       title: "De idea en bruto a post publicado",
       subtitle:
-        "Sin ansiedad ante la pagina en blanco. Sin sesiones de redaccion de 45 minutos. Solo tres pasos.",
+        "Sin ansiedad ante la página en blanco. Sin sesiones de redacción de 45 minutos. Solo tres pasos.",
       steps: [
         {
           icon: "\u{1F4AC}",
-          title: "Cuentale tu idea a Posty",
-          desc: "Una leccion profesional, una opinion del sector, un logro con un cliente, algo que aprendiste. Incluso unas pocas palabras clave bastan. No necesitas un borrador perfecto — solo una direccion.",
+          title: "Cuéntale tu idea a Posty",
+          desc: "Una lección profesional, una opinión del sector, un logro con un cliente, algo que aprendiste. Incluso unas pocas palabras clave bastan. No necesitas un borrador perfecto — solo una dirección.",
         },
         {
           icon: "\u270D\uFE0F",
           title: "Recibe dos versiones al instante",
-          desc: "Posty crea un post Storytelling — personal, narrativo — y un post Business — respaldado por datos, con autoridad. Cada uno esta estructurado para ganar el clic de \"Ver mas\" en LinkedIn.",
+          desc: "Posty crea un post Storytelling — personal, narrativo — y un post Business — respaldado por datos, con autoridad. Cada uno está estructurado para ganar el clic de \"Ver más\" en LinkedIn.",
         },
         {
           icon: "\u{1F680}",
           title: "Hazlo tuyo y publica",
-          desc: "Edita lo que quieras. Agrega tu voz, cambia un ejemplo, ajusta el gancho. Luego publica en LinkedIn directamente desde Posty — o programalo para el momento ideal.",
+          desc: "Edita lo que quieras. Agrega tu voz, cambia un ejemplo, ajusta el gancho. Luego publica en LinkedIn directamente desde Posty — o prográmalo para el momento ideal.",
         },
       ],
     },
     benefits: {
-      title: "Por que los profesionales eligen Posty",
+      title: "Por qué los profesionales eligen Posty",
       subtitle:
-        "No se trata de reemplazar tu voz. Se trata de eliminar la friccion entre tus ideas y tu audiencia.",
+        "No se trata de reemplazar tu voz. Se trata de eliminar la fricción entre tus ideas y tu audiencia.",
       items: [
         {
           icon: "\u23F1\uFE0F",
           title: "30 segundos, no 30 minutos",
-          desc: "Una semana de contenido LinkedIn en el tiempo que la mayoria dedica a un solo post. Crea en lote el lunes por la manana, publica toda la semana.",
+          desc: "Una semana de contenido LinkedIn en el tiempo que la mayoría dedica a un solo post. Crea en lote el lunes por la mañana, publica toda la semana.",
         },
         {
           icon: "\u{1F9E9}",
-          title: "Disenado para como funciona LinkedIn",
+          title: "Diseñado para cómo funciona LinkedIn",
           desc: "Ganchos fuertes, formato escaneable, disparadores de engagement al final. Cada post sigue los patrones que generan alcance — porque el algoritmo premia la estructura.",
         },
         {
           icon: "\u{1F3A4}",
-          title: "Suena como tu, no como un chatbot",
+          title: "Suena como tú, no como un chatbot",
           desc: "Sin jerga corporativa. Sin aperturas de \"Estoy emocionado de anunciar\". Posty escribe en un tono profesional y humano que encaja con tu industria y personalidad.",
         },
         {
           icon: "\u{1F500}",
-          title: "Dos angulos para cada idea",
-          desc: "Storytelling para conexion emocional. Business para credibilidad profesional. Elige uno, combina ambos, o usalos como punto de partida para algo completamente diferente.",
+          title: "Dos ángulos para cada idea",
+          desc: "Storytelling para conexión emocional. Business para credibilidad profesional. Elige uno, combina ambos, o úsalos como punto de partida para algo completamente diferente.",
         },
         {
           icon: "\u{1F4F2}",
@@ -390,11 +390,11 @@ export const translations = {
     useCases: {
       title: "Para quienes tienen algo que decir",
       subtitle:
-        "Ya sea que publiques todos los dias o una vez al mes, Posty se adapta a tu ritmo.",
+        "Ya sea que publiques todos los días o una vez al mes, Posty se adapta a tu ritmo.",
       items: [
         {
-          title: "Fundadores construyendo en publico",
-          desc: "Comparte tu camino sin perder la manana en un borrador de LinkedIn. Mantente visible para inversores, socios y futuros empleados — con posts que realmente capturen tu voz.",
+          title: "Fundadores construyendo en público",
+          desc: "Comparte tu camino sin perder la mañana en un borrador de LinkedIn. Mantente visible para inversores, socios y futuros empleados — con posts que realmente capturen tu voz.",
         },
         {
           title: "Equipos de desarrollo de negocio",
@@ -405,26 +405,26 @@ export const translations = {
           desc: "Tu experiencia es tu producto. Conviértela en contenido útil y constante que muestre lo que sabes y a quién ayudas, para que las personas adecuadas puedan encontrarte.",
         },
         {
-          title: "Profesionales en transicion de carrera",
-          desc: "Una presencia visible en LinkedIn abre puertas antes de que apliques. Construye credibilidad con reclutadores y gerentes de contratacion con posts consistentes y reflexivos.",
+          title: "Profesionales en transición de carrera",
+          desc: "Una presencia visible en LinkedIn abre puertas antes de que apliques. Construye credibilidad con reclutadores y gerentes de contratación con posts consistentes y reflexivos.",
         },
       ],
     },
     faq: [
       {
-        question: "Que genera Posty exactamente?",
+        question: "Qué genera Posty exactamente?",
         answer:
-          "Ingresas un tema o idea en bruto, y Posty escribe dos posts completos de LinkedIn: una version Storytelling (personal, narrativa) y una version Business (con insights, profesional). Ambos estan estructurados para el formato de LinkedIn y listos para editar o publicar tal cual.",
+          "Ingresas un tema o idea en bruto, y Posty escribe dos posts completos de LinkedIn: una versión Storytelling (personal, narrativa) y una versión Business (con insights, profesional). Ambos están estructurados para el formato de LinkedIn y listos para editar o publicar tal cual.",
       },
       {
-        question: "Los posts sonaran como yo?",
+        question: "Los posts sonarán como yo?",
         answer:
-          "Posty escribe en un tono profesional y humano — no lenguaje robotico corporativo. Puedes editar cada palabra antes de publicar para agregar tus anecdotas y tu voz. Cuanto mas lo uses, mejor se adapta a tu estilo.",
+          "Posty escribe en un tono profesional y humano — no lenguaje robótico corporativo. Puedes editar cada palabra antes de publicar para agregar tus anécdotas y tu voz. Cuanto más lo uses, mejor se adapta a tu estilo.",
       },
       {
-        question: "Puedo editar los posts despues de generarlos?",
+        question: "Puedo editar los posts después de generarlos?",
         answer:
-          "Todo es completamente editable. Piensa en los posts generados como un primer borrador solido que puedes moldear como quieras — cambiar el gancho, intercambiar ejemplos, ajustar el tono, o combinar elementos de ambas versiones.",
+          "Todo es completamente editable. Piensa en los posts generados como un primer borrador sólido que puedes moldear como quieras — cambiar el gancho, intercambiar ejemplos, ajustar el tono, o combinar elementos de ambas versiones.",
       },
       {
         question: "Necesito conectar mi cuenta de LinkedIn?",
@@ -432,19 +432,19 @@ export const translations = {
           "No es obligatorio. Puedes generar posts y copiarlos manualmente. Conectar tu cuenta desbloquea la publicacion con un clic y la programacion, para que puedas planificar una semana de contenido en una sola sesion.",
       },
       {
-        question: "Que incluye el plan gratuito?",
+        question: "Qué incluye el plan gratuito?",
         answer:
           "Puedes empezar gratis, sin tarjeta de crédito, y probar las funciones de escritura de Posty. Pro y Max desbloquean la programación, límites más altos, análisis de URL y contexto en tiempo real para tus posts; Max añade el Marketing Strategist.",
       },
     ],
     howTo: {
-      name: "Como generar un post de LinkedIn con IA",
+      name: "Cómo generar un post de LinkedIn con IA",
       description:
         "Crea posts profesionales de LinkedIn en tres pasos usando Posty AI.",
       steps: [
         {
           name: "Describe tu tema o idea",
-          text: "Ingresa una breve descripcion de lo que quieres publicar — una leccion profesional, perspectiva del sector, novedad de empresa o leccion personal.",
+          text: "Ingresa una breve descripción de lo que quieres publicar — una lección profesional, perspectiva del sector, novedad de empresa o lección personal.",
         },
         {
           name: "Deja que la IA escriba tus posts",
@@ -458,16 +458,16 @@ export const translations = {
     },
     breadcrumb: "Generador de Posts LinkedIn IA",
     internalLinks: [
-      { label: "Como escribir un post de LinkedIn", href: "/write-linkedin-post" },
+      { label: "Cómo escribir un post de LinkedIn", href: "/write-linkedin-post" },
       { label: "Ideas para posts de LinkedIn", href: "/linkedin-post-ideas" },
       { label: "Ejemplos de posts de LinkedIn", href: "/linkedin-post-examples" },
       { label: "Generar contenido LinkedIn", href: "/generate-linkedin-content" },
       { label: "Acerca de Posty", href: "/about" },
     ],
-    exploreMore: "Mas recursos",
+    exploreMore: "Más recursos",
     faqTitle: "Preguntas frecuentes",
     finalCta: {
-      title: "Tu audiencia ya esta en LinkedIn",
+      title: "Tu audiencia ya está en LinkedIn",
       subtitle:
         "Deja que Posty aprenda tu negocio y te ayude a mostrarte en LinkedIn con contenido útil, de forma constante.",
       button: "Escribe tu primer post gratis",
@@ -489,17 +489,17 @@ export const translations = {
     howItWorks: {
       title: "Da ideia bruta ao post publicado",
       subtitle:
-        "Sem ansiedade de pagina em branco. Sem sessoes de redacao de 45 minutos. Apenas tres passos.",
+        "Sem ansiedade de página em branco. Sem sessões de redação de 45 minutos. Apenas três passos.",
       steps: [
         {
           icon: "\u{1F4AC}",
           title: "Conte a sua ideia ao Posty",
-          desc: "Um insight profissional, uma analise do setor, uma vitoria com um cliente, uma licao aprendida. Ate algumas palavras-chave bastam. Nao precisa de um rascunho perfeito — apenas uma direcao.",
+          desc: "Um insight profissional, uma análise do setor, uma vitória com um cliente, uma lição aprendida. Até algumas palavras-chave bastam. Não precisa de um rascunho perfeito — apenas uma direção.",
         },
         {
           icon: "\u270D\uFE0F",
-          title: "Receba duas versoes instantaneamente",
-          desc: "O Posty cria um post Storytelling — pessoal, narrativo — e um post Business — baseado em dados, com autoridade. Cada um esta estruturado para ganhar o clique \"Ver mais\" no LinkedIn.",
+          title: "Receba duas versões instantaneamente",
+          desc: "O Posty cria um post Storytelling — pessoal, narrativo — e um post Business — baseado em dados, com autoridade. Cada um está estruturado para ganhar o clique \"Ver mais\" no LinkedIn.",
         },
         {
           icon: "\u{1F680}",
@@ -511,27 +511,27 @@ export const translations = {
     benefits: {
       title: "Porque os profissionais escolhem o Posty",
       subtitle:
-        "Nao se trata de substituir a sua voz. Trata-se de remover a friccao entre as suas ideias e a sua audiencia.",
+        "Não se trata de substituir a sua voz. Trata-se de remover a fricção entre as suas ideias e a sua audiência.",
       items: [
         {
           icon: "\u23F1\uFE0F",
-          title: "30 segundos, nao 30 minutos",
-          desc: "Uma semana de conteudo LinkedIn no tempo que a maioria gasta num unico post. Crie em lote na segunda de manha, publique a semana toda.",
+          title: "30 segundos, não 30 minutos",
+          desc: "Uma semana de conteúdo LinkedIn no tempo que a maioria gasta num único post. Crie em lote na segunda de manhã, publique a semana toda.",
         },
         {
           icon: "\u{1F9E9}",
           title: "Feito para como o LinkedIn realmente funciona",
-          desc: "Ganchos fortes, formatacao escaneavel, gatilhos de engagement no final. Cada post segue os padroes que geram alcance — porque o algoritmo recompensa estrutura.",
+          desc: "Ganchos fortes, formatação escaneável, gatilhos de engagement no final. Cada post segue os padrões que geram alcance — porque o algoritmo recompensa estrutura.",
         },
         {
           icon: "\u{1F3A4}",
-          title: "Parece voce, nao um chatbot",
-          desc: "Sem jargao corporativo. Sem aberturas de \"Tenho o prazer de anunciar\". O Posty escreve num tom profissional e humano que encaixa na sua industria e personalidade.",
+          title: "Parece você, não um chatbot",
+          desc: "Sem jargão corporativo. Sem aberturas de \"Tenho o prazer de anunciar\". O Posty escreve num tom profissional e humano que encaixa na sua indústria e personalidade.",
         },
         {
           icon: "\u{1F500}",
-          title: "Dois angulos para cada ideia",
-          desc: "Storytelling para conexao emocional. Business para credibilidade profissional. Escolha um, combine ambos, ou use-os como ponto de partida para algo completamente diferente.",
+          title: "Dois ângulos para cada ideia",
+          desc: "Storytelling para conexão emocional. Business para credibilidade profissional. Escolha um, combine ambos, ou use-os como ponto de partida para algo completamente diferente.",
         },
         {
           icon: "\u{1F4F2}",
@@ -548,11 +548,11 @@ export const translations = {
     useCases: {
       title: "Para quem tem algo a dizer",
       subtitle:
-        "Quer publique todos os dias ou uma vez por mes, o Posty adapta-se ao seu ritmo.",
+        "Quer publique todos os dias ou uma vez por mês, o Posty adapta-se ao seu ritmo.",
       items: [
         {
-          title: "Fundadores a construir em publico",
-          desc: "Partilhe a sua jornada sem perder a manha num rascunho de LinkedIn. Mantenha-se visivel para investidores, parceiros e futuros colaboradores — com posts que realmente capturam a sua voz.",
+          title: "Fundadores a construir em público",
+          desc: "Partilhe a sua jornada sem perder a manhã num rascunho de LinkedIn. Mantenha-se visível para investidores, parceiros e futuros colaboradores — com posts que realmente capturam a sua voz.",
         },
         {
           title: "Equipas de desenvolvimento de negócio",
@@ -563,26 +563,26 @@ export const translations = {
           desc: "A sua experiência é o seu produto. Transforme-a em conteúdo útil e consistente que mostre o que sabe e quem ajuda, para que as pessoas certas o possam encontrar.",
         },
         {
-          title: "Profissionais em transicao de carreira",
-          desc: "Uma presenca visivel no LinkedIn abre portas antes de se candidatar. Construa credibilidade junto de recrutadores e gestores de contratacao com posts consistentes e reflexivos.",
+          title: "Profissionais em transição de carreira",
+          desc: "Uma presença visível no LinkedIn abre portas antes de se candidatar. Construa credibilidade junto de recrutadores e gestores de contratação com posts consistentes e reflexivos.",
         },
       ],
     },
     faq: [
       {
-        question: "O que e que o Posty gera exatamente?",
+        question: "O que é que o Posty gera exatamente?",
         answer:
-          "Introduz um tema ou ideia em bruto, e o Posty escreve dois posts completos de LinkedIn: uma versao Storytelling (pessoal, narrativa) e uma versao Business (com insights, profissional). Ambos estao estruturados para o formato do LinkedIn e prontos para editar ou publicar tal como estao.",
+          "Introduz um tema ou ideia em bruto, e o Posty escreve dois posts completos de LinkedIn: uma versão Storytelling (pessoal, narrativa) e uma versão Business (com insights, profissional). Ambos estão estruturados para o formato do LinkedIn e prontos para editar ou publicar tal como estão.",
       },
       {
-        question: "Os posts vao parecer meus?",
+        question: "Os posts vão parecer meus?",
         answer:
-          "O Posty escreve num tom profissional e humano — nao linguagem robotica corporativa. Pode editar cada palavra antes de publicar para adicionar as suas anedotas e a sua voz. Quanto mais usa, melhor se adapta ao seu estilo.",
+          "O Posty escreve num tom profissional e humano — não linguagem robótica corporativa. Pode editar cada palavra antes de publicar para adicionar as suas anedotas e a sua voz. Quanto mais usa, melhor se adapta ao seu estilo.",
       },
       {
-        question: "Posso editar os posts apos a geracao?",
+        question: "Posso editar os posts após a geração?",
         answer:
-          "Tudo e totalmente editavel. Pense nos posts gerados como um primeiro rascunho solido que pode moldar como quiser — mudar o gancho, trocar exemplos, ajustar o tom, ou combinar elementos de ambas as versoes.",
+          "Tudo é totalmente editável. Pense nos posts gerados como um primeiro rascunho sólido que pode moldar como quiser — mudar o gancho, trocar exemplos, ajustar o tom, ou combinar elementos de ambas as versões.",
       },
       {
         question: "Preciso de conectar a minha conta LinkedIn?",
@@ -598,19 +598,19 @@ export const translations = {
     howTo: {
       name: "Como gerar um post de LinkedIn com IA",
       description:
-        "Crie posts profissionais de LinkedIn em tres passos usando o Posty AI.",
+        "Crie posts profissionais de LinkedIn em três passos usando o Posty AI.",
       steps: [
         {
           name: "Descreva o seu tema ou ideia",
-          text: "Introduza uma breve descricao do que quer publicar — um insight profissional, perspetiva do setor, novidade da empresa ou licao pessoal.",
+          text: "Introduza uma breve descrição do que quer publicar — um insight profissional, perspetiva do setor, novidade da empresa ou lição pessoal.",
         },
         {
           name: "Deixe a IA escrever os seus posts",
-          text: "O Posty gera duas versoes otimizadas em segundos: um post Storytelling e um post Business, cada um com um gancho atrativo e um CTA no final.",
+          text: "O Posty gera duas versões otimizadas em segundos: um post Storytelling e um post Business, cada um com um gancho atrativo e um CTA no final.",
         },
         {
           name: "Edite, personalize e publique",
-          text: "Reveja os posts gerados, faca as alteracoes que quiser, depois publique diretamente no LinkedIn ou copie o texto.",
+          text: "Reveja os posts gerados, faça as alterações que quiser, depois publique diretamente no LinkedIn ou copie o texto.",
         },
       ],
     },
@@ -619,16 +619,16 @@ export const translations = {
       { label: "Como escrever um post LinkedIn", href: "/write-linkedin-post" },
       { label: "Ideias para posts LinkedIn", href: "/linkedin-post-ideas" },
       { label: "Exemplos de posts LinkedIn", href: "/linkedin-post-examples" },
-      { label: "Gerar conteudo LinkedIn", href: "/generate-linkedin-content" },
+      { label: "Gerar conteúdo LinkedIn", href: "/generate-linkedin-content" },
       { label: "Sobre o Posty", href: "/about" },
     ],
     exploreMore: "Mais recursos",
     faqTitle: "Perguntas frequentes",
     finalCta: {
-      title: "A sua audiencia ja esta no LinkedIn",
+      title: "A sua audiência já está no LinkedIn",
       subtitle:
         "Deixe o Posty aprender o seu negócio e ajudá-lo a marcar presença no LinkedIn com conteúdo útil, de forma consistente.",
-      button: "Escreva o seu primeiro post gratis",
+      button: "Escreva o seu primeiro post grátis",
     },
   },
   de: {
@@ -815,39 +815,39 @@ export const translations = {
         {
           icon: "\u270D\uFE0F",
           title: "Ricevi due versioni istantaneamente",
-          desc: "Posty crea un post Storytelling — personale, narrativo — e un post Business — basato sui dati, autorevole. Ognuno e strutturato per ottenere il clic \"Vedi altro\" su LinkedIn.",
+          desc: "Posty crea un post Storytelling — personale, narrativo — e un post Business — basato sui dati, autorevole. Ognuno è strutturato per ottenere il clic \"Vedi altro\" su LinkedIn.",
         },
         {
           icon: "\u{1F680}",
           title: "Personalizza e pubblica",
-          desc: "Modifica tutto cio che vuoi. Aggiungi la tua voce, cambia un esempio, perfeziona il gancio. Poi pubblica su LinkedIn direttamente da Posty — o programmalo per il momento giusto.",
+          desc: "Modifica tutto ciò che vuoi. Aggiungi la tua voce, cambia un esempio, perfeziona il gancio. Poi pubblica su LinkedIn direttamente da Posty — o programmalo per il momento giusto.",
         },
       ],
     },
     benefits: {
-      title: "Perche i professionisti scelgono Posty",
+      title: "Perché i professionisti scelgono Posty",
       subtitle:
         "Non si tratta di sostituire la tua voce. Si tratta di eliminare l'attrito tra le tue idee e il tuo pubblico.",
       items: [
         {
           icon: "\u23F1\uFE0F",
           title: "30 secondi, non 30 minuti",
-          desc: "Una settimana di contenuti LinkedIn nel tempo che la maggior parte delle persone dedica a un singolo post. Crea in blocco il lunedi mattina, pubblica tutta la settimana.",
+          desc: "Una settimana di contenuti LinkedIn nel tempo che la maggior parte delle persone dedica a un singolo post. Crea in blocco il lunedì mattina, pubblica tutta la settimana.",
         },
         {
           icon: "\u{1F9E9}",
           title: "Progettato per come funziona LinkedIn",
-          desc: "Ganci forti, formattazione scansionabile, trigger di engagement alla fine. Ogni post segue i pattern che generano visibilita — perche l'algoritmo premia la struttura.",
+          desc: "Ganci forti, formattazione scansionabile, trigger di engagement alla fine. Ogni post segue i pattern che generano visibilità — perché l'algoritmo premia la struttura.",
         },
         {
           icon: "\u{1F3A4}",
           title: "Sembra te, non un chatbot",
-          desc: "Niente gergo aziendale. Niente aperture \"Sono entusiasta di annunciare\". Posty scrive con un tono professionale e umano che si adatta al tuo settore e alla tua personalita.",
+          desc: "Niente gergo aziendale. Niente aperture \"Sono entusiasta di annunciare\". Posty scrive con un tono professionale e umano che si adatta al tuo settore e alla tua personalità.",
         },
         {
           icon: "\u{1F500}",
           title: "Due angolazioni per ogni idea",
-          desc: "Storytelling per la connessione emotiva. Business per la credibilita professionale. Scegli uno, combina entrambi, o usali come punto di partenza per qualcosa di completamente diverso.",
+          desc: "Storytelling per la connessione emotiva. Business per la credibilità professionale. Scegli uno, combina entrambi, o usali come punto di partenza per qualcosa di completamente diverso.",
         },
         {
           icon: "\u{1F4F2}",
@@ -880,7 +880,7 @@ export const translations = {
         },
         {
           title: "Professionisti in transizione di carriera",
-          desc: "Una presenza LinkedIn visibile apre porte prima ancora di candidarti. Costruisci credibilita con recruiter e responsabili delle assunzioni attraverso post costanti e ragionati.",
+          desc: "Una presenza LinkedIn visibile apre porte prima ancora di candidarti. Costruisci credibilità con recruiter e responsabili delle assunzioni attraverso post costanti e ragionati.",
         },
       ],
     },
@@ -888,17 +888,17 @@ export const translations = {
       {
         question: "Cosa genera esattamente Posty?",
         answer:
-          "Inserisci un argomento o un'idea grezza, e Posty scrive due post LinkedIn completi: una versione Storytelling (personale, narrativa) e una versione Business (basata su insight, professionale). Entrambi sono strutturati per il formato LinkedIn e pronti da modificare o pubblicare cosi come sono.",
+          "Inserisci un argomento o un'idea grezza, e Posty scrive due post LinkedIn completi: una versione Storytelling (personale, narrativa) e una versione Business (basata su insight, professionale). Entrambi sono strutturati per il formato LinkedIn e pronti da modificare o pubblicare così come sono.",
       },
       {
         question: "I post sembreranno scritti da me?",
         answer:
-          "Posty scrive con un tono professionale e umano — non linguaggio robotico aziendale. Puoi modificare ogni parola prima di pubblicare per aggiungere i tuoi aneddoti e la tua voce. Piu lo usi, meglio si adatta al tuo stile.",
+          "Posty scrive con un tono professionale e umano — non linguaggio robotico aziendale. Puoi modificare ogni parola prima di pubblicare per aggiungere i tuoi aneddoti e la tua voce. Più lo usi, meglio si adatta al tuo stile.",
       },
       {
         question: "Posso modificare i post dopo la generazione?",
         answer:
-          "Tutto e completamente modificabile. Pensa ai post generati come a una solida prima bozza che puoi plasmare come vuoi — cambiare il gancio, sostituire esempi, regolare il tono o combinare elementi di entrambe le versioni.",
+          "Tutto è completamente modificabile. Pensa ai post generati come a una solida prima bozza che puoi plasmare come vuoi — cambiare il gancio, sostituire esempi, regolare il tono o combinare elementi di entrambe le versioni.",
       },
       {
         question: "Devo collegare il mio account LinkedIn?",
@@ -918,7 +918,7 @@ export const translations = {
       steps: [
         {
           name: "Descrivi il tuo argomento o idea",
-          text: "Inserisci una breve descrizione di cio di cui vuoi parlare — un insight professionale, una prospettiva di settore, un aggiornamento aziendale o una lezione personale.",
+          text: "Inserisci una breve descrizione di ciò di cui vuoi parlare — un insight professionale, una prospettiva di settore, un aggiornamento aziendale o una lezione personale.",
         },
         {
           name: "Lascia che l'IA scriva i tuoi post",
@@ -936,12 +936,12 @@ export const translations = {
       { label: "Idee per post LinkedIn", href: "/linkedin-post-ideas" },
       { label: "Esempi di post LinkedIn", href: "/linkedin-post-examples" },
       { label: "Generare contenuti LinkedIn", href: "/generate-linkedin-content" },
-      { label: "Chi e Posty", href: "/about" },
+      { label: "Chi è Posty", href: "/about" },
     ],
     exploreMore: "Altre risorse",
     faqTitle: "Domande frequenti",
     finalCta: {
-      title: "Il tuo pubblico e gia su LinkedIn",
+      title: "Il tuo pubblico è già su LinkedIn",
       subtitle:
         "Lascia che Posty impari la tua attività e ti aiuti a essere presente su LinkedIn con contenuti utili, con costanza.",
       button: "Scrivi il tuo primo post gratis",

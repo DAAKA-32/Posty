@@ -67,7 +67,7 @@ export default function MobileModeSelector() {
   // honestly reflects what they see.
   const activeMode: ActiveMode = strategist.isOpen ? "strategist" : aiMode;
   const modeLabel =
-    activeMode === "strategist" ? "Strategist" : activeMode === "support" ? "Support" : "Posts";
+    activeMode === "strategist" ? t.nav.strategist : activeMode === "support" ? "Support" : "Posts";
 
   // Close on outside tap + Escape (mirrors AIModeSwitch's behaviour).
   useEffect(() => {
@@ -263,7 +263,7 @@ export default function MobileModeSelector() {
             {strategistEnabled && (
               <ModeRow
                 Icon={StrategistMark}
-                label="Strategist"
+                label={t.nav.strategist}
                 description={copy.strategist}
                 accent="text-amber-600 dark:text-amber-400"
                 activeBg="bg-amber-500/15"

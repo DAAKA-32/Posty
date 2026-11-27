@@ -154,13 +154,13 @@ export default function BrandPage() {
             Posty Brand Guidelines
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Guide complet de l'identite visuelle Posty. Retrouvez ici toutes les couleurs,
-            typographies, icones et composants officiels.
+            Guide complet de l'identité visuelle Posty. Retrouvez ici toutes les couleurs,
+            typographies, icônes et composants officiels.
           </p>
         </div>
 
         {/* Logo Section */}
-        <Section title="Logo" subtitle="Versions et regles d'utilisation">
+        <Section title="Logo" subtitle="Versions et règles d'utilisation">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Logo on light */}
             <Card className="p-8 flex flex-col items-center justify-center bg-white">
@@ -169,7 +169,7 @@ export default function BrandPage() {
             </Card>
 
             {/* Logo on dark */}
-            <Card className="p-8 flex flex-col items-center justify-center bg-gray-900">
+            <Card className="p-8 flex flex-col items-center justify-center !bg-gray-900 !border-gray-800">
               <Logo size="xl" />
               <p className="mt-4 text-sm text-gray-400">Sur fond sombre</p>
             </Card>
@@ -258,7 +258,7 @@ export default function BrandPage() {
         </Section>
 
         {/* Typography Section */}
-        <Section title="Typographie" subtitle="Police Inter - Echelle typographique">
+        <Section title="Typographie" subtitle="Police Inter : échelle typographique">
           <Card className="p-6">
             <div className="space-y-6">
               {typography.map((item) => (
@@ -287,7 +287,7 @@ export default function BrandPage() {
         </Section>
 
         {/* Icons Section */}
-        <Section title="Iconographie" subtitle="Icones Lucide React - Style Posty">
+        <Section title="Iconographie" subtitle="Icônes Lucide React : style Posty">
           <Card className="p-6">
             <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-6">
               {iconShowcase.map(({ icon: Icon, name, description }) => (
@@ -334,7 +334,7 @@ export default function BrandPage() {
         </Section>
 
         {/* Buttons Section */}
-        <Section title="Boutons" subtitle="Variantes et etats">
+        <Section title="Boutons" subtitle="Variantes et états">
           <Card className="p-6">
             <div className="space-y-8">
               {/* Primary buttons */}
@@ -415,7 +415,7 @@ export default function BrandPage() {
         </Section>
 
         {/* Shadows Section */}
-        <Section title="Ombres" subtitle="Systeme d'elevation">
+        <Section title="Ombres" subtitle="Système d'élévation">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="bg-white dark:bg-dark-card rounded-xl p-6 shadow-sm">
               <p className="text-sm font-medium text-gray-700 dark:text-gray-300">shadow-sm</p>
@@ -558,7 +558,7 @@ export default function BrandPage() {
                   <div className="h-12 rounded-lg bg-[#FBB9AD]" title="Tertiaire" />
                   <div className="h-12 rounded-lg bg-[#F13452]" title="Accent" />
                   <div className="h-12 rounded-lg bg-[#F8FAFC] border border-gray-200" title="Neutre clair" />
-                  <div className="h-12 rounded-lg bg-[#1A1D21]" title="Neutre fonce" />
+                  <div className="h-12 rounded-lg bg-[#1A1D21]" title="Neutre foncé" />
                 </div>
               </div>
             </div>

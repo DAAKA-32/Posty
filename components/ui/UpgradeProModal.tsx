@@ -90,7 +90,7 @@ export default function UpgradeProModal({
 
       {/* Title */}
       <h2 className="text-2xl font-bold text-white mb-2">
-        Passez à POSTY {planConfig.displayName}
+        Passez à Posty {planConfig.displayName}
       </h2>
 
       {/* Subtitle */}

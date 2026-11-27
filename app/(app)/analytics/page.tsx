@@ -1061,7 +1061,7 @@ function MobileAnalyticsPortal({ children }: { children: React.ReactNode }) {
       data-mobile-page-portal=""
       className="lg:hidden fixed left-0 right-0 bottom-0 z-30 overflow-y-auto overflow-x-hidden overscroll-contain"
       style={{
-        top: "calc(env(safe-area-inset-top, 0px) + 56px)",
+        top: "calc(env(safe-area-inset-top, 0px) + 56px + var(--mobile-banner-h, 0px))",
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
       }}
     >

@@ -194,8 +194,8 @@ function ConnectionStatus({ connected, tokenValid, t }: { connected: boolean; to
 
   if (!connected) {
     return (
-      <span className={`${pill} bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20`}>
-        <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+      <span className={`${pill} bg-gray-500/[0.06] text-gray-500 dark:text-gray-400 border-gray-500/15`}>
+        <span className="w-1.5 h-1.5 rounded-full bg-gray-400" />
         {t.settings.notConnected}
       </span>
     );
@@ -587,16 +587,14 @@ export default function PlatformConnectionsSection() {
 
     const isExpanded = expandedPlatform === platform;
 
-    // Left rail color = connection state at a glance.
-    const railColor = isOnRequestPlatform
-      ? "bg-amber-500/50"
-      : !hasAccess
-      ? "bg-gray-300/60 dark:bg-dark-border"
-      : !isConnected
-      ? "bg-red-500/60"
-      : !isTokenValid
-      ? "bg-amber-500/70"
-      : "bg-emerald-500/70";
+    // Left rail only for states that matter: live (green) or expired (amber).
+    // "Not connected" is a normal state, not an error, so it gets no rail.
+    const railColor =
+      isOnRequestPlatform || !hasAccess || !isConnected
+        ? "bg-transparent"
+        : !isTokenValid
+        ? "bg-amber-500/70"
+        : "bg-emerald-500/70";
 
     // Reconnect label when the session is still healthy (generic, i18n-safe).
     const healthyReconnectLabel = (t.settings as any).reconnect ?? reconnectLabel;
@@ -645,10 +643,10 @@ export default function PlatformConnectionsSection() {
             <div className="flex items-center gap-2 min-w-0">
               <h3 className="text-sm font-semibold text-gray-900 dark:text-white truncate">{info.name}</h3>
               {isOnRequestPlatform ? (
-                <span className="shrink-0 px-2 py-0.5 text-[10px] font-medium rounded-md border bg-gradient-to-r from-amber-500/10 to-yellow-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25">
+                <span className="sm:hidden shrink-0 px-2 py-0.5 text-[10px] font-medium rounded-md border bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25">
                   {t.settings.onRequestBadge}
                 </span>
-              ) : requiredPlan ? (
+              ) : !hasAccess && requiredPlan && requiredPlan !== "free" ? (
                 <PlanBadge plan={requiredPlan} />
               ) : null}
             </div>
@@ -843,11 +841,11 @@ export default function PlatformConnectionsSection() {
             </div>
           </div>
           {/* Security Badge */}
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-accent/10 border border-accent/20 rounded-lg">
-            <svg className="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
+            <svg className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
-            <span className="text-xs text-accent font-medium hidden sm:inline">{t.settings.securedBadge}</span>
+            <span className="text-xs text-emerald-700 dark:text-emerald-400 font-medium hidden sm:inline">{t.settings.securedBadge}</span>
           </div>
         </div>
 
@@ -862,17 +860,18 @@ export default function PlatformConnectionsSection() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
               </svg>
             </div>
-            <div>
-              <p className="text-sm text-gray-900 dark:text-white font-medium">{t.settings.connectionsUsed}</p>
-              <p className="text-xs text-text-muted">
-                {connectedCount} / {currentPlan ? getMaxPlatformConnections(currentPlan as PlanType) : 0}
-              </p>
-            </div>
+            <p className="text-sm text-gray-900 dark:text-white font-medium">{t.settings.connectionsUsed}</p>
           </div>
-          <div className="text-right">
-            <p className="text-sm font-medium text-primary">{connectedCount}</p>
-            <p className="text-xs text-text-muted">
-              / {currentPlan ? getMaxPlatformConnections(currentPlan as PlanType) : 0}
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:block w-24 h-1.5 rounded-full bg-gray-200 dark:bg-dark-border overflow-hidden" aria-hidden="true">
+              <div
+                className="h-full rounded-full bg-primary transition-[width] duration-500"
+                style={{ width: `${Math.min(100, (connectedCount / Math.max(1, currentPlan ? getMaxPlatformConnections(currentPlan as PlanType) : 1)) * 100)}%` }}
+              />
+            </div>
+            <p className="text-sm font-semibold text-gray-900 dark:text-white tabular-nums">
+              {connectedCount}
+              <span className="font-normal text-text-muted"> / {currentPlan ? getMaxPlatformConnections(currentPlan as PlanType) : 0}</span>
             </p>
           </div>
         </motion.div>

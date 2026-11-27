@@ -140,7 +140,7 @@ export default function ProfileAvatar({
       onClick={onClick}
     >
       {photoURL ? (
-        <div className={`relative w-full h-full overflow-hidden ${hasRoundedOverride ? "" : "rounded-xl"}`}>
+        <div className={`relative w-full h-full overflow-hidden ${hasRoundedOverride ? "rounded-[inherit]" : "rounded-xl"}`}>
           <Image
             src={photoURL}
             alt={displayName}
@@ -165,7 +165,7 @@ export default function ProfileAvatar({
         <div
           className={`
             w-full h-full
-            ${hasRoundedOverride ? "" : "rounded-xl"}
+            ${hasRoundedOverride ? "rounded-[inherit]" : "rounded-xl"}
             flex items-center justify-center
             bg-gradient-to-br from-primary/20 to-accent/20
             border border-gray-200 dark:border-dark-border
@@ -179,7 +179,7 @@ export default function ProfileAvatar({
         <div
           className={`
             w-full h-full
-            ${hasRoundedOverride ? "" : "rounded-xl"}
+            ${hasRoundedOverride ? "rounded-[inherit]" : "rounded-xl"}
             flex items-center justify-center
             bg-gray-200 dark:bg-dark-elevated
             border border-gray-200 dark:border-dark-border

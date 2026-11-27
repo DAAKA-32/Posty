@@ -16,7 +16,6 @@ import ResponseModeChart from "@/components/dashboard/ResponseModeChart";
 import FeatureUsageChart from "@/components/dashboard/FeatureUsageChart";
 import InsightsSection from "@/components/dashboard/InsightsSection";
 import MarketingOverview from "@/components/dashboard/MarketingOverview";
-import DashboardOnboarding from "@/components/dashboard/DashboardOnboarding";
 import { AnimatedLogo } from "@/components/ui/Logo";
 import ProtectedRoute from "@/components/layout/ProtectedRoute";
 import PageHeader from "@/components/layout/PageHeader";
@@ -36,7 +35,6 @@ function DashboardContent() {
   usePageTitle("dashboard");
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loadingStats, setLoadingStats] = useState(true);
-  const [showOnboarding, setShowOnboarding] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
   // Fetch stats and check onboarding
@@ -50,7 +48,9 @@ function DashboardContent() {
           hasDashboardBeenVisited(user.uid),
         ]);
         setStats(statsData);
-        setShowOnboarding(!hasVisited);
+        // The old 4-slide intro described charts this page no longer has;
+        // the page explains itself now, so just record the first visit.
+        if (!hasVisited) markDashboardVisited(user.uid).catch(() => {});
       } catch (error) {
         console.error("Error fetching dashboard stats:", error);
       } finally {
@@ -82,13 +82,6 @@ function DashboardContent() {
       document.body.classList.remove("dashboard-scroll-enabled");
     };
   }, []);
-
-  const handleOnboardingComplete = async () => {
-    setShowOnboarding(false);
-    if (user) {
-      await markDashboardVisited(user.uid);
-    }
-  };
 
   // Loading state
   if (loading || loadingStats) {
@@ -191,15 +184,6 @@ function DashboardContent() {
       ),
     },
   ];
-  // Both rows carry all 6 KPIs so a single loop-unit is always wider than the
-  // viewport (seamless, gap-free at every width). Row 2 is rotated by 3 and
-  // drifts the opposite way, so the two rows rarely show the same KPI stacked.
-  const kpiRow1 = kpiCards;
-  const kpiRow2 = [...kpiCards.slice(3), ...kpiCards.slice(0, 3)];
-  // Edge fade so cards dissolve into the background at both ends of each row —
-  // same recipe as the landing's value carousel.
-  const KPI_EDGE_FADE =
-    "linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)";
 
   return (
     <div
@@ -213,10 +197,6 @@ function DashboardContent() {
         touchAction: "pan-y",
       }}
     >
-      {/* Onboarding */}
-      {showOnboarding && (
-        <DashboardOnboarding onComplete={handleOnboardingComplete} />
-      )}
 
 
       <PageHeader
@@ -227,7 +207,7 @@ function DashboardContent() {
         actions={
           <Link
             href="/profile"
-            className="px-3 py-2 bg-[#F8935D]/10 dark:bg-dark-hover hover:bg-[#F8935D]/15 dark:hover:bg-dark-active border border-[#F8935D]/15 dark:border-dark-border text-gray-700 dark:text-text-secondary hover:text-gray-900 dark:hover:text-white text-sm font-medium rounded-xl transition-all duration-200"
+            className="px-3 py-2 bg-white/70 dark:bg-white/[0.04] hover:bg-white dark:hover:bg-white/[0.07] border border-gray-200/80 dark:border-dark-border text-gray-700 dark:text-text-secondary hover:text-gray-900 dark:hover:text-white text-sm font-medium rounded-xl backdrop-blur-[10px] transition-colors duration-200"
           >
             {t.dashboard.myProfile}
           </Link>
@@ -255,28 +235,19 @@ function DashboardContent() {
 
             {/* Plan badge */}
             <div className="flex flex-wrap items-center gap-3">
-              <div className={`px-4 py-3 rounded-xl transition-colors duration-200 ${
-                currentPlan === "max"
-                  ? "bg-primary-hover/10 border border-primary-hover/20 hover:border-primary-hover/30"
-                  : currentPlan === "pro"
-                    ? "bg-primary/10 border border-primary/20 hover:border-primary/30"
-                    : "posty-card-glass posty-card-glass-hover"
-              }`}>
-                <p className="text-xs text-text-muted mb-1">{t.dashboard.currentPlan}</p>
-                <p className={`text-sm font-semibold ${
-                  currentPlan === "max"
-                    ? "text-primary-hover"
-                    : currentPlan === "pro"
-                      ? "text-primary"
-                      : "text-primary"
-                }`}>
+              <Link
+                href="/subscription"
+                className="px-4 py-2.5 rounded-xl border border-gray-200/80 dark:border-dark-border bg-white/70 dark:bg-white/[0.04] hover:bg-white dark:hover:bg-white/[0.07] backdrop-blur-[10px] transition-colors duration-200"
+              >
+                <p className="text-xs text-text-muted">{t.dashboard.currentPlan}</p>
+                <p className="text-sm font-semibold text-gray-900 dark:text-white">
                   {currentPlan === "pro"
                     ? "Pro"
                     : currentPlan === "max"
                       ? "Max"
                       : t.dashboard.free}
                 </p>
-              </div>
+              </Link>
               <Link
                 href="/app"
                 className="px-5 py-3 bg-primary hover:bg-primary-hover text-white text-sm font-semibold rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
@@ -290,49 +261,20 @@ function DashboardContent() {
         {/* Marketing progress: pipeline, next action, business context, strategy */}
         <MarketingOverview />
 
-        {/* KPI Cards — infinite marquee (same effect as the landing's value
-            carousel): two rows drifting in opposite directions, edge-faded and
-            pausing on hover. Values / icons / semantic colours are unchanged. */}
+        {/* KPI Cards — static grid: figures stay put so they can be read and
+            compared at a glance (they used to drift in two marquee rows). */}
         <div
           className={`
             mb-10 transition-all duration-400 ease-out delay-75
             ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}
           `}
         >
-          <div className="flex flex-col gap-3 sm:gap-4">
-            {/* Row 1 — drifts left */}
-            <div
-              className="overflow-hidden py-2"
-              style={{ maskImage: KPI_EDGE_FADE, WebkitMaskImage: KPI_EDGE_FADE }}
-            >
-              <div
-                className="flex w-max gap-3 sm:gap-4 animate-marquee-value [@media(hover:hover)]:hover:[animation-play-state:paused] motion-reduce:[animation-play-state:paused]"
-                style={{ willChange: "transform", backfaceVisibility: "hidden", animationDuration: "34s" }}
-              >
-                {[...kpiRow1, ...kpiRow1].map((c, i) => (
-                  <div key={i} className="w-[168px] sm:w-[210px] flex-shrink-0 [&>*]:w-full">
-                    <KPICard {...c} />
-                  </div>
-                ))}
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
+            {kpiCards.map((c) => (
+              <div key={c.title} className="min-w-0 [&>*]:h-full [&>*]:w-full">
+                <KPICard {...c} />
               </div>
-            </div>
-
-            {/* Row 2 — drifts right (reverse) */}
-            <div
-              className="overflow-hidden py-2"
-              style={{ maskImage: KPI_EDGE_FADE, WebkitMaskImage: KPI_EDGE_FADE }}
-            >
-              <div
-                className="flex w-max gap-3 sm:gap-4 animate-marquee-value [@media(hover:hover)]:hover:[animation-play-state:paused] motion-reduce:[animation-play-state:paused]"
-                style={{ willChange: "transform", backfaceVisibility: "hidden", animationDuration: "40s", animationDirection: "reverse" }}
-              >
-                {[...kpiRow2, ...kpiRow2].map((c, i) => (
-                  <div key={i} className="w-[168px] sm:w-[210px] flex-shrink-0 [&>*]:w-full">
-                    <KPICard {...c} />
-                  </div>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 

@@ -62,7 +62,7 @@ export default function LegalLayoutLight({ children, title }: LegalLayoutLightPr
                 className="w-full h-full object-contain"
               />
             </div>
-            <span className="font-semibold text-lg text-gray-900">POSTY</span>
+            <span className="font-semibold text-lg text-gray-900">Posty</span>
           </Link>
 
           {/* Return button */}
@@ -143,7 +143,7 @@ export default function LegalLayoutLight({ children, title }: LegalLayoutLightPr
                 />
               </div>
               <span className="text-sm text-[#6B7280]">
-                © {new Date().getFullYear()} POSTY. {t.ui.allRightsReserved}.
+                © {new Date().getFullYear()} Posty. {t.ui.allRightsReserved}.
               </span>
             </div>
             {/* Brand-entity triple line — fuses Posty + Posty AI + postyapp.ai

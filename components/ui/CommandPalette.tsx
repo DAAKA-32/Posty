@@ -94,7 +94,8 @@ export default function CommandPalette({ posts = [] }: CommandPaletteProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { user, signOut } = useAuth();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const fr = language === "fr";
   useScrollLock(isOpen);
 
   // Build command items
@@ -234,6 +235,10 @@ export default function CommandPalette({ posts = [] }: CommandPaletteProps) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        // Pages with the sidebar shell (MainLayout, `.app-layout`) bind Cmd+K
+        // to their own search modal; opening this palette too stacked two
+        // dialogs on top of each other.
+        if (document.querySelector(".app-layout")) return;
         e.preventDefault();
         setIsOpen((prev) => !prev);
       }
@@ -296,8 +301,9 @@ export default function CommandPalette({ posts = [] }: CommandPaletteProps) {
   const categoryLabels: { [key: string]: string } = {
     navigation: "Navigation",
     action: "Actions",
-    conversation: "Conversations récentes",
+    conversation: fr ? "Conversations récentes" : "Recent conversations",
   };
+  const kbd = "px-1.5 py-0.5 rounded border border-gray-200 bg-gray-50 text-gray-500 dark:border-white/10 dark:bg-white/[0.06] dark:text-gray-400";
 
   return (
     <AnimatePresence>
@@ -309,21 +315,26 @@ export default function CommandPalette({ posts = [] }: CommandPaletteProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] bg-[rgba(17,19,24,0.45)] backdrop-blur-[6px]"
             onClick={() => setIsOpen(false)}
           />
 
-          {/* Command Palette */}
+          {/* Command Palette — centred by a flex wrapper: a translate class on
+              the animated element would be overwritten by framer's transform. */}
+          <div className="pointer-events-none fixed inset-x-0 top-[18%] z-[101] flex justify-center px-4">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -20 }}
+            initial={{ opacity: 0, scale: 0.96, y: -12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -20 }}
+            exit={{ opacity: 0, scale: 0.96, y: -12 }}
             transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed left-1/2 top-[20%] -translate-x-1/2 z-[101] w-full max-w-lg mx-4"
+            className="pointer-events-auto w-full max-w-lg"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.ui.searchActions}
           >
-            <div className="bg-dark-card border border-dark-border rounded-xl shadow-2xl overflow-hidden">
+            <div className="bg-white dark:bg-[#16191F] border border-gray-200 dark:border-white/10 rounded-2xl shadow-[0_24px_60px_rgba(15,17,21,0.25)] overflow-hidden">
               {/* Search input */}
-              <div className="flex items-center gap-3 px-4 py-3 border-b border-dark-border">
+              <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-100 dark:border-white/10 text-gray-400">
                 <SearchIcon />
                 <input
                   ref={inputRef}
@@ -332,10 +343,10 @@ export default function CommandPalette({ posts = [] }: CommandPaletteProps) {
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder={t.ui.searchActions}
-                  className="flex-1 bg-transparent text-white placeholder-text-muted outline-none text-sm"
+                  className="flex-1 !bg-transparent !border-0 !shadow-none !p-0 text-gray-900 dark:text-white placeholder:text-gray-400 outline-none focus:outline-none focus-visible:outline-none text-sm"
                 />
-                <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-1 text-xs text-text-muted bg-dark-bg border border-dark-border rounded">
-                  ESC
+                <kbd className={`hidden sm:inline-flex items-center text-xs ${kbd}`}>
+                  Esc
                 </kbd>
               </div>
 
@@ -346,7 +357,7 @@ export default function CommandPalette({ posts = [] }: CommandPaletteProps) {
               >
                 {filteredCommands.length === 0 ? (
                   <div className="px-4 py-8 text-center text-text-muted">
-                    <p className="text-sm">Aucun résultat pour "{query}"</p>
+                    <p className="text-sm">{fr ? `Aucun résultat pour « ${query} »` : `No results for "${query}"`}</p>
                   </div>
                 ) : (
                   <>
@@ -357,7 +368,7 @@ export default function CommandPalette({ posts = [] }: CommandPaletteProps) {
 
                         return (
                           <div key={category} className="mb-2">
-                            <p className="px-4 py-1.5 text-xs font-medium text-text-muted uppercase tracking-wider">
+                            <p className="px-4 py-1.5 text-[11px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
                               {categoryLabels[category]}
                             </p>
                             {items.map((cmd) => {
@@ -377,15 +388,15 @@ export default function CommandPalette({ posts = [] }: CommandPaletteProps) {
                                     w-full flex items-center gap-3 px-4 py-2.5 text-left
                                     transition-colors duration-100
                                     ${isSelected
-                                      ? "bg-primary/10 text-primary"
-                                      : "text-text-secondary hover:bg-dark-hover hover:text-white"
+                                      ? "bg-primary/10 text-gray-900 dark:text-white"
+                                      : "text-gray-700 dark:text-gray-300"
                                     }
                                   `}
                                 >
                                   <span
                                     className={`
                                       w-8 h-8 flex items-center justify-center rounded-lg
-                                      ${isSelected ? "bg-primary/20" : "bg-dark-bg"}
+                                      ${isSelected ? "bg-primary/15 text-primary" : "bg-gray-100 text-gray-500 dark:bg-white/[0.06] dark:text-gray-400"}
                                       transition-colors duration-100
                                     `}
                                   >
@@ -402,7 +413,7 @@ export default function CommandPalette({ posts = [] }: CommandPaletteProps) {
                                     )}
                                   </div>
                                   {isSelected && (
-                                    <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-xs bg-dark-bg border border-dark-border rounded">
+                                    <kbd className={`hidden sm:inline-flex items-center text-xs ${kbd}`}>
                                       ↵
                                     </kbd>
                                   )}
@@ -418,26 +429,27 @@ export default function CommandPalette({ posts = [] }: CommandPaletteProps) {
               </div>
 
               {/* Footer hint */}
-              <div className="px-4 py-2 border-t border-dark-border flex items-center justify-between text-xs text-text-muted">
+              <div className="px-4 py-2 border-t border-gray-100 dark:border-white/10 flex items-center justify-between text-xs text-gray-400">
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1">
-                    <kbd className="px-1.5 py-0.5 bg-dark-bg border border-dark-border rounded">↑</kbd>
-                    <kbd className="px-1.5 py-0.5 bg-dark-bg border border-dark-border rounded">↓</kbd>
-                    <span className="ml-1">naviguer</span>
+                    <kbd className={kbd}>↑</kbd>
+                    <kbd className={kbd}>↓</kbd>
+                    <span className="ml-1">{fr ? "naviguer" : "navigate"}</span>
                   </span>
                   <span className="flex items-center gap-1">
-                    <kbd className="px-1.5 py-0.5 bg-dark-bg border border-dark-border rounded">↵</kbd>
-                    <span className="ml-1">sélectionner</span>
+                    <kbd className={kbd}>↵</kbd>
+                    <span className="ml-1">{fr ? "ouvrir" : "open"}</span>
                   </span>
                 </div>
                 <span className="flex items-center gap-1">
-                  <kbd className="px-1.5 py-0.5 bg-dark-bg border border-dark-border rounded">⌘</kbd>
-                  <kbd className="px-1.5 py-0.5 bg-dark-bg border border-dark-border rounded">K</kbd>
-                  <span className="ml-1">ouvrir</span>
+                  <kbd className={kbd}>⌘</kbd>
+                  <kbd className={kbd}>K</kbd>
+                  <span className="ml-1">{fr ? "afficher / masquer" : "toggle"}</span>
                 </span>
               </div>
             </div>
           </motion.div>
+          </div>
         </>
       )}
     </AnimatePresence>

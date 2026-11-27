@@ -111,12 +111,12 @@ function ScheduleContent() {
       // Local midnight of that day (new Date("YYYY-MM-DD") would be UTC).
       const [y, m, d] = key.split("-").map(Number);
       const date = new Date(y, m - 1, d);
-      const dayName = t.schedulePage.daysShort[date.getDay()];
-      const day = date.getDate();
-      const month = t.schedulePage.monthNames[date.getMonth()];
+      // Locale-aware heading ("Mardi 24 novembre", "Tuesday, November 24"):
+      // proper casing and word order in every language.
+      const label = new Intl.DateTimeFormat(language, { weekday: "long", day: "numeric", month: "long" }).format(date);
 
       groups.push({
-        date: `${dayName} ${day} ${month}`,
+        date: label.charAt(0).toLocaleUpperCase(language) + label.slice(1),
         posts: dateMap.get(key)!.sort((a, b) => {
           return toDate(a.scheduledAt).getTime() - toDate(b.scheduledAt).getTime();
         }),
@@ -124,7 +124,7 @@ function ScheduleContent() {
     });
 
     return groups;
-  }, [filteredPosts, t]);
+  }, [filteredPosts, language]);
 
   // Calendar days
   const calendarDays = useMemo(() => {
@@ -618,7 +618,7 @@ function MobileSchedulePortal({ children }: { children: React.ReactNode }) {
       data-mobile-page-portal=""
       className="lg:hidden fixed left-0 right-0 bottom-0 z-30 overflow-y-auto overflow-x-hidden overscroll-contain"
       style={{
-        top: "calc(env(safe-area-inset-top, 0px) + 56px)",
+        top: "calc(env(safe-area-inset-top, 0px) + 56px + var(--mobile-banner-h, 0px))",
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
       }}
     >

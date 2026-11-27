@@ -18,7 +18,7 @@ type LocalizedTextArray = Partial<Record<Language, string[]>>;
 
 const SUBTITLE_BY_OBJECTIVE: Record<string, LocalizedText> = {
   "Trouver de nouveaux clients": {
-    fr: "Creez des posts qui attirent vos futurs clients",
+    fr: "Créez des posts qui attirent vos futurs clients",
     en: "Create posts that attract your future clients",
     es: "Crea publicaciones que atraigan a tus futuros clientes",
     de: "Erstellen Sie Beiträge, die Ihre zukünftigen Kunden anziehen",
@@ -30,7 +30,7 @@ const SUBTITLE_BY_OBJECTIVE: Record<string, LocalizedText> = {
     ko: "미래 고객을 끌어들이는 게시물을 만드세요",
   },
   "Augmenter mon chiffre d'affaires": {
-    fr: "Generez des posts qui convertissent votre audience",
+    fr: "Générez des posts qui convertissent votre audience",
     en: "Generate posts that convert your audience",
     es: "Genera publicaciones que conviertan a tu audiencia",
     de: "Erstellen Sie Beiträge, die Ihr Publikum konvertieren",
@@ -54,7 +54,7 @@ const SUBTITLE_BY_OBJECTIVE: Record<string, LocalizedText> = {
     ko: "모든 게시물로 전문가 이미지를 강화하세요",
   },
   "Generer des leads qualifies": {
-    fr: "Transformez votre audience LinkedIn en opportunites",
+    fr: "Transformez votre audience LinkedIn en opportunités",
     en: "Turn your LinkedIn audience into opportunities",
     es: "Transforma tu audiencia de LinkedIn en oportunidades",
     de: "Verwandeln Sie Ihr LinkedIn-Publikum in Chancen",
@@ -66,7 +66,7 @@ const SUBTITLE_BY_OBJECTIVE: Record<string, LocalizedText> = {
     ko: "LinkedIn 청중을 기회로 전환하세요",
   },
   "Construire une audience engagee": {
-    fr: "Fidelisez votre communaute avec du contenu percutant",
+    fr: "Fidélisez votre communauté avec du contenu percutant",
     en: "Build a loyal community with impactful content",
     es: "Fideliza a tu comunidad con contenido impactante",
     de: "Bauen Sie eine treue Community mit wirkungsvollem Inhalt auf",
@@ -80,7 +80,7 @@ const SUBTITLE_BY_OBJECTIVE: Record<string, LocalizedText> = {
 };
 
 const DEFAULT_SUBTITLE: LocalizedText = {
-  fr: "Decrivez votre idee et je genererai 2 versions optimisees de votre post LinkedIn",
+  fr: "Décrivez votre idée et je générerai 2 versions optimisées de votre post LinkedIn",
   en: "Describe your idea and I'll generate 2 optimized versions of your LinkedIn post",
   es: "Describe tu idea y generaré 2 versiones optimizadas de tu publicación de LinkedIn",
   de: "Beschreiben Sie Ihre Idee und ich erstelle 2 optimierte Versionen Ihres LinkedIn-Beitrags",
@@ -115,8 +115,8 @@ const PLACEHOLDERS_BY_SECTOR: Record<string, LocalizedTextArray> = {
     fr: [
       "Un post sur une innovation tech...",
       "Comment l'IA transforme mon quotidien...",
-      "Une lecon apprise en developpement...",
-      "Les erreurs a eviter en gestion de projet tech...",
+      "Une leçon apprise en développement...",
+      "Les erreurs à éviter en gestion de projet tech...",
       "Pourquoi j'ai choisi cette stack technique...",
     ],
     en: [
@@ -185,11 +185,11 @@ const PLACEHOLDERS_BY_SECTOR: Record<string, LocalizedTextArray> = {
   },
   "Marketing / Communication": {
     fr: [
-      "Une strategie qui a booste mes resultats...",
-      "Les tendances marketing a suivre...",
-      "Comment j'ai double mon taux d'engagement...",
-      "Mon framework pour creer du contenu viral...",
-      "Une campagne qui a tout change...",
+      "Une stratégie qui a boosté mes résultats...",
+      "Les tendances marketing à suivre...",
+      "Comment j'ai doublé mon taux d'engagement...",
+      "Mon framework pour créer du contenu viral...",
+      "Une campagne qui a tout changé...",
     ],
     en: [
       "A strategy that boosted my results...",
@@ -257,10 +257,10 @@ const PLACEHOLDERS_BY_SECTOR: Record<string, LocalizedTextArray> = {
   },
   "Finance / Banque": {
     fr: [
-      "Ce que j'ai appris sur la gestion financiere...",
-      "Une lecon sur l'investissement...",
+      "Ce que j'ai appris sur la gestion financière...",
+      "Une leçon sur l'investissement...",
       "Comment expliquer la finance simplement...",
-      "Les erreurs financieres les plus courantes...",
+      "Les erreurs financières les plus courantes...",
       "Mon parcours dans la finance...",
     ],
     en: [
@@ -329,11 +329,11 @@ const PLACEHOLDERS_BY_SECTOR: Record<string, LocalizedTextArray> = {
   },
   "Sante": {
     fr: [
-      "Un conseil bien-etre pour les professionnels...",
-      "Ce que la sante m'a appris sur le leadership...",
-      "L'importance de l'equilibre vie pro/perso...",
-      "Innovation dans le secteur de la sante...",
-      "Mon parcours dans le secteur medical...",
+      "Un conseil bien-être pour les professionnels...",
+      "Ce que la santé m'a appris sur le leadership...",
+      "L'importance de l'équilibre vie pro/perso...",
+      "Innovation dans le secteur de la santé...",
+      "Mon parcours dans le secteur médical...",
     ],
     en: [
       "A wellness tip for professionals...",
@@ -403,9 +403,9 @@ const PLACEHOLDERS_BY_SECTOR: Record<string, LocalizedTextArray> = {
     fr: [
       "Ma technique de vente la plus efficace...",
       "Comment j'ai conclu mon plus gros deal...",
-      "Les objections clients et comment y repondre...",
+      "Les objections clients et comment y répondre...",
       "Ce que j'ai appris en prospection...",
-      "Pourquoi l'ecoute est la cle de la vente...",
+      "Pourquoi l'écoute est la clé de la vente...",
     ],
     en: [
       "My most effective sales technique...",
@@ -473,11 +473,11 @@ const PLACEHOLDERS_BY_SECTOR: Record<string, LocalizedTextArray> = {
   },
   "Conseil": {
     fr: [
-      "Un conseil que je donne a tous mes clients...",
+      "Un conseil que je donne à tous mes clients...",
       "Comment je structure une mission de conseil...",
-      "Les defis du consulting et mes solutions...",
+      "Les défis du consulting et mes solutions...",
       "Ce que j'ai appris en accompagnant des entreprises...",
-      "La methodologie qui fait la difference...",
+      "La méthodologie qui fait la différence...",
     ],
     en: [
       "Advice I give to all my clients...",
@@ -546,9 +546,9 @@ const PLACEHOLDERS_BY_SECTOR: Record<string, LocalizedTextArray> = {
   "RH / Recrutement": {
     fr: [
       "Comment attirer les meilleurs talents...",
-      "Les erreurs a eviter en recrutement...",
+      "Les erreurs à éviter en recrutement...",
       "Ma vision du management bienveillant...",
-      "L'entretien qui a change ma perspective...",
+      "L'entretien qui a changé ma perspective...",
       "Pourquoi la culture d'entreprise est essentielle...",
     ],
     en: [
@@ -620,12 +620,12 @@ const PLACEHOLDERS_BY_SECTOR: Record<string, LocalizedTextArray> = {
 const DEFAULT_PLACEHOLDERS: LocalizedTextArray = {
   fr: [
     "Un post sur le leadership...",
-    "Une astuce productivite...",
+    "Une astuce productivité...",
     "Mon parcours professionnel...",
-    "Une lecon apprise recemment...",
+    "Une leçon apprise récemment...",
     "Un conseil pour les juniors...",
-    "Une reflexion sur le teletravail...",
-    "Un moment cle de ma carriere...",
+    "Une réflexion sur le télétravail...",
+    "Un moment clé de ma carrière...",
   ],
   en: [
     "A post about leadership...",
@@ -836,16 +836,16 @@ const GREETINGS: Record<string, Record<Language, string>> = {
 };
 
 const WELCOME_FALLBACK: Record<Language, string> = {
-  en: "Welcome to POSTY",
-  fr: "Bienvenue sur POSTY",
-  es: "Bienvenido a POSTY",
-  de: "Willkommen bei POSTY",
-  it: "Benvenuto su POSTY",
-  pt: "Bem-vindo ao POSTY",
-  nl: "Welkom bij POSTY",
-  zh: "欢迎使用 POSTY",
-  ja: "POSTY へようこそ",
-  ko: "POSTY에 오신 것을 환영합니다",
+  en: "Welcome to Posty",
+  fr: "Bienvenue sur Posty",
+  es: "Bienvenido a Posty",
+  de: "Willkommen bei Posty",
+  it: "Benvenuto su Posty",
+  pt: "Bem-vindo ao Posty",
+  nl: "Welkom bij Posty",
+  zh: "欢迎使用 Posty",
+  ja: "Posty へようこそ",
+  ko: "Posty에 오신 것을 환영합니다",
 };
 
 export function getPersonalizedGreeting(firstName?: string, language: Language = "fr"): string {

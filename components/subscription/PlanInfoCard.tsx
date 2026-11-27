@@ -50,12 +50,12 @@ const FEATURE_CHECKS = [
 const PLAN_STYLES: Record<string, { gradient: string; badge: string; glow: string }> = {
   none: {
     gradient: "from-gray-500/20 to-gray-600/20",
-    badge: "bg-gray-500/20 text-gray-400 border-gray-500/30",
+    badge: "bg-gray-500/15 text-gray-600 dark:text-gray-400 border-gray-500/30",
     glow: "",
   },
   free: {
     gradient: "from-gray-500/20 to-gray-600/20",
-    badge: "bg-gray-500/20 text-gray-400 border-gray-500/30",
+    badge: "bg-gray-500/15 text-gray-600 dark:text-gray-400 border-gray-500/30",
     glow: "",
   },
   pro: {
@@ -65,7 +65,7 @@ const PLAN_STYLES: Record<string, { gradient: string; badge: string; glow: strin
   },
   max: {
     gradient: "from-amber-500/20 to-orange-500/20",
-    badge: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+    badge: "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30",
     glow: "shadow-[0_0_20px_rgba(245,158,11,0.2)]",
   },
 };

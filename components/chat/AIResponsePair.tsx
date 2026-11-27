@@ -448,7 +448,7 @@ const AIResponsePair = memo(function AIResponsePair({
             className="w-full h-full object-contain"
           />
         </div>
-        <span className="text-xs text-text-muted font-medium">POSTY</span>
+        <span className="text-xs text-text-muted font-medium">Posty</span>
       </div>
 
       {/* ===== DESKTOP / TABLET: Side by side (split-view) ===== */}

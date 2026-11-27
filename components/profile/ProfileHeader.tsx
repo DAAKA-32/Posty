@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { PersonalBranding, GRADIENT_PRESETS } from "@/types";
 import { Globe, Linkedin, Twitter, Github, Instagram, Youtube } from "lucide-react";
 import ProfileAvatar from "@/components/ui/ProfileAvatar";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface ProfileHeaderProps {
   displayName: string;
@@ -37,6 +38,7 @@ export default function ProfileHeader({
   isEditing = false,
   branding,
 }: ProfileHeaderProps) {
+  const { t } = useLanguage();
   // Get gradient colors from branding or defaults
   const getGradientColors = () => {
     if (branding?.gradientPreset && GRADIENT_PRESETS[branding.gradientPreset as keyof typeof GRADIENT_PRESETS]) {
@@ -208,6 +210,7 @@ export default function ProfileHeader({
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
             onClick={onEdit}
+            aria-label={t.common.edit}
             className="absolute top-0 right-0 lg:relative lg:top-auto lg:right-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-white bg-primary hover:bg-primary-hover transition-colors duration-200"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -218,7 +221,7 @@ export default function ProfileHeader({
                 d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
               />
             </svg>
-            <span className="hidden lg:inline">Modifier</span>
+            <span className="hidden lg:inline">{t.common.edit}</span>
           </motion.button>
         )}
       </div>

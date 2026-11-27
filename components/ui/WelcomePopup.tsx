@@ -78,7 +78,7 @@ export default function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
         {/* Content */}
         <div className="text-center">
           <h2 className="text-xl font-bold text-white mb-2">
-            Bienvenue sur POSTY
+            Bienvenue sur Posty
           </h2>
           <p className="text-gray-400 text-sm mb-6">
             Crée ton prochain post LinkedIn en quelques secondes. Essayez-le maintenant !

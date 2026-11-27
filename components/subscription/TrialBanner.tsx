@@ -71,7 +71,7 @@ export default function TrialBanner() {
           <Link
             href={`/subscription?from=${encodeURIComponent(pathname)}`}
             className={`
-              ml-auto px-3 py-1 rounded-lg text-xs font-semibold transition-colors
+              ml-auto shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors
               ${isUrgent
                 ? "bg-red-500/20 text-red-400 hover:bg-red-500/30"
                 : "bg-primary text-gray-950 hover:bg-primary-hover"
@@ -135,7 +135,7 @@ export default function TrialBanner() {
           <Link
             href={`/settings?from=${encodeURIComponent(pathname)}`}
             className={`
-              ml-auto px-3 py-1 rounded-lg text-xs font-semibold transition-colors
+              ml-auto shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors
               ${isUrgent
                 ? "bg-red-500/20 text-red-400 hover:bg-red-500/30"
                 : "bg-primary text-gray-950 hover:bg-primary-hover"

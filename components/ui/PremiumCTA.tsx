@@ -144,7 +144,7 @@ export function UpgradeProCTA({
           </svg>
         </div>
         <div className="flex-1">
-          <h4 className="text-white font-semibold text-sm">Passez à POSTY Pro</h4>
+          <h4 className="text-white font-semibold text-sm">Passez à Posty Pro</h4>
           <p className="text-text-muted text-xs mt-0.5">Publications illimitées</p>
         </div>
       </div>

@@ -184,36 +184,36 @@ export const translations = {
         "Posty est votre assistant marketing IA pour LinkedIn. Construisez une stratégie de contenu autour de votre activité, créez vos posts, puis planifiez et publiez — sans course contre la montre chaque semaine.",
     },
     badge: "Stratégie de contenu LinkedIn",
-    heroTitle: "Regulier sur LinkedIn,",
-    heroTitleHighlight: "sans s'epuiser",
+    heroTitle: "Régulier sur LinkedIn,",
+    heroTitleHighlight: "sans s'épuiser",
     heroSubtitle:
       "Vous savez que vous devriez publier sur LinkedIn. Vous savez aussi qu'écrire 3 à 5 posts par semaine est un travail à part entière. Posty, votre agent marketing IA, apprend votre activité, aide à planifier le contenu et fait le gros du travail — vous apportez les idées et gardez le dernier mot.",
     ctaPrimary: "Commencer gratuitement",
     ctaSecondary: "Voir les tarifs",
     consistencyProblem: {
-      title: "Ca vous parle ?",
+      title: "Ça vous parle ?",
       subtitle:
-        "L'algorithme LinkedIn recompense la regularite avant tout. Mais pour la plupart des professionnels, rester regulier est le plus difficile.",
+        "L'algorithme LinkedIn récompense la régularité avant tout. Mais pour la plupart des professionnels, rester régulier est le plus difficile.",
       items: [
         {
           icon: "\u{1F629}",
           title: "Vous ouvrez LinkedIn, fixez le curseur, et fermez l'onglet",
-          desc: "Vous avez des idees — quelque part dans votre tete. Mais transformer une pensee en post structure ressemble a un projet de 45 minutes. Alors vous remettez a demain. Et demain devient la semaine prochaine.",
+          desc: "Vous avez des idées — quelque part dans votre tête. Mais transformer une pensée en post structuré ressemble à un projet de 45 minutes. Alors vous remettez à demain. Et demain devient la semaine prochaine.",
         },
         {
           icon: "\u23F0",
-          title: "Un seul post mange toute votre matinee",
-          desc: "Brainstorming, brouillon, relecture, doute sur l'accroche, reformatage pour le mobile. Multipliez par 3 a 5 posts par semaine, et c'est une demi-journee de travail rien que pour LinkedIn. Chaque semaine.",
+          title: "Un seul post mange toute votre matinée",
+          desc: "Brainstorming, brouillon, relecture, doute sur l'accroche, reformatage pour le mobile. Multipliez par 3 à 5 posts par semaine, et c'est une demi-journée de travail rien que pour LinkedIn. Chaque semaine.",
         },
         {
           icon: "\u{1F4C9}",
           title: "Deux bonnes semaines, puis le silence radio",
-          desc: "Vous publiez regulierement, vous voyez de la traction, puis une semaine chargee arrive. Vous disparaissez. Au retour, votre portee a chute — parce que l'algorithme LinkedIn penalise les interruptions.",
+          desc: "Vous publiez régulièrement, vous voyez de la traction, puis une semaine chargée arrive. Vous disparaissez. Au retour, votre portée a chuté — parce que l'algorithme LinkedIn pénalise les interruptions.",
         },
         {
           icon: "\u{1F937}",
           title: "Vous ne savez pas ce qui fonctionne",
-          desc: "Vous peaufinez un post dont vous etes fier : 14 impressions. Quelqu'un d'autre poste une simple histoire : des milliers de vues. Sans comprendre ce que l'algorithme recompense, vous avancez a l'aveugle.",
+          desc: "Vous peaufinez un post dont vous êtes fier : 14 impressions. Quelqu'un d'autre poste une simple histoire : des milliers de vues. Sans comprendre ce que l'algorithme récompense, vous avancez à l'aveugle.",
         },
       ],
     },
@@ -224,18 +224,18 @@ export const translations = {
       items: [
         {
           icon: "\u26A1",
-          title: "Une IA qui ecrit comme un humain",
+          title: "Une IA qui écrit comme un humain",
           desc: "Saisissez un sujet. Obtenez un post abouti en moins de 30 secondes, en style Storytelling ou Business, structuré pour le fil LinkedIn. Modifiez-le ou publiez-le tel quel.",
         },
         {
           icon: "\u{1F4C5}",
-          title: "Planifiez une semaine entiere en une session",
-          desc: "Creez vos posts en lot le lundi. Definissez la date et l'heure de chacun. Partez l'esprit tranquille : votre presence LinkedIn tourne en automatique jusqu'a la semaine suivante.",
+          title: "Planifiez une semaine entière en une session",
+          desc: "Créez vos posts en lot le lundi. Définissez la date et l'heure de chacun. Partez l'esprit tranquille : votre présence LinkedIn tourne en automatique jusqu'à la semaine suivante.",
         },
         {
           icon: "\u{1F4F2}",
           title: "Publication en un clic",
-          desc: "Connectez votre compte LinkedIn et publiez directement depuis Posty. Plus de changement d'appli, plus de surprise de mise en forme. Ca fonctionne, tout simplement.",
+          desc: "Connectez votre compte LinkedIn et publiez directement depuis Posty. Plus de changement d'appli, plus de surprise de mise en forme. Ça fonctionne, tout simplement.",
         },
         {
           icon: "🧠",
@@ -249,31 +249,31 @@ export const translations = {
         },
         {
           icon: "\u270D\uFE0F",
-          title: "Controle total, toujours",
+          title: "Contrôle total, toujours",
           desc: "Chaque post est 100% modifiable. Ajoutez vos histoires, changez les exemples, modifiez l'angle. L'IA vous donne la structure — vous la rendez personnelle.",
         },
       ],
     },
     beforeAfter: {
-      title: "La difference, c'est la regularite",
+      title: "La différence, c'est la régularité",
       before: {
         label: "Sans Posty",
         items: [
-          "Plus de 45 minutes pour ecrire un seul post",
-          "Une ou deux publications par mois — peut-etre",
-          "Fixer un ecran vide sans savoir quoi ecrire",
+          "Plus de 45 minutes pour écrire un seul post",
+          "Une ou deux publications par mois — peut-être",
+          "Fixer un écran vide sans savoir quoi écrire",
           "Aucune idée claire de ce qu'il faut publier ensuite",
-          "Aucune idee de pourquoi certains posts marchent et d'autres non",
-          "LinkedIn ressemble a une corvee qu'on repousse sans cesse",
+          "Aucune idée de pourquoi certains posts marchent et d'autres non",
+          "LinkedIn ressemble à une corvée qu'on repousse sans cesse",
         ],
       },
       after: {
         label: "Avec Posty",
         items: [
-          "Un post pret a publier en 30 secondes",
-          "3 a 5 posts par semaine, planifies a l'avance",
-          "L'IA genere des idees basees sur votre secteur",
-          "Des posts construits sur des patterns qui generent de l'engagement",
+          "Un post prêt à publier en 30 secondes",
+          "3 à 5 posts par semaine, planifiés à l'avance",
+          "L'IA génère des idées basées sur votre secteur",
+          "Des posts construits sur des patterns qui génèrent de l'engagement",
           "Un calendrier de ce qui est publié et de ce qui arrive",
           "LinkedIn devient un canal que vous pouvez tenir dans la durée",
         ],
@@ -282,7 +282,7 @@ export const translations = {
     pricing: {
       title: "Tarifs clairs et simples",
       subtitle:
-        "Commencez gratuitement. Passez a la vitesse superieure quand vous etes pret. Aucun engagement — resiliez quand vous voulez.",
+        "Commencez gratuitement. Passez à la vitesse supérieure quand vous êtes prêt. Aucun engagement — résiliez quand vous voulez.",
       tiers: [
         {
           plan: "Gratuit",
@@ -313,12 +313,12 @@ export const translations = {
     },
     faq: [
       {
-        question: "Comment Posty m'aide a publier regulierement ?",
+        question: "Comment Posty m'aide à publier régulièrement ?",
         answer:
           "Posty combine la rédaction IA et la planification. Vous pouvez générer plusieurs posts en une session, les relire, puis planifier chacun à une date et une heure précises — votre rythme de publication ne dépend plus du temps que vous trouvez chaque matin.",
       },
       {
-        question: "Puis-je creer du contenu en lot pour la semaine ?",
+        question: "Puis-je créer du contenu en lot pour la semaine ?",
         answer:
           "Oui. Générez plusieurs posts en une seule session, modifiez-les, planifiez-les et passez à autre chose. Vos posts partent aux horaires que vous avez choisis.",
       },
@@ -328,7 +328,7 @@ export const translations = {
           "Les posts existent en deux styles : Storytelling (personnel, narratif) et Business (factuel, professionnel). Max rédige les deux côte à côte ; Pro peut demander les deux à la demande. Vous pouvez aussi guider l'IA avec des consignes précises pour respecter votre style ou vos piliers de contenu.",
       },
       {
-        question: "Quelle difference avec ChatGPT ?",
+        question: "Quelle différence avec ChatGPT ?",
         answer:
           "ChatGPT est un outil généraliste. Posty est conçu spécifiquement pour LinkedIn : il conserve le contexte de votre entreprise, structure les posts selon le format LinkedIn et inclut publication, planification et un workflow de planification de contenu. C'est la différence entre un couteau suisse et un outil dédié.",
       },
@@ -338,21 +338,21 @@ export const translations = {
           "La planification est disponible sur les plans Pro et Max. Le plan Free vous permet d'essayer les fonctions d'écriture avant de passer à un plan supérieur. Consultez la page tarifs pour une comparaison complète.",
       },
     ],
-    breadcrumb: "Generer du contenu LinkedIn",
+    breadcrumb: "Générer du contenu LinkedIn",
     internalLinks: [
-      { label: "Generateur de Posts LinkedIn IA", href: "/ai-linkedin-post-generator" },
-      { label: "Comment ecrire un post LinkedIn", href: "/write-linkedin-post" },
-      { label: "Idees de posts LinkedIn", href: "/linkedin-post-ideas" },
+      { label: "Générateur de Posts LinkedIn IA", href: "/ai-linkedin-post-generator" },
+      { label: "Comment écrire un post LinkedIn", href: "/write-linkedin-post" },
+      { label: "Idées de posts LinkedIn", href: "/linkedin-post-ideas" },
       { label: "Exemples de posts LinkedIn", href: "/linkedin-post-examples" },
-      { label: "A propos de Posty", href: "/about" },
+      { label: "À propos de Posty", href: "/about" },
     ],
     exploreMore: "Plus de ressources",
-    faqTitle: "Questions frequentes",
+    faqTitle: "Questions fréquentes",
     finalCta: {
-      title: "La regularite, ca se compose",
+      title: "La régularité, ça se compose",
       subtitle:
         "La visibilité sur LinkedIn se construit semaine après semaine. Laissez Posty apprendre votre activité et vous aider à rester présent.",
-      button: "Lancer votre strategie de contenu gratuitement",
+      button: "Lancer votre stratégie de contenu gratuitement",
     },
   },
   es: {
@@ -371,27 +371,27 @@ export const translations = {
     consistencyProblem: {
       title: "Te suena familiar?",
       subtitle:
-        "LinkedIn recompensa la consistencia por encima de todo. Pero para la mayoria de los profesionales, mantenerse consistente es lo mas dificil.",
+        "LinkedIn recompensa la consistencia por encima de todo. Pero para la mayoría de los profesionales, mantenerse consistente es lo más difícil.",
       items: [
         {
           icon: "\u{1F629}",
-          title: "Abres LinkedIn, miras el cursor y cierras la pestana",
-          desc: "Tienes ideas — en alguna parte de tu cabeza. Pero convertir un pensamiento disperso en un post bien estructurado parece un proyecto de 45 minutos. Asi que prometes escribirlo manana. Y manana se convierte en la proxima semana.",
+          title: "Abres LinkedIn, miras el cursor y cierras la pestaña",
+          desc: "Tienes ideas — en alguna parte de tu cabeza. Pero convertir un pensamiento disperso en un post bien estructurado parece un proyecto de 45 minutos. Así que prometes escribirlo mañana. Y mañana se convierte en la próxima semana.",
         },
         {
           icon: "\u23F0",
-          title: "Escribir un solo post consume toda tu manana",
-          desc: "Brainstorming, borrador, edicion, dudas sobre el gancho, reformateo para movil. Multiplica eso por 3-5 posts por semana y estas dedicando medio dia laboral solo a LinkedIn. Cada semana.",
+          title: "Escribir un solo post consume toda tu mañana",
+          desc: "Brainstorming, borrador, edición, dudas sobre el gancho, reformateo para móvil. Multiplica eso por 3-5 posts por semana y estás dedicando medio día laboral solo a LinkedIn. Cada semana.",
         },
         {
           icon: "\u{1F4C9}",
           title: "Dos buenas semanas y luego silencio total",
-          desc: "Publicas consistentemente por un tiempo, ves algo de traccion, y entonces una semana intensa te golpea. Te desapareces. Al volver, tu alcance se desplomo — porque el algoritmo de LinkedIn penaliza las pausas.",
+          desc: "Publicas consistentemente por un tiempo, ves algo de tracción, y entonces una semana intensa te golpea. Te desapareces. Al volver, tu alcance se desplomó — porque el algoritmo de LinkedIn penaliza las pausas.",
         },
         {
           icon: "\u{1F937}",
-          title: "No sabes que esta funcionando",
-          desc: "Escribes un post del que estas orgulloso y obtiene 14 impresiones. Alguien mas publica una historia simple y consigue miles. Sin entender que recompensa el algoritmo, estas adivinando.",
+          title: "No sabes qué está funcionando",
+          desc: "Escribes un post del que estás orgulloso y obtiene 14 impresiones. Alguien más publica una historia simple y consigue miles. Sin entender qué recompensa el algoritmo, estás adivinando.",
         },
       ],
     },
@@ -408,11 +408,11 @@ export const translations = {
         {
           icon: "\u{1F4C5}",
           title: "Programa una semana entera de una sentada",
-          desc: "Crea tus posts en lote el lunes. Define la fecha y hora de cada uno. Sigue con tu dia sabiendo que tu presencia en LinkedIn funciona sola hasta la proxima semana.",
+          desc: "Crea tus posts en lote el lunes. Define la fecha y hora de cada uno. Sigue con tu día sabiendo que tu presencia en LinkedIn funciona sola hasta la próxima semana.",
         },
         {
           icon: "\u{1F4F2}",
-          title: "Publicacion con un clic",
+          title: "Publicación con un clic",
           desc: "Conecta tu cuenta de LinkedIn y publica directamente desde Posty. Sin cambiar de app, sin sorpresas de formato. Simplemente funciona.",
         },
         {
@@ -428,7 +428,7 @@ export const translations = {
         {
           icon: "\u270D\uFE0F",
           title: "Control total, siempre",
-          desc: "Cada post es 100% editable. Agrega tus historias, cambia ejemplos, modifica el angulo. La IA te da la estructura — tu la haces personal.",
+          desc: "Cada post es 100% editable. Agrega tus historias, cambia ejemplos, modifica el ángulo. La IA te da la estructura — tú la haces personal.",
         },
       ],
     },
@@ -437,11 +437,11 @@ export const translations = {
       before: {
         label: "Sin Posty",
         items: [
-          "Mas de 45 minutos para escribir un solo post",
-          "Publicas una o dos veces al mes — quiza",
-          "Mirando una pantalla en blanco sin saber que decir",
+          "Más de 45 minutos para escribir un solo post",
+          "Publicas una o dos veces al mes — quizá",
+          "Mirando una pantalla en blanco sin saber qué decir",
           "Sin un plan claro de qué publicar después",
-          "Sin idea de por que algunos posts funcionan y otros no",
+          "Sin idea de por qué algunos posts funcionan y otros no",
           "LinkedIn se siente como una tarea que evitas constantemente",
         ],
       },
@@ -449,7 +449,7 @@ export const translations = {
         label: "Con Posty",
         items: [
           "Un post listo para publicar en 30 segundos",
-          "3-5 posts por semana, programados con anticipacion",
+          "3-5 posts por semana, programados con anticipación",
           "La IA genera ideas basadas en tu industria",
           "Posts construidos sobre patrones que generan engagement",
           "Un calendario de lo publicado y lo que viene",
@@ -460,7 +460,7 @@ export const translations = {
     pricing: {
       title: "Precios claros y simples",
       subtitle:
-        "Empieza gratis. Sube de nivel cuando estes listo. Cancela cuando quieras — sin contratos.",
+        "Empieza gratis. Sube de nivel cuando estés listo. Cancela cuando quieras — sin contratos.",
       tiers: [
         {
           plan: "Gratis",
@@ -491,7 +491,7 @@ export const translations = {
     },
     faq: [
       {
-        question: "Como me ayuda Posty a publicar consistentemente?",
+        question: "Cómo me ayuda Posty a publicar consistentemente?",
         answer:
           "Posty combina la escritura con IA y la programación. Puedes generar varios posts en una sesión, revisarlos y programar cada uno para una fecha y hora concretas, así tu ritmo de publicación no depende de encontrar tiempo cada mañana.",
       },
@@ -501,17 +501,17 @@ export const translations = {
           "Sí. Genera varios posts de una vez, edítalos, prográmalos y sigue con tu semana. Tus posts salen a las horas que elegiste.",
       },
       {
-        question: "Que formatos de contenido soporta Posty?",
+        question: "Qué formatos de contenido soporta Posty?",
         answer:
-          "Cada idea recibe dos versiones: Storytelling (personal, narrativa) y Business (basada en datos, profesional). Tambien puedes guiar la IA con instrucciones especificas para que coincida con tu estilo o pilares de contenido.",
+          "Cada idea recibe dos versiones: Storytelling (personal, narrativa) y Business (basada en datos, profesional). También puedes guiar la IA con instrucciones específicas para que coincida con tu estilo o pilares de contenido.",
       },
       {
-        question: "En que se diferencia Posty de ChatGPT?",
+        question: "En qué se diferencia Posty de ChatGPT?",
         answer:
           "ChatGPT es una herramienta de propósito general. Posty está hecho específicamente para LinkedIn: conserva el contexto de tu negocio, estructura los posts según el formato de LinkedIn e incluye publicación, programación y un flujo de planificación de contenido.",
       },
       {
-        question: "Que planes incluyen programacion?",
+        question: "Qué planes incluyen programación?",
         answer:
           "La programación está disponible en Pro y Max. El plan Free te permite probar las funciones de escritura antes de pasar a un plan superior. Consulta la página de precios para ver la comparativa completa.",
       },
@@ -519,12 +519,12 @@ export const translations = {
     breadcrumb: "Generar contenido LinkedIn",
     internalLinks: [
       { label: "Generador de Posts LinkedIn IA", href: "/ai-linkedin-post-generator" },
-      { label: "Como escribir un post LinkedIn", href: "/write-linkedin-post" },
+      { label: "Cómo escribir un post LinkedIn", href: "/write-linkedin-post" },
       { label: "Ideas para posts LinkedIn", href: "/linkedin-post-ideas" },
       { label: "Ejemplos de posts LinkedIn", href: "/linkedin-post-examples" },
       { label: "Acerca de Posty", href: "/about" },
     ],
-    exploreMore: "Mas recursos",
+    exploreMore: "Más recursos",
     faqTitle: "Preguntas frecuentes",
     finalCta: {
       title: "La consistencia se acumula",
@@ -540,36 +540,36 @@ export const translations = {
         "O Posty é o seu assistente de marketing com IA para o LinkedIn. Construa uma estratégia de conteúdo em torno do seu negócio, crie posts, agende e publique, sem o aperto semanal.",
     },
     badge: "Estratégia de conteúdo no LinkedIn",
-    heroTitle: "Consistencia no LinkedIn,",
+    heroTitle: "Consistência no LinkedIn,",
     heroTitleHighlight: "sem se esgotar",
     heroSubtitle:
       "Sabe que deveria publicar no LinkedIn. Sabe também que escrever 3-5 posts por semana é um trabalho a tempo inteiro. O Posty, o seu agente de marketing com IA, aprende o seu negócio, ajuda a planear o conteúdo e faz o trabalho pesado: você traz as ideias e a palavra final.",
-    ctaPrimary: "Comecar gratis",
-    ctaSecondary: "Ver precos",
+    ctaPrimary: "Começar grátis",
+    ctaSecondary: "Ver preços",
     consistencyProblem: {
       title: "Parece-lhe familiar?",
       subtitle:
-        "O algoritmo do LinkedIn recompensa a consistencia acima de tudo. Mas para a maioria dos profissionais, manter-se consistente e a parte mais dificil.",
+        "O algoritmo do LinkedIn recompensa a consistência acima de tudo. Mas para a maioria dos profissionais, manter-se consistente é a parte mais difícil.",
       items: [
         {
           icon: "\u{1F629}",
           title: "Abre o LinkedIn, olha para o cursor e fecha o separador",
-          desc: "Tem ideias — algures na sua cabeca. Mas transformar um pensamento disperso num post bem estruturado parece um projeto de 45 minutos. Entao promete escrever amanha. E amanha torna-se na proxima semana.",
+          desc: "Tem ideias — algures na sua cabeça. Mas transformar um pensamento disperso num post bem estruturado parece um projeto de 45 minutos. Então promete escrever amanhã. E amanhã torna-se na próxima semana.",
         },
         {
           icon: "\u23F0",
-          title: "Escrever um unico post consome a manha toda",
-          desc: "Brainstorming, rascunho, edicao, duvidas sobre o gancho, reformatacao para mobile. Multiplique por 3 a 5 posts por semana e esta a gastar meio dia de trabalho so no LinkedIn. Todas as semanas.",
+          title: "Escrever um único post consome a manhã toda",
+          desc: "Brainstorming, rascunho, edição, dúvidas sobre o gancho, reformatação para mobile. Multiplique por 3 a 5 posts por semana e está a gastar meio dia de trabalho só no LinkedIn. Todas as semanas.",
         },
         {
           icon: "\u{1F4C9}",
-          title: "Duas boas semanas e depois silencio total",
-          desc: "Publica regularmente, ve alguma tracao, e depois chega uma semana intensa. Desaparece. Ao voltar, o alcance caiu — porque o algoritmo do LinkedIn penaliza as pausas.",
+          title: "Duas boas semanas e depois silêncio total",
+          desc: "Publica regularmente, vê alguma tração, e depois chega uma semana intensa. Desaparece. Ao voltar, o alcance caiu — porque o algoritmo do LinkedIn penaliza as pausas.",
         },
         {
           icon: "\u{1F937}",
-          title: "Nao sabe o que esta a funcionar",
-          desc: "Dedica-se a um post de que tem orgulho e obtem 14 impressoes. Outra pessoa publica uma historia simples e consegue milhares. Sem perceber o que o algoritmo recompensa, esta a adivinhar.",
+          title: "Não sabe o que está a funcionar",
+          desc: "Dedica-se a um post de que tem orgulho e obtém 14 impressões. Outra pessoa publica uma história simples e consegue milhares. Sem perceber o que o algoritmo recompensa, está a adivinhar.",
         },
       ],
     },
@@ -581,17 +581,17 @@ export const translations = {
         {
           icon: "\u26A1",
           title: "IA que escreve como um humano",
-          desc: "Introduza um tema. Obtenha dois posts polidos em menos de 30 segundos — formatos Storytelling e Business, cada um otimizado para o feed do LinkedIn. Edite ou publique tal como esta.",
+          desc: "Introduza um tema. Obtenha dois posts polidos em menos de 30 segundos — formatos Storytelling e Business, cada um otimizado para o feed do LinkedIn. Edite ou publique tal como está.",
         },
         {
           icon: "\u{1F4C5}",
-          title: "Agende uma semana inteira de uma so vez",
-          desc: "Crie os seus posts em lote na segunda-feira. Defina a data e hora de cada um. Siga com o seu dia sabendo que a sua presenca no LinkedIn funciona sozinha ate a proxima semana.",
+          title: "Agende uma semana inteira de uma só vez",
+          desc: "Crie os seus posts em lote na segunda-feira. Defina a data e hora de cada um. Siga com o seu dia sabendo que a sua presença no LinkedIn funciona sozinha até a próxima semana.",
         },
         {
           icon: "\u{1F4F2}",
-          title: "Publicacao com um clique",
-          desc: "Conecte a sua conta LinkedIn e publique diretamente pelo Posty. Sem trocar de app, sem surpresas de formatacao. Simplesmente funciona.",
+          title: "Publicação com um clique",
+          desc: "Conecte a sua conta LinkedIn e publique diretamente pelo Posty. Sem trocar de app, sem surpresas de formatação. Simplesmente funciona.",
         },
         {
           icon: "🧠",
@@ -606,20 +606,20 @@ export const translations = {
         {
           icon: "\u270D\uFE0F",
           title: "Controlo total, sempre",
-          desc: "Cada post e 100% editavel. Adicione as suas historias, troque exemplos, mude o angulo. A IA da-lhe a estrutura — voce torna-a pessoal.",
+          desc: "Cada post é 100% editável. Adicione as suas histórias, troque exemplos, mude o ângulo. A IA dá-lhe a estrutura — você torna-a pessoal.",
         },
       ],
     },
     beforeAfter: {
-      title: "A diferenca e a consistencia",
+      title: "A diferença é a consistência",
       before: {
         label: "Sem Posty",
         items: [
-          "Mais de 45 minutos para escrever um unico post",
-          "Uma ou duas publicacoes por mes — talvez",
-          "Olhar para um ecra em branco sem saber o que escrever",
+          "Mais de 45 minutos para escrever um único post",
+          "Uma ou duas publicações por mês — talvez",
+          "Olhar para um ecrã em branco sem saber o que escrever",
           "Sem um plano claro do que publicar a seguir",
-          "Sem ideia de porque alguns posts funcionam e outros nao",
+          "Sem ideia de porque alguns posts funcionam e outros não",
           "O LinkedIn parece uma tarefa que adia constantemente",
         ],
       },
@@ -627,25 +627,25 @@ export const translations = {
         label: "Com Posty",
         items: [
           "Um post pronto a publicar em 30 segundos",
-          "3 a 5 posts por semana, agendados com antecedencia",
-          "A IA gera ideias baseadas na sua industria",
-          "Posts construidos sobre padroes que geram engagement",
+          "3 a 5 posts por semana, agendados com antecedência",
+          "A IA gera ideias baseadas na sua indústria",
+          "Posts construídos sobre padrões que geram engagement",
           "Um calendário do que está publicado e do que vem a seguir",
           "O LinkedIn passa a ser um canal que consegue manter",
         ],
       },
     },
     pricing: {
-      title: "Precos claros e simples",
+      title: "Preços claros e simples",
       subtitle:
-        "Comece gratis. Passe ao proximo nivel quando estiver pronto. Cancele quando quiser — sem contratos.",
+        "Comece grátis. Passe ao próximo nível quando estiver pronto. Cancele quando quiser — sem contratos.",
       tiers: [
         {
-          plan: "Gratis",
+          plan: "Grátis",
           price: "0",
           period: "para sempre",
           features: ["Sem cartão de crédito","Escrita de posts com IA","Até 3 publicações por semana"],
-          cta: "Comecar",
+          cta: "Começar",
           highlight: false,
         },
         {
@@ -669,22 +669,22 @@ export const translations = {
     },
     faq: [
       {
-        question: "Como e que o Posty me ajuda a publicar regularmente?",
+        question: "Como é que o Posty me ajuda a publicar regularmente?",
         answer:
           "O Posty combina escrita com IA e agendamento. Pode gerar vários posts numa sessão, revê-los e agendar cada um para uma data e hora específicas, para que o seu ritmo de publicação não dependa de arranjar tempo todas as manhãs.",
       },
       {
-        question: "Posso criar conteudo em lote para a semana?",
+        question: "Posso criar conteúdo em lote para a semana?",
         answer:
           "Sim. Gere vários posts de uma vez, edite-os, agende-os e siga com a sua semana. Os seus posts saem nas horas que escolheu.",
       },
       {
-        question: "Que formatos de conteudo o Posty suporta?",
+        question: "Que formatos de conteúdo o Posty suporta?",
         answer:
-          "Cada ideia recebe duas versoes: Storytelling (pessoal, narrativa) e Business (baseada em dados, profissional). Tambem pode guiar a IA com instrucoes especificas para corresponder ao seu estilo ou pilares de conteudo.",
+          "Cada ideia recebe duas versões: Storytelling (pessoal, narrativa) e Business (baseada em dados, profissional). Também pode guiar a IA com instruções específicas para corresponder ao seu estilo ou pilares de conteúdo.",
       },
       {
-        question: "Qual e a diferenca entre o Posty e o ChatGPT?",
+        question: "Qual é a diferença entre o Posty e o ChatGPT?",
         answer:
           "O ChatGPT é uma ferramenta de uso geral. O Posty foi feito especificamente para o LinkedIn: guarda o contexto do seu negócio, estrutura os posts segundo o formato do LinkedIn e inclui publicação, agendamento e um fluxo de planeamento de conteúdo.",
       },
@@ -694,7 +694,7 @@ export const translations = {
           "O agendamento está disponível nos planos Pro e Max. O plano Free permite experimentar as funções de escrita antes de mudar de plano. Consulte a página de preços para a comparação completa.",
       },
     ],
-    breadcrumb: "Gerar conteudo LinkedIn",
+    breadcrumb: "Gerar conteúdo LinkedIn",
     internalLinks: [
       { label: "Gerador de Posts LinkedIn IA", href: "/ai-linkedin-post-generator" },
       { label: "Como escrever um post LinkedIn", href: "/write-linkedin-post" },
@@ -705,10 +705,10 @@ export const translations = {
     exploreMore: "Mais recursos",
     faqTitle: "Perguntas frequentes",
     finalCta: {
-      title: "A consistencia acumula-se",
+      title: "A consistência acumula-se",
       subtitle:
         "A visibilidade no LinkedIn constrói-se semana após semana. Deixe o Posty aprender o seu negócio e ajudá-lo a continuar presente.",
-      button: "Lance a sua estrategia de conteudo gratis",
+      button: "Lance a sua estratégia de conteúdo grátis",
     },
   },
   de: {
@@ -905,12 +905,12 @@ export const translations = {
     consistencyProblem: {
       title: "Ti suona familiare?",
       subtitle:
-        "LinkedIn premia la costanza sopra ogni cosa. Ma per la maggior parte dei professionisti, restare costanti e la parte piu difficile.",
+        "LinkedIn premia la costanza sopra ogni cosa. Ma per la maggior parte dei professionisti, restare costanti è la parte più difficile.",
       items: [
         {
           icon: "\u{1F629}",
           title: "Apri LinkedIn, fissi il cursore e chiudi la scheda",
-          desc: "Hai delle idee — da qualche parte nella tua testa. Ma trasformare un pensiero sparso in un post ben strutturato sembra un progetto da 45 minuti. Cosi prometti di scriverlo domani. E domani diventa la prossima settimana.",
+          desc: "Hai delle idee — da qualche parte nella tua testa. Ma trasformare un pensiero sparso in un post ben strutturato sembra un progetto da 45 minuti. Così prometti di scriverlo domani. E domani diventa la prossima settimana.",
         },
         {
           icon: "\u23F0",
@@ -920,7 +920,7 @@ export const translations = {
         {
           icon: "\u{1F4C9}",
           title: "Due buone settimane, poi silenzio radio",
-          desc: "Pubblichi con costanza per un po', vedi trazione, poi arriva una settimana intensa. Sparisci. Al ritorno, la tua portata e crollata — perche l'algoritmo di LinkedIn penalizza le pause.",
+          desc: "Pubblichi con costanza per un po', vedi trazione, poi arriva una settimana intensa. Sparisci. Al ritorno, la tua portata è crollata — perché l'algoritmo di LinkedIn penalizza le pause.",
         },
         {
           icon: "\u{1F937}",
@@ -937,12 +937,12 @@ export const translations = {
         {
           icon: "\u26A1",
           title: "IA che scrive come un essere umano",
-          desc: "Inserisci un argomento. Ottieni due post curati in meno di 30 secondi — formato Storytelling e Business, ciascuno ottimizzato per il feed LinkedIn. Modifica o pubblica cosi com'e.",
+          desc: "Inserisci un argomento. Ottieni due post curati in meno di 30 secondi — formato Storytelling e Business, ciascuno ottimizzato per il feed LinkedIn. Modifica o pubblica così com'è.",
         },
         {
           icon: "\u{1F4C5}",
           title: "Pianifica un'intera settimana in una sessione",
-          desc: "Crea i tuoi post in blocco il lunedi. Imposta data e ora per ciascuno. Vai via sapendo che la tua presenza LinkedIn funziona da sola fino alla prossima settimana.",
+          desc: "Crea i tuoi post in blocco il lunedì. Imposta data e ora per ciascuno. Vai via sapendo che la tua presenza LinkedIn funziona da sola fino alla prossima settimana.",
         },
         {
           icon: "\u{1F4F2}",
@@ -962,12 +962,12 @@ export const translations = {
         {
           icon: "\u270D\uFE0F",
           title: "Controllo totale, sempre",
-          desc: "Ogni post e modificabile al 100%. Aggiungi le tue storie, cambia gli esempi, modifica l'angolazione. L'IA ti da la struttura — tu la rendi personale.",
+          desc: "Ogni post è modificabile al 100%. Aggiungi le tue storie, cambia gli esempi, modifica l'angolazione. L'IA ti dà la struttura — tu la rendi personale.",
         },
       ],
     },
     beforeAfter: {
-      title: "La differenza e la costanza",
+      title: "La differenza è la costanza",
       before: {
         label: "Senza Posty",
         items: [
@@ -975,7 +975,7 @@ export const translations = {
           "Pubblichi una o due volte al mese — forse",
           "Fissare uno schermo vuoto senza sapere cosa scrivere",
           "Nessun piano chiaro su cosa pubblicare dopo",
-          "Nessuna idea del perche alcuni post funzionano e altri no",
+          "Nessuna idea del perché alcuni post funzionano e altri no",
           "LinkedIn sembra un compito che continui a rimandare",
         ],
       },

@@ -20,7 +20,7 @@ const content = {
   title: "Contenu généré par IA",
   shortText: "Assisté par l'intelligence artificielle",
   mainText:
-    "Les posts générés par POSTY sont des suggestions créées par l'intelligence artificielle. Nous vous recommandons de les personnaliser selon votre style et de les vérifier avant publication.",
+    "Les posts générés par Posty sont des suggestions créées par l'intelligence artificielle. Nous vous recommandons de les personnaliser selon votre style et de les vérifier avant publication.",
   details: [
     "L'IA est un outil d'assistance, pas un remplacement de votre expertise",
     "Vérifiez toujours les faits et informations mentionnées",

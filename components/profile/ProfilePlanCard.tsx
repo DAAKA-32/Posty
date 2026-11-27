@@ -17,7 +17,7 @@ export default function ProfilePlanCard({
   dailyLimit = 3,
   onUpgrade,
 }: ProfilePlanCardProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const plan = currentPlan ? getPlanConfig(currentPlan) : null;
   const isUnlimited = dailyLimit === -1;
   const usagePercentage = isUnlimited ? 0 : Math.min((dailyMessagesUsed / dailyLimit) * 100, 100);
@@ -91,8 +91,10 @@ export default function ProfilePlanCard({
         </div>
 
         {/* Plan badge */}
-        <span className={`px-3 py-1 text-xs font-medium rounded-full ${style.badge}`}>
-          {!currentPlan ? t.ui.noPlan : plan!.price.monthly.toFixed(2) + " EUR" + t.pricingCard.perMonth}
+        <span className={`shrink-0 whitespace-nowrap px-3 py-1 text-xs font-medium rounded-full ${style.badge}`}>
+          {!currentPlan
+            ? t.ui.noPlan
+            : new Intl.NumberFormat(language, { style: "currency", currency: "EUR" }).format(plan!.price.monthly) + t.pricingCard.perMonth}
         </span>
       </div>
 

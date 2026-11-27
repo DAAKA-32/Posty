@@ -271,26 +271,8 @@ export default function PricingPlanCard({
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-amber-400/80 to-transparent" />
         )}
 
-        {/* "Current plan" pill — authenticated surface only. */}
-        {isAction && isCurrentPlan && (
-          <span
-            className={`absolute right-5 top-5 z-10 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide shadow-sm ${
-              tier === "pro"
-                ? "bg-white/90 text-[#E8783C]"
-                : tier === "max"
-                  ? "bg-amber-100 text-amber-700 ring-1 ring-amber-300/60"
-                  : "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70"
-            }`}
-          >
-            <svg className="h-3 w-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-            </svg>
-            {t.pricingCard.current}
-          </span>
-        )}
-
         {/* ── Badge ── */}
-        <div className="mb-5 flex h-7 items-center">
+        <div className="mb-5 flex h-7 items-center gap-2">
           {isPro && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#E8783C] shadow-sm">
               <svg className="h-3 w-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
@@ -305,6 +287,23 @@ export default function PricingPlanCard({
                 <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.381z" clipRule="evenodd" />
               </svg>
               {t.pricingCard.mostPowerful}
+            </span>
+          )}
+          {/* "Current plan" pill — authenticated surface only. */}
+          {isAction && isCurrentPlan && (
+            <span
+              className={`ml-auto shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide shadow-sm ${
+                tier === "pro"
+                  ? "bg-white/90 text-[#E8783C]"
+                  : tier === "max"
+                    ? "bg-amber-100 text-amber-700 ring-1 ring-amber-300/60"
+                    : "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70"
+              }`}
+            >
+              <svg className="h-3 w-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              {t.pricingCard.current}
             </span>
           )}
         </div>

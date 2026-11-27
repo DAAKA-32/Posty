@@ -48,7 +48,7 @@ function MobileStrategistPortal({ children }: { children: React.ReactNode }) {
       data-mobile-page-portal=""
       className="lg:hidden fixed left-0 right-0 bottom-0 z-30 flex flex-col overflow-hidden"
       style={{
-        top: "calc(env(safe-area-inset-top, 0px) + 56px)",
+        top: "calc(env(safe-area-inset-top, 0px) + 56px + var(--mobile-banner-h, 0px))",
         // The virtual keyboard shrinks the visual viewport but not the layout
         // viewport: pad the bottom so the composer stays above the keyboard.
         paddingBottom: keyboardHeight > 0 ? keyboardHeight : "env(safe-area-inset-bottom, 0px)",

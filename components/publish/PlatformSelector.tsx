@@ -119,7 +119,7 @@ export default function PlatformSelector({
                 if (onConnectRequest) {
                   onConnectRequest(platform.id);
                 } else {
-                  toast.info(`Connecte d'abord ${platform.name} dans Paramètres`);
+                  toast.info(`Connectez d'abord ${platform.name} dans les Paramètres`);
                 }
               }}
               className={`relative flex min-w-0 flex-col items-center gap-1 rounded-2xl border px-0.5 py-2 transition-[border-color,background-color,box-shadow,transform] duration-200 active:scale-[0.97] md:px-1 md:py-2.5 [@media(max-height:760px)]:md:py-2 ${

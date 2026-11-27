@@ -303,6 +303,22 @@ export default function MainLayout({
   })() : "";
 
   const prefersReducedMotion = useReducedMotion();
+
+  // Publish the banner stack height for the mobile page portals (see below).
+  const bannerStackRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = bannerStackRef.current;
+    const root = document.documentElement;
+    if (!el) return;
+    const update = () => root.style.setProperty("--mobile-banner-h", `${el.offsetHeight}px`);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--mobile-banner-h");
+    };
+  }, []);
   const { refreshScheduledPosts } = useScheduling();
   const { connection: linkedInConnection } = useLinkedIn();
   const { connection: facebookConnection } = useFacebook();
@@ -1062,7 +1078,7 @@ export default function MainLayout({
                                 <span className={`truncate flex-1 group-hover:translate-x-0.5 transition-transform duration-200 ${
                                   isActive ? "font-semibold" : ""
                                 }`}>
-                                  {(post.title || post.prompt).slice(0, 25)}{(post.title || post.prompt).length > 25 ? "..." : ""}
+                                  {post.title || post.prompt}
                                 </span>
                               </Link>
                               <div className="absolute right-1 top-1/2 -translate-y-1/2 shrink-0 z-10">
@@ -1199,11 +1215,18 @@ export default function MainLayout({
           />
         )}
 
-        {/* Trial / Guarantee Banner */}
-        {!isStrategistPage && <TrialBanner />}
+        {/* Trial / Guarantee + Quota banners. On mobile several pages render
+            in a fixed portal that starts right under the header; the height
+            of this block is published as --mobile-banner-h so those portals
+            start below the banners instead of covering them (and their
+            buttons). */}
+        <div ref={bannerStackRef} className="shrink-0">
+          {/* Trial / Guarantee Banner */}
+          {!isStrategistPage && <TrialBanner />}
 
-        {/* Quota Usage Banner (Free + Pro plans) */}
-        {!isStrategistPage && <UsageBanner className="px-3 sm:px-4 pt-2" />}
+          {/* Quota Usage Banner (Free + Pro plans) */}
+          {!isStrategistPage && <UsageBanner className="px-3 sm:px-4 pt-2" />}
+        </div>
 
         {/* Page Content - No scroll on mobile (children handle scroll), scroll on desktop.
             delay={0} so the shell's children appear in lockstep with the shell

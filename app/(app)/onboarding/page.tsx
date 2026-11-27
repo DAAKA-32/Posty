@@ -664,15 +664,15 @@ export default function OnboardingPage() {
                   <h1 className="text-2xl sm:text-3xl [@media(max-height:700px)]:text-xl font-bold text-gray-900 mb-2 [@media(max-height:700px)]:mb-1">
                     {(t.onboarding as unknown as Record<string, string>)[stepConfig.titleKey]}
                   </h1>
-                  <p className="text-gray-400 text-sm sm:text-base [@media(max-height:640px)]:hidden">
+                  <p className="text-gray-500 text-sm sm:text-base [@media(max-height:640px)]:hidden">
                     {(t.onboarding as unknown as Record<string, string>)[stepConfig.subtitleKey]}
                     {stepConfig.type === "multi-select" && (
                       <span className="block text-xs text-primary/70 mt-1 font-medium [@media(max-height:760px)]:hidden">{(t.onboarding as unknown as Record<string, string>).multiSelectHint}</span>
                     )}
                   </p>
-                  <p className="mt-3 text-xs text-gray-400/80 flex items-center justify-center gap-1 [@media(max-height:760px)]:hidden">
-                    <span>✦</span>
-                    <span>{(t.onboarding as unknown as Record<string, string>).aiInfoNote}</span>
+                  <p className="mt-3 text-xs text-gray-500 flex items-start justify-center gap-1.5 [@media(max-height:760px)]:hidden">
+                    <span aria-hidden="true" className="text-primary">✦</span>
+                    <span className="max-w-sm">{(t.onboarding as unknown as Record<string, string>).aiInfoNote}</span>
                   </p>
                 </div>
 
@@ -697,7 +697,7 @@ export default function OnboardingPage() {
                     const selectedArr = (currentValue as string[]) || [];
                     return (
                       <div className="flex min-h-full flex-col">
-                        <div className="grid flex-1 grid-cols-2 auto-rows-[minmax(48px,76px)] content-evenly gap-x-2.5 gap-y-2 sm:gap-x-3">
+                        <div className="grid grid-cols-2 auto-rows-[minmax(48px,64px)] content-start gap-2 sm:gap-2.5">
                           {stepOptions.map((option, i) => {
                             const isSelected = selectedArr.includes(option);
                             return (
@@ -758,7 +758,7 @@ export default function OnboardingPage() {
                     );
                   })()
                 ) : (
-                  <div className="grid min-h-full grid-cols-2 auto-rows-[minmax(56px,92px)] content-center gap-x-2.5 gap-y-[clamp(10px,2.6dvh,24px)] sm:gap-x-3">
+                  <div className="grid grid-cols-2 auto-rows-[minmax(56px,72px)] content-start gap-2.5 sm:gap-3">
                     {stepOptions.map((option, i) => {
                       const isSelected = (currentValue as string) === option;
                       return (

@@ -717,7 +717,7 @@ function MobileHistoryPortal({ children }: { children: React.ReactNode }) {
         // (rendered in <body>, z-30) wins over MainLayout's tree (which
         // has no explicit z on its root), trapping all clicks even on
         // the z-[60] header.
-        top: "calc(env(safe-area-inset-top, 0px) + 56px)",
+        top: "calc(env(safe-area-inset-top, 0px) + 56px + var(--mobile-banner-h, 0px))",
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
       }}
     >

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 // Contextual messages that show what POSTY is doing
 export const TYPING_CONTEXTS = {
-  default: "POSTY réfléchit",
+  default: "Posty réfléchit",
   analyzing: "J'analyse ton idée",
   creating: "Je crée deux versions pour toi",
   storytelling: "Je travaille sur la version storytelling",

@@ -328,8 +328,6 @@ function SettingsContent() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8 xl:mb-10 relative"
         >
-          {/* Subtle gradient background */}
-          <div className="absolute -inset-4 bg-gradient-to-r from-primary/5 via-transparent to-accent/5 rounded-2xl pointer-events-none" />
           <div className="relative">
             <h1 className="text-2xl xl:text-3xl font-bold text-silver-shimmer dark:text-white mb-1">
               {t.settings.title}

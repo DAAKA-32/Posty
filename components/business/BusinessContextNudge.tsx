@@ -7,7 +7,7 @@
  */
 
 import { useMemo, useState } from "react";
-import { Building2 } from "lucide-react";
+import { Building2, ChevronRight } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { businessCompleteness, normalizeBusinessProfile } from "@/lib/business/profile";
@@ -35,10 +35,11 @@ export default function BusinessContextNudge() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mb-4 inline-flex items-center gap-2 min-h-[44px] px-3 text-sm text-text-secondary hover:text-text-primary underline-offset-4 hover:underline"
+        className="group mb-4 inline-flex max-w-full items-center gap-2 min-h-[44px] rounded-full border border-gray-200/80 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] backdrop-blur-[10px] pl-3 pr-2.5 py-2 text-left text-sm text-text-secondary hover:text-text-primary hover:bg-white dark:hover:bg-white/[0.07] shadow-sm transition-colors"
       >
-        <Building2 aria-hidden className="w-4 h-4" />
-        {language === "fr" ? LABEL.fr : LABEL.en}
+        <Building2 aria-hidden className="w-4 h-4 shrink-0 text-primary" />
+        <span className="min-w-0">{language === "fr" ? LABEL.fr : LABEL.en}</span>
+        <ChevronRight aria-hidden className="w-4 h-4 shrink-0 text-text-muted transition-transform group-hover:translate-x-0.5" />
       </button>
       <BusinessProfileModal isOpen={open} onClose={() => setOpen(false)} />
     </>

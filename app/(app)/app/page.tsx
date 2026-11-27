@@ -1439,7 +1439,7 @@ function AppContent() {
                                       className="w-full h-full object-contain"
                                     />
                                   </div>
-                                  <span className="text-xs text-text-muted font-medium">POSTY</span>
+                                  <span className="text-xs text-text-muted font-medium">Posty</span>
                                 </div>
                                 <ModernAIResponsePair
                                   storytellingResponse={{
@@ -1490,7 +1490,7 @@ function AppContent() {
                                     className="w-full h-full object-contain"
                                   />
                                 </div>
-                                <span className="text-xs text-text-muted font-medium">POSTY</span>
+                                <span className="text-xs text-text-muted font-medium">Posty</span>
                               </div>
 
                               {/* Conversational (Support / ASSISTANCE) replies render as plain
@@ -1675,7 +1675,7 @@ function AppContent() {
                                     className="w-full h-full object-contain"
                                   />
                                 </div>
-                                <span className="text-xs text-text-muted font-medium">POSTY</span>
+                                <span className="text-xs text-text-muted font-medium">Posty</span>
                               </div>
                               <ActionConfirmCard
                                 action={action}
@@ -2341,7 +2341,7 @@ function MobileAppPortal({ children }: { children: React.ReactNode }) {
       data-mobile-page-portal=""
       className="lg:hidden fixed left-0 right-0 bottom-0 z-30 overflow-hidden"
       style={{
-        top: "calc(env(safe-area-inset-top, 0px) + 56px)",
+        top: "calc(env(safe-area-inset-top, 0px) + 56px + var(--mobile-banner-h, 0px))",
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
       }}
     >

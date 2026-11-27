@@ -878,8 +878,7 @@ export default function SlideMenu({ isOpen, onClose, posts = [], onPostUpdate }:
                                   <span className={`truncate flex-1 group-hover:translate-x-0.5 transition-transform duration-200 ${
                                     isActive ? "font-semibold" : ""
                                   }`}>
-                                    {(post.title || post.prompt).slice(0, 25)}
-                                    {(post.title || post.prompt).length > 25 ? "..." : ""}
+                                    {post.title || post.prompt}
                                   </span>
                                 </Link>
                                 <div className="absolute right-1 top-1/2 -translate-y-1/2 shrink-0 z-10">

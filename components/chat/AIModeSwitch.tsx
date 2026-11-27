@@ -25,6 +25,7 @@ import StrategistMark from "@/components/strategist/StrategistMark";
 import { useStrategistDrawer } from "@/contexts/StrategistDrawerContext";
 import { isStrategistEnabled } from "@/lib/config/feature-flags";
 import { useStrategistEligibility } from "@/hooks/strategist/useStrategistEligibility";
+import { useLanguage } from "@/contexts/LanguageContext";
 import {
   menuContainerVariants,
   menuRowVariants,
@@ -46,11 +47,17 @@ interface ModeMeta {
   halo: string;
 }
 
+// Row descriptions, FR + EN like the mobile selector (other locales → EN).
+const DESCRIPTIONS = {
+  fr: { posts: "Posts, visuels : l'IA détecte l'intention", support: "Conseils, idées, questions", strategist: "Agent marketing autonome" },
+  en: { posts: "Posts and visuals: Posty detects what you need", support: "Tips, ideas, questions", strategist: "Autonomous marketing agent" },
+} as const;
+
 const MODE_META: Record<AIMode, ModeMeta> = {
   posts: {
     Icon: PenLine,
     label: "Posts",
-    description: "Posts, visuels — l'IA détecte l'intention",
+    description: "",
     accent: "text-primary",
     activeBg: "bg-primary/15",
     halo: "bg-primary/20",
@@ -58,7 +65,7 @@ const MODE_META: Record<AIMode, ModeMeta> = {
   support: {
     Icon: HelpCircle,
     label: "Support",
-    description: "Conseils, idées, questions",
+    description: "",
     accent: "text-emerald-600 dark:text-emerald-400",
     activeBg: "bg-emerald-500/15",
     halo: "bg-emerald-500/20",
@@ -109,7 +116,10 @@ export default function AIModeSwitch({
     };
   }, [open]);
 
-  const current = MODE_META[mode];
+  const { t, language } = useLanguage();
+  const desc = DESCRIPTIONS[language === "fr" ? "fr" : "en"];
+  const metaFor = (m: AIMode): ModeMeta => ({ ...MODE_META[m], description: desc[m] });
+  const current = metaFor(mode);
   const CurrentIcon = current.Icon;
 
   const handleModeSelect = (next: AIMode) => {
@@ -220,12 +230,12 @@ export default function AIModeSwitch({
             "
           >
             <MenuRow
-              meta={MODE_META.posts}
+              meta={metaFor("posts")}
               active={mode === "posts"}
               onClick={() => handleModeSelect("posts")}
             />
             <MenuRow
-              meta={MODE_META.support}
+              meta={metaFor("support")}
               active={mode === "support"}
               onClick={() => handleModeSelect("support")}
             />
@@ -233,8 +243,8 @@ export default function AIModeSwitch({
               <MenuRow
                 meta={{
                   Icon: StrategistMark,
-                  label: "Strategist",
-                  description: "Agent marketing autonome",
+                  label: t.nav.strategist,
+                  description: desc.strategist,
                   accent: "text-amber-600 dark:text-amber-400",
                   activeBg: "bg-amber-500/15",
                   halo: "bg-amber-500/20",

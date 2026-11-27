@@ -151,89 +151,89 @@ export const translations = {
     heroTitle: "Piquez ces templates de posts",
     heroTitleHighlight: "LinkedIn",
     heroSubtitle:
-      "Les posts LinkedIn les plus performants suivent des schemas previsibles. Voici les cinq formats qui generent systematiquement le plus d'engagement — avec des templates a adapter des aujourd'hui.",
-    ctaPrimary: "Generez vos posts avec l'IA",
+      "Les posts LinkedIn les plus performants suivent des schémas prévisibles. Voici les cinq formats qui génèrent systématiquement le plus d'engagement — avec des templates à adapter dès aujourd'hui.",
+    ctaPrimary: "Générez vos posts avec l'IA",
     ctaSecondary: "Parcourir les templates",
     templates: {
-      title: "Cinq formats qui marchent a tous les coups",
+      title: "Cinq formats qui marchent à tous les coups",
       subtitle:
-        "Aucun format ne fonctionne a chaque fois. Les meilleures strategies LinkedIn alternent entre les cinq pour garder votre fil frais et votre audience engagee.",
+        "Aucun format ne fonctionne à chaque fois. Les meilleures stratégies LinkedIn alternent entre les cinq pour garder votre fil frais et votre audience engagée.",
       items: [
         {
           category: "L'histoire personnelle",
           emoji: "\u{1F4D6}",
-          why: "On se connecte aux personnes, pas aux marques. Une histoire vraie — un echec, un tournant, une lecon difficile — coupe a travers le bruit parce qu'elle semble authentique. L'arc narratif (contexte, tension, resolution, enseignement) maintient l'attention de la premiere a la derniere ligne.",
+          why: "On se connecte aux personnes, pas aux marques. Une histoire vraie — un échec, un tournant, une leçon difficile — coupe à travers le bruit parce qu'elle semble authentique. L'arc narratif (contexte, tension, résolution, enseignement) maintient l'attention de la première à la dernière ligne.",
           template:
-            "[Accroche forte et inattendue qui suscite la curiosite]\n\nIl y a trois ans, j'ai [situation ou defi concret].\n\nTout le monde me disait de [conseil conventionnel].\n\nA la place, j'ai [ce que vous avez fait].\n\nVoici ce qui s'est passe :\n\n[Resultat concret avec chiffres ou details]\n\nLa lecon ?\n\n[Un enseignement clair et actionnable]\n\nCa m'a appris que [principe plus large].\n\nSi vous vivez quelque chose de similaire :\n\u2192 [Conseil 1]\n\u2192 [Conseil 2]\n\u2192 [Conseil 3]\n\n[Question invitant le lecteur a partager son experience]",
+            "[Accroche forte et inattendue qui suscite la curiosité]\n\nIl y a trois ans, j'ai [situation ou défi concret].\n\nTout le monde me disait de [conseil conventionnel].\n\nÀ la place, j'ai [ce que vous avez fait].\n\nVoici ce qui s'est passé :\n\n[Résultat concret avec chiffres ou détails]\n\nLa leçon ?\n\n[Un enseignement clair et actionnable]\n\nÇa m'a appris que [principe plus large].\n\nSi vous vivez quelque chose de similaire :\n\u2192 [Conseil 1]\n\u2192 [Conseil 2]\n\u2192 [Conseil 3]\n\n[Question invitant le lecteur à partager son expérience]",
           example:
-            "J'ai ete recale a 47 entretiens en 3 mois. Chaque refus semblait personnel. Mais le refus n°48 a tout change — cette entreprise est devenue l'endroit ou je suis passe d'analyste junior a VP en 4 ans. La bonne opportunite se moque des 47 qui l'ont precedee.",
+            "J'ai été recalé à 47 entretiens en 3 mois. Chaque refus semblait personnel. Mais le refus n°48 a tout changé — cette entreprise est devenue l'endroit où je suis passé d'analyste junior à VP en 4 ans. La bonne opportunité se moque des 47 qui l'ont précédée.",
         },
         {
-          category: "L'insight chiffre",
+          category: "L'insight chiffré",
           emoji: "\u{1F4CA}",
-          why: "Les chiffres construisent la credibilite. Quand vous combinez une statistique surprenante avec votre propre analyse, vous vous positionnez comme quelqu'un qui apporte des preuves — pas juste des opinions. Ces posts sont sauvegardes et partages parce qu'ils contiennent des informations de reference.",
+          why: "Les chiffres construisent la crédibilité. Quand vous combinez une statistique surprenante avec votre propre analyse, vous vous positionnez comme quelqu'un qui apporte des preuves — pas juste des opinions. Ces posts sont sauvegardés et partagés parce qu'ils contiennent des informations de référence.",
           template:
-            "[Statistique surprenante en accroche]\n\nLa plupart des gens pensent que [idee recue].\n\nLes donnees disent le contraire :\n\n\u{1F4CA} [Stat 1 + ce que ca signifie]\n\u{1F4CA} [Stat 2 + ce que ca signifie]\n\u{1F4CA} [Stat 3 + ce que ca signifie]\n\nCe que ca implique pour [votre secteur] :\n\n[Votre analyse — 2-3 phrases]\n\nVoici ce que je fais differemment :\n\n1. [Action 1]\n2. [Action 2]\n3. [Action 3]\n\n[Demandez l'avis des lecteurs]",
+            "[Statistique surprenante en accroche]\n\nLa plupart des gens pensent que [idée reçue].\n\nLes données disent le contraire :\n\n\u{1F4CA} [Stat 1 + ce que ça signifie]\n\u{1F4CA} [Stat 2 + ce que ça signifie]\n\u{1F4CA} [Stat 3 + ce que ça signifie]\n\nCe que ça implique pour [votre secteur] :\n\n[Votre analyse — 2-3 phrases]\n\nVoici ce que je fais différemment :\n\n1. [Action 1]\n2. [Action 2]\n3. [Action 3]\n\n[Demandez l'avis des lecteurs]",
           example:
             "Les acheteurs se renseignent bien avant de parler à un commercial. Si votre contenu LinkedIn répond à leurs questions, vous faites partie de cette recherche. Les entreprises qui investissent dans un contenu utile aujourd'hui animeront les conversations de demain.",
         },
         {
           category: "Le lanceur de conversation",
           emoji: "\u2753",
-          why: "Les questions abaissent la barriere a l'engagement. Repondre a une question semble plus facile que de rediger un commentaire original — et l'algorithme LinkedIn recompense fortement la velocite des commentaires. Des posts courts et incisifs bases sur une question touchent souvent bien plus de monde qu'on ne l'imagine.",
+          why: "Les questions abaissent la barrière à l'engagement. Répondre à une question semble plus facile que de rédiger un commentaire original — et l'algorithme LinkedIn récompense fortement la vélocité des commentaires. Des posts courts et incisifs basés sur une question touchent souvent bien plus de monde qu'on ne l'imagine.",
           template:
-            "[Question stimulante]\n\nJ'y reflechis beaucoup en ce moment.\n\n[Contexte : 2-3 phrases sur pourquoi ca vous importe]\n\nMon point de vue :\n\n[Votre reponse honnete en 3-4 phrases]\n\nMais des gens brillants ne sont pas d'accord.\n\nCertains disent [perspective 1].\nD'autres affirment [perspective 2].\n\nJ'aimerais connaitre votre avis :\n\n[Reformulez ou precisez la question]\n\nPartagez votre reponse ci-dessous.",
+            "[Question stimulante]\n\nJ'y réfléchis beaucoup en ce moment.\n\n[Contexte : 2-3 phrases sur pourquoi ça vous importe]\n\nMon point de vue :\n\n[Votre réponse honnête en 3-4 phrases]\n\nMais des gens brillants ne sont pas d'accord.\n\nCertains disent [perspective 1].\nD'autres affirment [perspective 2].\n\nJ'aimerais connaître votre avis :\n\n[Reformulez ou précisez la question]\n\nPartagez votre réponse ci-dessous.",
           example:
-            "Quelle est la meilleure decision de carriere que vous ayez jamais prise ? Pas la plus evidente — la petite decision, presque invisible, qui a tout change silencieusement. Pour moi, c'etait d'accepter un cafe avec quelqu'un deux niveaux au-dessus. Ces 30 minutes ont redessine toute ma trajectoire.",
+            "Quelle est la meilleure décision de carrière que vous ayez jamais prise ? Pas la plus évidente — la petite décision, presque invisible, qui a tout changé silencieusement. Pour moi, c'était d'accepter un café avec quelqu'un deux niveaux au-dessus. Ces 30 minutes ont redessiné toute ma trajectoire.",
         },
         {
-          category: "La liste numerotee",
+          category: "La liste numérotée",
           emoji: "\u{1F4CB}",
-          why: "Les listes sont lisibles d'un coup d'oeil — crucial quand la majorite de la lecture LinkedIn se fait sur mobile. Elles offrent une valeur concentree dans un format digestible et sont souvent sauvegardees comme reference.",
+          why: "Les listes sont lisibles d'un coup d'oeil — crucial quand la majorité de la lecture LinkedIn se fait sur mobile. Elles offrent une valeur concentrée dans un format digestible et sont souvent sauvegardées comme référence.",
           template:
-            "[Nombre] [sujet] qui [benefice] :\n\n(Tire de [votre experience])\n\n1. [Element + une ligne]\n2. [Element + une ligne]\n3. [Element + une ligne]\n4. [Element + une ligne]\n5. [Element + une ligne]\n\nCelui qui a tout change pour moi ? Le n°[X].\n\n[Courte histoire — 2-3 phrases]\n\nLequel vous parle le plus ?\n\nSauvegardez pour plus tard \u2192",
+            "[Nombre] [sujet] qui [bénéfice] :\n\n(Tiré de [votre expérience])\n\n1. [Élément + une ligne]\n2. [Élément + une ligne]\n3. [Élément + une ligne]\n4. [Élément + une ligne]\n5. [Élément + une ligne]\n\nCelui qui a tout changé pour moi ? Le n°[X].\n\n[Courte histoire — 2-3 phrases]\n\nLequel vous parle le plus ?\n\nSauvegardez pour plus tard \u2192",
           example:
-            "7 choses que j'aurais aime savoir avant mon premier poste de manager : 1) Votre job n'est plus de faire le travail — c'est de permettre aux autres de donner le meilleur d'eux-memes. 2) Le feedback que vous redoutez le plus est souvent le plus important. 3) Le silence en reunion ne signifie pas accord. 4) Votre agenda reflete vos priorites, pas votre to-do list.",
+            "7 choses que j'aurais aimé savoir avant mon premier poste de manager : 1) Votre job n'est plus de faire le travail — c'est de permettre aux autres de donner le meilleur d'eux-mêmes. 2) Le feedback que vous redoutez le plus est souvent le plus important. 3) Le silence en réunion ne signifie pas accord. 4) Votre agenda reflète vos priorités, pas votre to-do list.",
         },
         {
           category: "La prise de position",
           emoji: "\u{1F525}",
-          why: "Remettre en question une croyance populaire fait parler. L'accord fort et le desaccord fort generent tous deux des commentaires — et les commentaires sont le signal principal que l'algorithme utilise pour distribuer votre post. La cle : etre reflechi, pas incendiaire.",
+          why: "Remettre en question une croyance populaire fait parler. L'accord fort et le désaccord fort génèrent tous deux des commentaires — et les commentaires sont le signal principal que l'algorithme utilise pour distribuer votre post. La clé : être réfléchi, pas incendiaire.",
           template:
-            "Opinion impopulaire : [Votre prise de position]\n\nJe sais que ca risque de faire reagir.\n\nMais laissez-moi m'expliquer.\n\n[La pensee dominante]\n\nLe probleme :\n\n\u2192 [Raison 1]\n\u2192 [Raison 2]\n\u2192 [Raison 3]\n\nCe qui fonctionne a la place :\n\n[Votre alternative — 2-3 phrases avec un exemple concret]\n\nJe ne dis pas que [la pensee dominante] a toujours tort.\n\nMais d'apres mon experience, [conclusion nuancee].\n\nEst-ce que je me trompe ? Dites-moi pourquoi.",
+            "Opinion impopulaire : [Votre prise de position]\n\nJe sais que ça risque de faire réagir.\n\nMais laissez-moi m'expliquer.\n\n[La pensée dominante]\n\nLe problème :\n\n\u2192 [Raison 1]\n\u2192 [Raison 2]\n\u2192 [Raison 3]\n\nCe qui fonctionne à la place :\n\n[Votre alternative — 2-3 phrases avec un exemple concret]\n\nJe ne dis pas que [la pensée dominante] a toujours tort.\n\nMais d'après mon expérience, [conclusion nuancée].\n\nEst-ce que je me trompe ? Dites-moi pourquoi.",
           example:
-            "Opinion impopulaire : les events de networking sont l'un des pires moyens de construire des relations professionnelles. Echanger des cartes avec 50 inconnus ne vous apprend rien sur aucun d'entre eux. J'ai bati mes connexions les plus precieuses en commentant de maniere reflechie les posts de 5 personnes chaque jour pendant 6 mois.",
+            "Opinion impopulaire : les events de networking sont l'un des pires moyens de construire des relations professionnelles. Échanger des cartes avec 50 inconnus ne vous apprend rien sur aucun d'entre eux. J'ai bâti mes connexions les plus précieuses en commentant de manière réfléchie les posts de 5 personnes chaque jour pendant 6 mois.",
         },
       ],
     },
     whyTheseWork: {
       title: "Pourquoi ces formats fonctionnent",
       subtitle:
-        "Ce ne sont pas des structures aleatoires. Elles s'appuient sur la facon dont l'algorithme LinkedIn distribue le contenu et dont les gens lisent sur leur telephone.",
+        "Ce ne sont pas des structures aléatoires. Elles s'appuient sur la façon dont l'algorithme LinkedIn distribue le contenu et dont les gens lisent sur leur téléphone.",
       items: [
         {
-          title: "Ils decrochent le clic « Voir plus »",
-          desc: "LinkedIn tronque les posts apres ~3 lignes. Chaque template s'ouvre avec une accroche qui cree assez de curiosite pour gagner ce clic. Le clic signale l'interet a l'algorithme, qui montre ensuite le post a plus de monde.",
+          title: "Ils décrochent le clic « Voir plus »",
+          desc: "LinkedIn tronque les posts après ~3 lignes. Chaque template s'ouvre avec une accroche qui crée assez de curiosité pour gagner ce clic. Le clic signale l'intérêt à l'algorithme, qui montre ensuite le post à plus de monde.",
         },
         {
           title: "L'espace blanc les rend lisibles",
-          desc: "Des paragraphes courts et des sauts de ligne gardent les posts lisibles sur mobile — ou plus de 60 % de la lecture LinkedIn se fait. Un post lisible est lu jusqu'au bout. Un post lu jusqu'au bout genere de l'engagement.",
+          desc: "Des paragraphes courts et des sauts de ligne gardent les posts lisibles sur mobile — où plus de 60 % de la lecture LinkedIn se fait. Un post lisible est lu jusqu'au bout. Un post lu jusqu'au bout génère de l'engagement.",
         },
         {
-          title: "La precision bat la generalite",
-          desc: "Chaque template reserve une place pour des details concrets — vrais chiffres, exemples reels, frameworks specifiques. Les conseils vagues sont ignores. Le contenu precis est sauvegarde.",
+          title: "La précision bat la généralité",
+          desc: "Chaque template réserve une place pour des détails concrets — vrais chiffres, exemples réels, frameworks spécifiques. Les conseils vagues sont ignorés. Le contenu précis est sauvegardé.",
         },
         {
-          title: "Ils se terminent par un declencheur d'engagement",
-          desc: "Chaque template se conclut par une question ou un CTA qui rend le commentaire naturel. La velocite des commentaires dans la premiere heure est le facteur le plus determinant dans la distribution de votre post.",
+          title: "Ils se terminent par un déclencheur d'engagement",
+          desc: "Chaque template se conclut par une question ou un CTA qui rend le commentaire naturel. La vélocité des commentaires dans la première heure est le facteur le plus déterminant dans la distribution de votre post.",
         },
       ],
     },
     generateOwn: {
-      title: "Les templates sont un point de depart. L'IA va plus loin.",
+      title: "Les templates sont un point de départ. L'IA va plus loin.",
       paragraphs: [
         "Remplir un template demande encore de l'énergie créative et du temps. Posty applique ces schémas pour vous, en partant de ce qu'il sait de votre activité : votre offre, votre audience et votre angle.",
-        "Les memes structures eprouvees. Sans la partie « fixer un ecran vide ».",
+        "Les mêmes structures éprouvées. Sans la partie « fixer un écran vide ».",
       ],
       button: "Essayer Posty AI gratuitement",
     },
@@ -241,46 +241,46 @@ export const translations = {
       {
         question: "Puis-je copier ces templates mot pour mot ?",
         answer:
-          "Utilisez-les comme des frameworks, pas des scripts. La structure — placement de l'accroche, longueur des paragraphes, positionnement du CTA — doit rester proche du template. Mais inserez vos propres histoires, donnees et exemples. C'est ce qui rend le post unique.",
+          "Utilisez-les comme des frameworks, pas des scripts. La structure — placement de l'accroche, longueur des paragraphes, positionnement du CTA — doit rester proche du template. Mais insérez vos propres histoires, données et exemples. C'est ce qui rend le post unique.",
       },
       {
-        question: "Quel format genere le plus d'engagement ?",
+        question: "Quel format génère le plus d'engagement ?",
         answer:
-          "Les histoires personnelles performent systematiquement le mieux en engagement brut. Mais le meilleur format depend de votre objectif : les posts chiffres construisent l'autorite, les questions generent des commentaires, les listes sont sauvegardees. Un mix equilibre des cinq est la meilleure strategie.",
+          "Les histoires personnelles performent systématiquement le mieux en engagement brut. Mais le meilleur format dépend de votre objectif : les posts chiffrés construisent l'autorité, les questions génèrent des commentaires, les listes sont sauvegardées. Un mix équilibré des cinq est la meilleure stratégie.",
       },
       {
-        question: "Quelle longueur ideale pour un post LinkedIn ?",
+        question: "Quelle longueur idéale pour un post LinkedIn ?",
         answer:
-          "Entre 150 et 300 mots, c'est le point ideal. Assez long pour apporter de la valeur, assez court pour que les gens lisent jusqu'au bout. En dessous de 100 mots, ca semble superficiel. Au-dela de 500, la majorite decroche avant le CTA.",
+          "Entre 150 et 300 mots, c'est le point idéal. Assez long pour apporter de la valeur, assez court pour que les gens lisent jusqu'au bout. En dessous de 100 mots, ça semble superficiel. Au-delà de 500, la majorité décroche avant le CTA.",
       },
       {
         question: "Faut-il utiliser des emojis dans ses posts LinkedIn ?",
         answer:
-          "Avec parcimonie. Un ou deux emojis bien places ajoutent de l'interet visuel. Les murs d'emojis font peu professionnel. Utilisez-les pour les listes ou pour attirer l'attention sur un point cle — pas comme decoration.",
+          "Avec parcimonie. Un ou deux emojis bien placés ajoutent de l'intérêt visuel. Les murs d'emojis font peu professionnel. Utilisez-les pour les listes ou pour attirer l'attention sur un point clé — pas comme décoration.",
       },
       {
-        question: "Comment developper son propre style redactionnel ?",
+        question: "Comment développer son propre style rédactionnel ?",
         answer:
-          "Etudiez les createurs que vous admirez et identifiez ce qui vous plait concretement dans leur style. Puis experimentez avec differents tons et formats. Votre voix emerge par la pratique, pas par la planification. Posty peut accelerer le processus en generant plusieurs versions de la meme idee pour voir quelle voix vous correspond.",
+          "Étudiez les créateurs que vous admirez et identifiez ce qui vous plaît concrètement dans leur style. Puis expérimentez avec différents tons et formats. Votre voix émerge par la pratique, pas par la planification. Posty peut accélérer le processus en générant plusieurs versions de la même idée pour voir quelle voix vous correspond.",
       },
     ],
     breadcrumb: "Exemples de Posts LinkedIn",
     templateStructure: "Structure du Template",
     exampleInAction: "Exemple en Action",
     internalLinks: [
-      { label: "Generateur de Posts LinkedIn IA", href: "/ai-linkedin-post-generator" },
-      { label: "Comment ecrire un post LinkedIn", href: "/write-linkedin-post" },
-      { label: "Idees de posts LinkedIn", href: "/linkedin-post-ideas" },
-      { label: "Generer du contenu LinkedIn", href: "/generate-linkedin-content" },
+      { label: "Générateur de Posts LinkedIn IA", href: "/ai-linkedin-post-generator" },
+      { label: "Comment écrire un post LinkedIn", href: "/write-linkedin-post" },
+      { label: "Idées de posts LinkedIn", href: "/linkedin-post-ideas" },
+      { label: "Générer du contenu LinkedIn", href: "/generate-linkedin-content" },
       { label: "Tarifs", href: "/subscription" },
     ],
     exploreMore: "Plus de ressources",
-    faqTitle: "Questions frequentes",
+    faqTitle: "Questions fréquentes",
     finalCta: {
       title: "Allez plus vite que les templates",
       subtitle:
         "Ces cadres sont efficaces. Posty les applique à vos propres sujets et au contexte de votre entreprise : des brouillons que vous pouvez modifier, planifier et publier.",
-      button: "Generez votre premier post gratuitement",
+      button: "Générez votre premier post gratuitement",
     },
   },
   es: {
@@ -293,86 +293,86 @@ export const translations = {
     heroTitle: "Roba estas plantillas de posts",
     heroTitleHighlight: "LinkedIn",
     heroSubtitle:
-      "Los posts de LinkedIn con mejor rendimiento siguen patrones predecibles. Aqui tienes los cinco formatos que generan mas engagement de forma consistente — con plantillas que puedes adaptar hoy mismo.",
+      "Los posts de LinkedIn con mejor rendimiento siguen patrones predecibles. Aquí tienes los cinco formatos que generan más engagement de forma consistente — con plantillas que puedes adaptar hoy mismo.",
     ctaPrimary: "Genera Posts con IA",
     ctaSecondary: "Explorar Plantillas",
     templates: {
       title: "Cinco formatos que funcionan de verdad",
       subtitle:
-        "Ningun formato funciona siempre. Las mejores estrategias en LinkedIn alternan entre los cinco para mantener tu feed fresco y tu audiencia enganchada.",
+        "Ningún formato funciona siempre. Las mejores estrategias en LinkedIn alternan entre los cinco para mantener tu feed fresco y tu audiencia enganchada.",
       items: [
         {
           category: "La Historia Personal",
           emoji: "\u{1F4D6}",
-          why: "Las personas conectan con personas, no con marcas. Una historia sobre un momento real — un fracaso, un punto de inflexion, una leccion dificil — atraviesa el ruido porque se siente genuina. El arco narrativo (contexto, tension, resolucion, aprendizaje) mantiene la atencion desde la primera linea hasta la ultima.",
+          why: "Las personas conectan con personas, no con marcas. Una historia sobre un momento real — un fracaso, un punto de inflexión, una lección difícil — atraviesa el ruido porque se siente genuina. El arco narrativo (contexto, tensión, resolución, aprendizaje) mantiene la atención desde la primera línea hasta la última.",
           template:
-            "[Apertura inesperada que genera curiosidad]\n\nHace tres anos, yo [situacion o desafio concreto].\n\nTodo el mundo me decia que [consejo convencional].\n\nEn cambio, yo [lo que realmente hiciste].\n\nEsto es lo que paso:\n\n[Resultado concreto con numeros o detalles]\n\nLa leccion?\n\n[Un aprendizaje claro y accionable]\n\nEsto me enseno que [principio mas amplio].\n\nSi estas pasando por algo similar:\n\u2192 [Consejo 1]\n\u2192 [Consejo 2]\n\u2192 [Consejo 3]\n\n[Pregunta invitando al lector a compartir su experiencia]",
+            "[Apertura inesperada que genera curiosidad]\n\nHace tres años, yo [situación o desafío concreto].\n\nTodo el mundo me decía que [consejo convencional].\n\nEn cambio, yo [lo que realmente hiciste].\n\nEsto es lo que pasó:\n\n[Resultado concreto con números o detalles]\n\nLa lección?\n\n[Un aprendizaje claro y accionable]\n\nEsto me enseñó que [principio más amplio].\n\nSi estás pasando por algo similar:\n\u2192 [Consejo 1]\n\u2192 [Consejo 2]\n\u2192 [Consejo 3]\n\n[Pregunta invitando al lector a compartir su experiencia]",
           example:
-            "Me rechazaron en 47 entrevistas de trabajo en 3 meses. Cada rechazo se sentia personal. Pero el rechazo numero 48 lo cambio todo — esa empresa fue donde pase de analista junior a VP en 4 anos. La oportunidad correcta no se preocupa por las 47 anteriores.",
+            "Me rechazaron en 47 entrevistas de trabajo en 3 meses. Cada rechazo se sentía personal. Pero el rechazo número 48 lo cambió todo — esa empresa fue donde pasé de analista junior a VP en 4 años. La oportunidad correcta no se preocupa por las 47 anteriores.",
         },
         {
           category: "El Insight con Datos",
           emoji: "\u{1F4CA}",
-          why: "Los numeros construyen credibilidad. Cuando combinas una estadistica sorprendente con tu propio analisis, te posicionas como alguien que aporta evidencia — no solo opiniones. Estos posts se guardan y se comparten porque contienen informacion de referencia.",
+          why: "Los números construyen credibilidad. Cuando combinas una estadística sorprendente con tu propio análisis, te posicionas como alguien que aporta evidencia — no solo opiniones. Estos posts se guardan y se comparten porque contienen información de referencia.",
           template:
-            "[Estadistica sorprendente como gancho]\n\nLa mayoria asume que [creencia comun].\n\nLos datos dicen lo contrario:\n\n\u{1F4CA} [Dato 1 + que significa]\n\u{1F4CA} [Dato 2 + que significa]\n\u{1F4CA} [Dato 3 + que significa]\n\nQue significa esto para [tu industria]:\n\n[Tu analisis — 2-3 frases]\n\nEsto es lo que estoy haciendo diferente:\n\n1. [Accion 1]\n2. [Accion 2]\n3. [Accion 3]\n\n[Pide su opinion a los lectores]",
+            "[Estadística sorprendente como gancho]\n\nLa mayoría asume que [creencia común].\n\nLos datos dicen lo contrario:\n\n\u{1F4CA} [Dato 1 + qué significa]\n\u{1F4CA} [Dato 2 + qué significa]\n\u{1F4CA} [Dato 3 + qué significa]\n\nQué significa esto para [tu industria]:\n\n[Tu análisis — 2-3 frases]\n\nEsto es lo que estoy haciendo diferente:\n\n1. [Acción 1]\n2. [Acción 2]\n3. [Acción 3]\n\n[Pide su opinión a los lectores]",
           example:
             "Los compradores investigan mucho antes de hablar con ventas. Si tu contenido de LinkedIn responde a sus preguntas, formas parte de esa investigación. Las empresas que invierten hoy en contenido útil liderarán las conversaciones de mañana.",
         },
         {
-          category: "El Iniciador de Conversacion",
+          category: "El Iniciador de Conversación",
           emoji: "\u2753",
-          why: "Las preguntas bajan la barrera de entrada al engagement. Responder una pregunta se siente mas facil que escribir un comentario original — y el algoritmo de LinkedIn recompensa fuertemente la velocidad de los comentarios. Posts cortos y directos basados en preguntas suelen alcanzar a mucha mas gente de lo esperado.",
+          why: "Las preguntas bajan la barrera de entrada al engagement. Responder una pregunta se siente más fácil que escribir un comentario original — y el algoritmo de LinkedIn recompensa fuertemente la velocidad de los comentarios. Posts cortos y directos basados en preguntas suelen alcanzar a mucha más gente de lo esperado.",
           template:
-            "[Pregunta que invite a la reflexion]\n\nLlevo un tiempo pensando en esto.\n\n[Contexto: 2-3 frases sobre por que te importa]\n\nMi postura:\n\n[Tu respuesta honesta en 3-4 frases]\n\nPero gente brillante opina distinto.\n\nAlgunos dicen [perspectiva 1].\nOtros argumentan [perspectiva 2].\n\nMe encantaria conocer la tuya:\n\n[Reformula o afila la pregunta]\n\nDeja tu respuesta abajo.",
+            "[Pregunta que invite a la reflexión]\n\nLlevo un tiempo pensando en esto.\n\n[Contexto: 2-3 frases sobre por qué te importa]\n\nMi postura:\n\n[Tu respuesta honesta en 3-4 frases]\n\nPero gente brillante opina distinto.\n\nAlgunos dicen [perspectiva 1].\nOtros argumentan [perspectiva 2].\n\nMe encantaría conocer la tuya:\n\n[Reformula o afila la pregunta]\n\nDeja tu respuesta abajo.",
           example:
-            "Cual es la mejor decision profesional que hayas tomado? No la obvia — esa pequena decision, casi invisible, que lo cambio todo en silencio. Para mi, fue aceptar un cafe con alguien dos niveles por encima. Esa conversacion de 30 minutos redibujo toda mi trayectoria.",
+            "Cuál es la mejor decisión profesional que hayas tomado? No la obvia — esa pequeña decisión, casi invisible, que lo cambió todo en silencio. Para mí, fue aceptar un café con alguien dos niveles por encima. Esa conversación de 30 minutos redibujó toda mi trayectoria.",
         },
         {
           category: "La Lista Numerada",
           emoji: "\u{1F4CB}",
-          why: "Las listas son escaneables, algo critico cuando la mayoria de la lectura en LinkedIn ocurre en el movil. Entregan valor concentrado en un formato digerible y se guardan frecuentemente como material de referencia.",
+          why: "Las listas son escaneables, algo crítico cuando la mayoría de la lectura en LinkedIn ocurre en el móvil. Entregan valor concentrado en un formato digerible y se guardan frecuentemente como material de referencia.",
           template:
-            "[Numero] [tema] que [beneficio]:\n\n(Basado en [tu experiencia])\n\n1. [Elemento + una linea]\n2. [Elemento + una linea]\n3. [Elemento + una linea]\n4. [Elemento + una linea]\n5. [Elemento + una linea]\n\nEl que mas me cambio? El n.°[X].\n\n[Historia breve — 2-3 frases]\n\nCual te resuena mas?\n\nGuarda esto para despues \u2192",
+            "[Número] [tema] que [beneficio]:\n\n(Basado en [tu experiencia])\n\n1. [Elemento + una línea]\n2. [Elemento + una línea]\n3. [Elemento + una línea]\n4. [Elemento + una línea]\n5. [Elemento + una línea]\n\nEl que más me cambió? El n.°[X].\n\n[Historia breve — 2-3 frases]\n\nCuál te resuena más?\n\nGuarda esto para después \u2192",
           example:
-            "7 cosas que me hubiera gustado saber antes de mi primer puesto de liderazgo: 1) Tu trabajo ya no es hacer las tareas — es habilitar a otros para que den lo mejor. 2) El feedback que mas temes dar suele ser el mas importante. 3) El silencio en una reunion no significa acuerdo. 4) Tu agenda refleja tus prioridades, no tu lista de tareas.",
+            "7 cosas que me hubiera gustado saber antes de mi primer puesto de liderazgo: 1) Tu trabajo ya no es hacer las tareas — es habilitar a otros para que den lo mejor. 2) El feedback que más temes dar suele ser el más importante. 3) El silencio en una reunión no significa acuerdo. 4) Tu agenda refleja tus prioridades, no tu lista de tareas.",
         },
         {
-          category: "La Opinion Contraria",
+          category: "La Opinión Contraria",
           emoji: "\u{1F525}",
-          why: "Cuestionar una creencia popular genera conversacion. Tanto el acuerdo fuerte como el desacuerdo fuerte impulsan comentarios — y los comentarios son la senal mas importante que usa el algoritmo de LinkedIn para decidir quien mas ve tu post. La clave: ser reflexivo, no provocador.",
+          why: "Cuestionar una creencia popular genera conversación. Tanto el acuerdo fuerte como el desacuerdo fuerte impulsan comentarios — y los comentarios son la señal más importante que usa el algoritmo de LinkedIn para decidir quién más ve tu post. La clave: ser reflexivo, no provocador.",
           template:
-            "Opinion impopular: [Tu postura]\n\nSe que esto puede generar polemica.\n\nPero escuchame.\n\n[La creencia convencional]\n\nEl problema:\n\n\u2192 [Razon 1]\n\u2192 [Razon 2]\n\u2192 [Razon 3]\n\nQue funciona en su lugar:\n\n[Tu alternativa — 2-3 frases con un ejemplo concreto]\n\nNo digo que [la creencia convencional] siempre este equivocada.\n\nPero en mi experiencia, [conclusion matizada].\n\nEstoy equivocado? Dime por que.",
+            "Opinión impopular: [Tu postura]\n\nSé que esto puede generar polémica.\n\nPero escúchame.\n\n[La creencia convencional]\n\nEl problema:\n\n\u2192 [Razón 1]\n\u2192 [Razón 2]\n\u2192 [Razón 3]\n\nQué funciona en su lugar:\n\n[Tu alternativa — 2-3 frases con un ejemplo concreto]\n\nNo digo que [la creencia convencional] siempre esté equivocada.\n\nPero en mi experiencia, [conclusión matizada].\n\nEstoy equivocado? Dime por qué.",
           example:
-            "Opinion impopular: los eventos de networking son una de las peores formas de construir relaciones profesionales. Intercambiar tarjetas con 50 desconocidos no te ensena nada sobre ninguno de ellos. Yo construi mis conexiones mas valiosas comentando de forma reflexiva los posts de 5 personas cada dia durante 6 meses.",
+            "Opinión impopular: los eventos de networking son una de las peores formas de construir relaciones profesionales. Intercambiar tarjetas con 50 desconocidos no te enseña nada sobre ninguno de ellos. Yo construí mis conexiones más valiosas comentando de forma reflexiva los posts de 5 personas cada día durante 6 meses.",
         },
       ],
     },
     whyTheseWork: {
-      title: "Por que funcionan estos formatos",
+      title: "Por qué funcionan estos formatos",
       subtitle:
-        "No son estructuras aleatorias. Estan disenadas en base a como el algoritmo de LinkedIn distribuye contenido y como la gente lee en su telefono.",
+        "No son estructuras aleatorias. Están diseñadas en base a cómo el algoritmo de LinkedIn distribuye contenido y cómo la gente lee en su teléfono.",
       items: [
         {
-          title: "Ganan el clic de 'Ver mas'",
-          desc: "LinkedIn trunca los posts despues de ~3 lineas. Cada plantilla abre con un gancho que genera suficiente curiosidad para ganarse ese toque. El toque en si senala interes al algoritmo, que muestra tu post a mas personas.",
+          title: "Ganan el clic de 'Ver más'",
+          desc: "LinkedIn trunca los posts después de ~3 líneas. Cada plantilla abre con un gancho que genera suficiente curiosidad para ganarse ese toque. El toque en sí señala interés al algoritmo, que muestra tu post a más personas.",
         },
         {
           title: "El espacio en blanco los hace legibles",
-          desc: "Parrafos cortos y saltos de linea mantienen los posts escaneables en movil — donde mas del 60% de la lectura en LinkedIn ocurre. Los posts legibles se leen completos. Los posts completos generan engagement.",
+          desc: "Párrafos cortos y saltos de línea mantienen los posts escaneables en móvil — donde más del 60% de la lectura en LinkedIn ocurre. Los posts legibles se leen completos. Los posts completos generan engagement.",
         },
         {
-          title: "Lo especifico supera a lo generico",
-          desc: "Cada plantilla incluye un espacio para detalles concretos — numeros reales, ejemplos especificos, frameworks definidos. Los consejos vagos se ignoran. El contenido especifico se guarda.",
+          title: "Lo específico supera a lo genérico",
+          desc: "Cada plantilla incluye un espacio para detalles concretos — números reales, ejemplos específicos, frameworks definidos. Los consejos vagos se ignoran. El contenido específico se guarda.",
         },
         {
           title: "Cierran con un motivo para interactuar",
-          desc: "Cada plantilla termina con una pregunta o CTA que hace que comentar se sienta natural. La velocidad de comentarios en la primera hora es el factor mas determinante para que LinkedIn distribuya tu post ampliamente.",
+          desc: "Cada plantilla termina con una pregunta o CTA que hace que comentar se sienta natural. La velocidad de comentarios en la primera hora es el factor más determinante para que LinkedIn distribuya tu post ampliamente.",
         },
       ],
     },
     generateOwn: {
-      title: "Las plantillas son un punto de partida. La IA te lleva mas lejos.",
+      title: "Las plantillas son un punto de partida. La IA te lleva más lejos.",
       paragraphs: [
         "Rellenar una plantilla sigue requiriendo energía creativa y tiempo. Posty aplica estos patrones por ti, partiendo de lo que sabe de tu negocio: tu oferta, tu audiencia y tu enfoque.",
         "Las mismas estructuras probadas. Sin la parte de quedarte mirando una pantalla en blanco.",
@@ -383,43 +383,43 @@ export const translations = {
       {
         question: "Debo copiar estas plantillas palabra por palabra?",
         answer:
-          "Usalas como frameworks, no como guiones. La estructura — ubicacion del gancho, longitud de los parrafos, posicion del CTA — debe mantenerse cercana a la plantilla. Pero incorpora tus propias historias, datos y ejemplos. Eso es lo que hace que el post sea tuyo.",
+          "Úsalas como frameworks, no como guiones. La estructura — ubicación del gancho, longitud de los párrafos, posición del CTA — debe mantenerse cercana a la plantilla. Pero incorpora tus propias historias, datos y ejemplos. Eso es lo que hace que el post sea tuyo.",
       },
       {
-        question: "Que formato genera mas engagement?",
+        question: "Qué formato genera más engagement?",
         answer:
-          "Las historias personales consistentemente funcionan mejor en engagement bruto. Pero el mejor formato depende de tu objetivo: los posts con datos construyen autoridad, las preguntas generan comentarios, las listas se guardan. Una mezcla equilibrada de los cinco es la estrategia mas solida.",
+          "Las historias personales consistentemente funcionan mejor en engagement bruto. Pero el mejor formato depende de tu objetivo: los posts con datos construyen autoridad, las preguntas generan comentarios, las listas se guardan. Una mezcla equilibrada de los cinco es la estrategia más sólida.",
       },
       {
-        question: "Que tan largo debe ser un post en LinkedIn?",
+        question: "Qué tan largo debe ser un post en LinkedIn?",
         answer:
-          "Entre 150 y 300 palabras suele ser el punto ideal. Suficientemente largo para aportar valor, suficientemente corto para que la gente lo lea completo. Los posts de menos de 100 palabras suelen parecer superficiales. Los de mas de 500 pierden a la mayoria antes del CTA.",
+          "Entre 150 y 300 palabras suele ser el punto ideal. Suficientemente largo para aportar valor, suficientemente corto para que la gente lo lea completo. Los posts de menos de 100 palabras suelen parecer superficiales. Los de más de 500 pierden a la mayoría antes del CTA.",
       },
       {
         question: "Debo usar emojis en mis posts de LinkedIn?",
         answer:
-          "Con moderacion. Uno o dos emojis bien ubicados anaden interes visual. Los muros de emojis lucen poco profesionales. Usalos para items de listas o para resaltar un punto clave — no como decoracion.",
+          "Con moderación. Uno o dos emojis bien ubicados añaden interés visual. Los muros de emojis lucen poco profesionales. Úsalos para ítems de listas o para resaltar un punto clave — no como decoración.",
       },
       {
-        question: "Como desarrollo mi propio estilo de escritura?",
+        question: "Cómo desarrollo mi propio estilo de escritura?",
         answer:
-          "Estudia a los creadores que admiras e identifica que te gusta especificamente de su estilo. Luego experimenta con diferentes tonos y formatos. Tu voz emerge con la practica, no con la planificacion. Posty puede acelerar esto generando multiples versiones de la misma idea para que veas que voz se siente mas natural.",
+          "Estudia a los creadores que admiras e identifica qué te gusta específicamente de su estilo. Luego experimenta con diferentes tonos y formatos. Tu voz emerge con la práctica, no con la planificación. Posty puede acelerar esto generando múltiples versiones de la misma idea para que veas qué voz se siente más natural.",
       },
     ],
     breadcrumb: "Ejemplos de Posts en LinkedIn",
     templateStructure: "Estructura de la Plantilla",
-    exampleInAction: "Ejemplo en Accion",
+    exampleInAction: "Ejemplo en Acción",
     internalLinks: [
       { label: "Generador de Posts LinkedIn con IA", href: "/ai-linkedin-post-generator" },
-      { label: "Como escribir un post en LinkedIn", href: "/write-linkedin-post" },
+      { label: "Cómo escribir un post en LinkedIn", href: "/write-linkedin-post" },
       { label: "Ideas para posts en LinkedIn", href: "/linkedin-post-ideas" },
       { label: "Generar contenido para LinkedIn", href: "/generate-linkedin-content" },
       { label: "Precios", href: "/subscription" },
     ],
-    exploreMore: "Mas Recursos",
+    exploreMore: "Más Recursos",
     faqTitle: "Preguntas Frecuentes",
     finalCta: {
-      title: "Ve mas rapido de lo que las plantillas permiten",
+      title: "Ve más rápido de lo que las plantillas permiten",
       subtitle:
         "Estos marcos son potentes. Posty los aplica a tus propios temas y al contexto de tu negocio: borradores que puedes editar, programar y publicar.",
       button: "Genera tu primer post gratis",
@@ -435,136 +435,136 @@ export const translations = {
     heroTitle: "Roube estes templates de posts",
     heroTitleHighlight: "LinkedIn",
     heroSubtitle:
-      "Os posts de LinkedIn com melhor desempenho seguem padroes previsiveis. Aqui estao os cinco formatos que geram mais engagement de forma consistente — com templates que voce pode adaptar hoje mesmo.",
+      "Os posts de LinkedIn com melhor desempenho seguem padrões previsíveis. Aqui estão os cinco formatos que geram mais engagement de forma consistente — com templates que você pode adaptar hoje mesmo.",
     ctaPrimary: "Gere Posts com IA",
     ctaSecondary: "Explorar Templates",
     templates: {
       title: "Cinco formatos que realmente funcionam",
       subtitle:
-        "Nenhum formato funciona sempre. As melhores estrategias no LinkedIn alternam entre os cinco para manter seu feed atualizado e sua audiencia engajada.",
+        "Nenhum formato funciona sempre. As melhores estratégias no LinkedIn alternam entre os cinco para manter seu feed atualizado e sua audiência engajada.",
       items: [
         {
-          category: "A Historia Pessoal",
+          category: "A História Pessoal",
           emoji: "\u{1F4D6}",
-          why: "Pessoas se conectam com pessoas, nao com marcas. Uma historia sobre um momento real — um fracasso, um ponto de virada, uma licao dificil — corta o ruido porque parece genuina. O arco narrativo (contexto, tensao, resolucao, aprendizado) mantem a atencao da primeira a ultima linha.",
+          why: "Pessoas se conectam com pessoas, não com marcas. Uma história sobre um momento real — um fracasso, um ponto de virada, uma lição difícil — corta o ruído porque parece genuína. O arco narrativo (contexto, tensão, resolução, aprendizado) mantém a atenção da primeira à última linha.",
           template:
-            "[Abertura inesperada que gera curiosidade]\n\nTres anos atras, eu [situacao ou desafio concreto].\n\nTodo mundo me dizia para [conselho convencional].\n\nEm vez disso, eu [o que voce realmente fez].\n\nVeja o que aconteceu:\n\n[Resultado concreto com numeros ou detalhes]\n\nA licao?\n\n[Um aprendizado claro e acionavel]\n\nIsso me ensinou que [principio mais amplo].\n\nSe voce esta passando por algo parecido:\n\u2192 [Dica 1]\n\u2192 [Dica 2]\n\u2192 [Dica 3]\n\n[Pergunta convidando o leitor a compartilhar sua experiencia]",
+            "[Abertura inesperada que gera curiosidade]\n\nTrês anos atrás, eu [situação ou desafio concreto].\n\nTodo mundo me dizia para [conselho convencional].\n\nEm vez disso, eu [o que você realmente fez].\n\nVeja o que aconteceu:\n\n[Resultado concreto com números ou detalhes]\n\nA lição?\n\n[Um aprendizado claro e acionável]\n\nIsso me ensinou que [princípio mais amplo].\n\nSe você está passando por algo parecido:\n\u2192 [Dica 1]\n\u2192 [Dica 2]\n\u2192 [Dica 3]\n\n[Pergunta convidando o leitor a compartilhar sua experiência]",
           example:
-            "Fui rejeitado em 47 entrevistas de emprego em 3 meses. Cada rejeicao parecia pessoal. Mas a rejeicao numero 48 mudou tudo — aquela empresa foi onde passei de analista junior a VP em 4 anos. A oportunidade certa nao se importa com as 47 que vieram antes.",
+            "Fui rejeitado em 47 entrevistas de emprego em 3 meses. Cada rejeição parecia pessoal. Mas a rejeição número 48 mudou tudo — aquela empresa foi onde passei de analista júnior a VP em 4 anos. A oportunidade certa não se importa com as 47 que vieram antes.",
         },
         {
           category: "O Insight Baseado em Dados",
           emoji: "\u{1F4CA}",
-          why: "Numeros constroem credibilidade. Quando voce combina uma estatistica surpreendente com sua propria analise, se posiciona como alguem que traz evidencias — nao apenas opinioes. Esses posts sao salvos e compartilhados porque contem informacao de referencia.",
+          why: "Números constroem credibilidade. Quando você combina uma estatística surpreendente com sua própria análise, se posiciona como alguém que traz evidências — não apenas opiniões. Esses posts são salvos e compartilhados porque contêm informação de referência.",
           template:
-            "[Estatistica surpreendente como gancho]\n\nA maioria assume que [crenca comum].\n\nOs dados dizem o contrario:\n\n\u{1F4CA} [Dado 1 + o que significa]\n\u{1F4CA} [Dado 2 + o que significa]\n\u{1F4CA} [Dado 3 + o que significa]\n\nO que isso significa para [sua industria]:\n\n[Sua analise — 2-3 frases]\n\nVeja o que estou fazendo diferente:\n\n1. [Acao 1]\n2. [Acao 2]\n3. [Acao 3]\n\n[Peca a opiniao dos leitores]",
+            "[Estatística surpreendente como gancho]\n\nA maioria assume que [crença comum].\n\nOs dados dizem o contrário:\n\n\u{1F4CA} [Dado 1 + o que significa]\n\u{1F4CA} [Dado 2 + o que significa]\n\u{1F4CA} [Dado 3 + o que significa]\n\nO que isso significa para [sua indústria]:\n\n[Sua análise — 2-3 frases]\n\nVeja o que estou fazendo diferente:\n\n1. [Ação 1]\n2. [Ação 2]\n3. [Ação 3]\n\n[Peça a opinião dos leitores]",
           example:
             "Os compradores pesquisam muito antes de falar com vendas. Se o seu conteúdo no LinkedIn responde às perguntas deles, passa a fazer parte dessa pesquisa. As empresas que investem hoje em conteúdo útil vão liderar as conversas de amanhã.",
         },
         {
           category: "O Iniciador de Conversa",
           emoji: "\u2753",
-          why: "Perguntas reduzem a barreira de entrada para o engagement. Responder uma pergunta parece mais facil do que escrever um comentario original — e o algoritmo do LinkedIn recompensa fortemente a velocidade dos comentarios. Posts curtos e diretos baseados em perguntas costumam alcancar muito mais pessoas do que o esperado.",
+          why: "Perguntas reduzem a barreira de entrada para o engagement. Responder uma pergunta parece mais fácil do que escrever um comentário original — e o algoritmo do LinkedIn recompensa fortemente a velocidade dos comentários. Posts curtos e diretos baseados em perguntas costumam alcançar muito mais pessoas do que o esperado.",
           template:
-            "[Pergunta que convida a reflexao]\n\nTenho pensado muito sobre isso ultimamente.\n\n[Contexto: 2-3 frases sobre por que isso importa para voce]\n\nMinha visao:\n\n[Sua resposta honesta em 3-4 frases]\n\nMas pessoas brilhantes discordam.\n\nAlguns dizem [perspectiva 1].\nOutros argumentam [perspectiva 2].\n\nAdoraria ouvir a sua:\n\n[Reformule ou refine a pergunta]\n\nDeixe sua resposta abaixo.",
+            "[Pergunta que convida à reflexão]\n\nTenho pensado muito sobre isso ultimamente.\n\n[Contexto: 2-3 frases sobre por que isso importa para você]\n\nMinha visão:\n\n[Sua resposta honesta em 3-4 frases]\n\nMas pessoas brilhantes discordam.\n\nAlguns dizem [perspectiva 1].\nOutros argumentam [perspectiva 2].\n\nAdoraria ouvir a sua:\n\n[Reformule ou refine a pergunta]\n\nDeixe sua resposta abaixo.",
           example:
-            "Qual foi a melhor decisao profissional que voce ja tomou? Nao a obvia — aquela pequena escolha, quase invisivel, que mudou tudo em silencio. Para mim, foi aceitar um cafe com alguem dois niveis acima. Aquela conversa de 30 minutos redesenhou toda a minha trajetoria.",
+            "Qual foi a melhor decisão profissional que você já tomou? Não a óbvia — aquela pequena escolha, quase invisível, que mudou tudo em silêncio. Para mim, foi aceitar um café com alguém dois níveis acima. Aquela conversa de 30 minutos redesenhou toda a minha trajetória.",
         },
         {
           category: "A Lista Numerada",
           emoji: "\u{1F4CB}",
-          why: "Listas sao escaneveis — algo critico quando a maioria da leitura no LinkedIn acontece no celular. Elas entregam valor concentrado em um formato digerivel e sao frequentemente salvas como material de referencia.",
+          why: "Listas são escaneveis — algo crítico quando a maioria da leitura no LinkedIn acontece no celular. Elas entregam valor concentrado em um formato digerível e são frequentemente salvas como material de referência.",
           template:
-            "[Numero] [tema] que [beneficio]:\n\n(Com base em [sua experiencia])\n\n1. [Item + uma linha]\n2. [Item + uma linha]\n3. [Item + uma linha]\n4. [Item + uma linha]\n5. [Item + uma linha]\n\nO que mais me impactou? O n.°[X].\n\n[Historia breve — 2-3 frases]\n\nQual ressoa mais com voce?\n\nSalve isso para depois \u2192",
+            "[Número] [tema] que [benefício]:\n\n(Com base em [sua experiência])\n\n1. [Item + uma linha]\n2. [Item + uma linha]\n3. [Item + uma linha]\n4. [Item + uma linha]\n5. [Item + uma linha]\n\nO que mais me impactou? O n.°[X].\n\n[História breve — 2-3 frases]\n\nQual ressoa mais com você?\n\nSalve isso para depois \u2192",
           example:
-            "7 coisas que eu gostaria de ter sabido antes do meu primeiro cargo de lideranca: 1) Seu trabalho nao e mais fazer as tarefas — e capacitar os outros a darem o melhor de si. 2) O feedback que voce mais teme dar geralmente e o mais importante. 3) Silencio em uma reuniao nao significa concordancia. 4) Sua agenda reflete suas prioridades, nao sua lista de tarefas.",
+            "7 coisas que eu gostaria de ter sabido antes do meu primeiro cargo de liderança: 1) Seu trabalho não é mais fazer as tarefas — é capacitar os outros a darem o melhor de si. 2) O feedback que você mais teme dar geralmente é o mais importante. 3) Silêncio em uma reunião não significa concordância. 4) Sua agenda reflete suas prioridades, não sua lista de tarefas.",
         },
         {
-          category: "A Opiniao Contraria",
+          category: "A Opinião Contrária",
           emoji: "\u{1F525}",
-          why: "Questionar uma crenca popular faz as pessoas falarem. Concordancia forte e discordancia forte geram comentarios — e comentarios sao o maior sinal que o algoritmo do LinkedIn usa para decidir quem mais ve seu post. A chave: ser reflexivo, nao inflamatorio.",
+          why: "Questionar uma crença popular faz as pessoas falarem. Concordância forte e discordância forte geram comentários — e comentários são o maior sinal que o algoritmo do LinkedIn usa para decidir quem mais vê seu post. A chave: ser reflexivo, não inflamatório.",
           template:
-            "Opiniao impopular: [Sua posicao]\n\nSei que isso pode gerar polemica.\n\nMas me ouca.\n\n[A crenca convencional]\n\nO problema:\n\n\u2192 [Razao 1]\n\u2192 [Razao 2]\n\u2192 [Razao 3]\n\nO que funciona no lugar:\n\n[Sua alternativa — 2-3 frases com um exemplo concreto]\n\nNao estou dizendo que [a crenca convencional] esta sempre errada.\n\nMas na minha experiencia, [conclusao equilibrada].\n\nEstou errado? Me diga por que.",
+            "Opinião impopular: [Sua posição]\n\nSei que isso pode gerar polêmica.\n\nMas me ouça.\n\n[A crença convencional]\n\nO problema:\n\n\u2192 [Razão 1]\n\u2192 [Razão 2]\n\u2192 [Razão 3]\n\nO que funciona no lugar:\n\n[Sua alternativa — 2-3 frases com um exemplo concreto]\n\nNão estou dizendo que [a crença convencional] está sempre errada.\n\nMas na minha experiência, [conclusão equilibrada].\n\nEstou errado? Me diga por quê.",
           example:
-            "Opiniao impopular: eventos de networking sao uma das piores formas de construir relacoes profissionais. Trocar cartoes com 50 desconhecidos nao te ensina nada sobre nenhum deles. Construi minhas conexoes mais valiosas comentando de forma reflexiva os posts de 5 pessoas por dia durante 6 meses.",
+            "Opinião impopular: eventos de networking são uma das piores formas de construir relações profissionais. Trocar cartões com 50 desconhecidos não te ensina nada sobre nenhum deles. Construí minhas conexões mais valiosas comentando de forma reflexiva os posts de 5 pessoas por dia durante 6 meses.",
         },
       ],
     },
     whyTheseWork: {
       title: "Por que esses formatos funcionam",
       subtitle:
-        "Nao sao estruturas aleatorias. Foram construidas com base em como o algoritmo do LinkedIn distribui conteudo e como as pessoas leem no celular.",
+        "Não são estruturas aleatórias. Foram construídas com base em como o algoritmo do LinkedIn distribui conteúdo e como as pessoas leem no celular.",
       items: [
         {
           title: "Conquistam o clique do 'Ver mais'",
-          desc: "O LinkedIn trunca posts apos ~3 linhas. Cada template abre com um gancho que gera curiosidade suficiente para conquistar esse toque. O toque em si sinaliza interesse ao algoritmo, que mostra seu post para mais pessoas.",
+          desc: "O LinkedIn trunca posts após ~3 linhas. Cada template abre com um gancho que gera curiosidade suficiente para conquistar esse toque. O toque em si sinaliza interesse ao algoritmo, que mostra seu post para mais pessoas.",
         },
         {
-          title: "O espaco em branco os torna legiveis",
-          desc: "Paragrafos curtos e quebras de linha mantem os posts escaneveis no celular — onde mais de 60% da leitura no LinkedIn acontece. Posts legiveis sao lidos ate o fim. Posts lidos ate o fim geram engagement.",
+          title: "O espaço em branco os torna legíveis",
+          desc: "Parágrafos curtos e quebras de linha mantêm os posts escaneveis no celular — onde mais de 60% da leitura no LinkedIn acontece. Posts legíveis são lidos até o fim. Posts lidos até o fim geram engagement.",
         },
         {
           title: "Especificidade vence generalidade",
-          desc: "Cada template inclui espaco para detalhes concretos — numeros reais, exemplos especificos, frameworks definidos. Conselhos vagos sao ignorados. Conteudo especifico e salvo.",
+          desc: "Cada template inclui espaço para detalhes concretos — números reais, exemplos específicos, frameworks definidos. Conselhos vagos são ignorados. Conteúdo específico é salvo.",
         },
         {
           title: "Fecham com um motivo para interagir",
-          desc: "Cada template termina com uma pergunta ou CTA que torna o ato de comentar natural. A velocidade de comentarios na primeira hora e o fator mais determinante para o LinkedIn distribuir seu post amplamente.",
+          desc: "Cada template termina com uma pergunta ou CTA que torna o ato de comentar natural. A velocidade de comentários na primeira hora é o fator mais determinante para o LinkedIn distribuir seu post amplamente.",
         },
       ],
     },
     generateOwn: {
-      title: "Templates sao um ponto de partida. A IA te leva mais longe.",
+      title: "Templates são um ponto de partida. A IA te leva mais longe.",
       paragraphs: [
         "Preencher um modelo continua a exigir energia criativa e tempo. O Posty aplica estes padrões por si, partindo do que sabe sobre o seu negócio: a sua oferta, o seu público e o seu ângulo.",
         "As mesmas estruturas comprovadas. Sem a parte de ficar encarando uma tela em branco.",
       ],
-      button: "Experimente Posty AI Gratis",
+      button: "Experimente Posty AI Grátis",
     },
     faq: [
       {
         question: "Devo copiar esses templates palavra por palavra?",
         answer:
-          "Use-os como frameworks, nao como roteiros. A estrutura — posicionamento do gancho, tamanho dos paragrafos, posicao do CTA — deve se manter proxima ao template. Mas insira suas proprias historias, dados e exemplos. E isso que torna o post seu.",
+          "Use-os como frameworks, não como roteiros. A estrutura — posicionamento do gancho, tamanho dos parágrafos, posição do CTA — deve se manter próxima ao template. Mas insira suas próprias histórias, dados e exemplos. É isso que torna o post seu.",
       },
       {
         question: "Qual formato gera mais engagement?",
         answer:
-          "Historias pessoais consistentemente performam melhor em engagement bruto. Mas o melhor formato depende do seu objetivo: posts com dados constroem autoridade, perguntas geram comentarios, listas sao salvas. Uma mistura equilibrada dos cinco e a estrategia mais solida.",
+          "Histórias pessoais consistentemente performam melhor em engagement bruto. Mas o melhor formato depende do seu objetivo: posts com dados constroem autoridade, perguntas geram comentários, listas são salvas. Uma mistura equilibrada dos cinco é a estratégia mais sólida.",
       },
       {
         question: "Qual o tamanho ideal de um post no LinkedIn?",
         answer:
-          "Entre 150 e 300 palavras costuma ser o ponto ideal. Longo o suficiente para entregar valor, curto o suficiente para que as pessoas leiam ate o fim. Posts com menos de 100 palavras parecem superficiais. Posts com mais de 500 perdem a maioria dos leitores antes do CTA.",
+          "Entre 150 e 300 palavras costuma ser o ponto ideal. Longo o suficiente para entregar valor, curto o suficiente para que as pessoas leiam até o fim. Posts com menos de 100 palavras parecem superficiais. Posts com mais de 500 perdem a maioria dos leitores antes do CTA.",
       },
       {
         question: "Devo usar emojis nos meus posts do LinkedIn?",
         answer:
-          "Com moderacao. Um ou dois emojis bem posicionados adicionam interesse visual. Muros de emojis parecem pouco profissionais. Use-os para itens de lista ou para destacar um ponto-chave — nao como decoracao.",
+          "Com moderação. Um ou dois emojis bem posicionados adicionam interesse visual. Muros de emojis parecem pouco profissionais. Use-os para itens de lista ou para destacar um ponto-chave — não como decoração.",
       },
       {
-        question: "Como desenvolvo meu proprio estilo de escrita?",
+        question: "Como desenvolvo meu próprio estilo de escrita?",
         answer:
-          "Estude os criadores que voce admira e identifique o que especificamente gosta no estilo deles. Depois, experimente diferentes tons e formatos. Sua voz surge com a pratica, nao com planejamento. Posty pode acelerar isso gerando multiplas versoes da mesma ideia para voce ver qual voz parece mais natural.",
+          "Estude os criadores que você admira e identifique o que especificamente gosta no estilo deles. Depois, experimente diferentes tons e formatos. Sua voz surge com a prática, não com planejamento. Posty pode acelerar isso gerando múltiplas versões da mesma ideia para você ver qual voz parece mais natural.",
       },
     ],
     breadcrumb: "Exemplos de Posts no LinkedIn",
     templateStructure: "Estrutura do Template",
-    exampleInAction: "Exemplo em Acao",
+    exampleInAction: "Exemplo em Ação",
     internalLinks: [
       { label: "Gerador de Posts LinkedIn com IA", href: "/ai-linkedin-post-generator" },
       { label: "Como escrever um post no LinkedIn", href: "/write-linkedin-post" },
       { label: "Ideias para posts no LinkedIn", href: "/linkedin-post-ideas" },
-      { label: "Gerar conteudo para LinkedIn", href: "/generate-linkedin-content" },
-      { label: "Precos", href: "/subscription" },
+      { label: "Gerar conteúdo para LinkedIn", href: "/generate-linkedin-content" },
+      { label: "Preços", href: "/subscription" },
     ],
     exploreMore: "Mais Recursos",
     faqTitle: "Perguntas Frequentes",
     finalCta: {
-      title: "Va mais rapido do que os templates permitem",
+      title: "Vá mais rápido do que os templates permitem",
       subtitle:
         "Estas estruturas são poderosas. O Posty aplica-as aos seus próprios temas e ao contexto do seu negócio: rascunhos que pode editar, agendar e publicar.",
-      button: "Gere seu primeiro post gratis",
+      button: "Gere seu primeiro post grátis",
     },
   },
   de: {
@@ -704,71 +704,71 @@ export const translations = {
     heroTitle: "Ruba questi template per post",
     heroTitleHighlight: "LinkedIn",
     heroSubtitle:
-      "I post LinkedIn piu performanti seguono schemi prevedibili. Ecco i cinque formati che generano costantemente piu engagement — con template da adattare oggi stesso.",
+      "I post LinkedIn più performanti seguono schemi prevedibili. Ecco i cinque formati che generano costantemente più engagement — con template da adattare oggi stesso.",
     ctaPrimary: "Genera post con l'IA",
     ctaSecondary: "Sfoglia i template",
     templates: {
       title: "Cinque formati che funzionano sempre",
       subtitle:
-        "Nessun formato funziona ogni volta. Le strategie LinkedIn piu forti alternano tutti e cinque per mantenere il feed fresco e il pubblico coinvolto.",
+        "Nessun formato funziona ogni volta. Le strategie LinkedIn più forti alternano tutti e cinque per mantenere il feed fresco e il pubblico coinvolto.",
       items: [
         {
           category: "La storia personale",
           emoji: "\u{1F4D6}",
-          why: "Le persone si connettono con le persone, non con i brand. Una storia su un momento reale — un fallimento, un punto di svolta, una lezione difficile — taglia attraverso il rumore perche sembra genuina. L'arco narrativo (setup, tensione, risoluzione, insight) mantiene l'attenzione dalla prima all'ultima riga.",
-          template: "[Apertura audace e inaspettata che crea curiosita]\n\nTre anni fa, ho [situazione o sfida specifica].\n\nTutti mi dicevano di [consiglio convenzionale].\n\nInvece, ho [quello che hai fatto davvero].\n\nEcco cosa e successo:\n\n[Risultato specifico con numeri o dettagli]\n\nLa lezione?\n\n[Un insegnamento chiaro e attuabile]\n\nQuesto mi ha insegnato che [principio piu ampio].\n\nSe stai vivendo qualcosa di simile:\n\u2192 [Consiglio 1]\n\u2192 [Consiglio 2]\n\u2192 [Consiglio 3]\n\n[Domanda che invita il lettore a condividere la sua esperienza]",
-          example: "Sono stato rifiutato a 47 colloqui in 3 mesi. Ogni rifiuto sembrava personale. Ma il rifiuto n.48 ha cambiato tutto — quell'azienda e diventata il posto dove sono passato da analista junior a VP in 4 anni. L'opportunita giusta non si cura delle 47 venute prima.",
+          why: "Le persone si connettono con le persone, non con i brand. Una storia su un momento reale — un fallimento, un punto di svolta, una lezione difficile — taglia attraverso il rumore perché sembra genuina. L'arco narrativo (setup, tensione, risoluzione, insight) mantiene l'attenzione dalla prima all'ultima riga.",
+          template: "[Apertura audace e inaspettata che crea curiosità]\n\nTre anni fa, ho [situazione o sfida specifica].\n\nTutti mi dicevano di [consiglio convenzionale].\n\nInvece, ho [quello che hai fatto davvero].\n\nEcco cosa è successo:\n\n[Risultato specifico con numeri o dettagli]\n\nLa lezione?\n\n[Un insegnamento chiaro e attuabile]\n\nQuesto mi ha insegnato che [principio più ampio].\n\nSe stai vivendo qualcosa di simile:\n\u2192 [Consiglio 1]\n\u2192 [Consiglio 2]\n\u2192 [Consiglio 3]\n\n[Domanda che invita il lettore a condividere la sua esperienza]",
+          example: "Sono stato rifiutato a 47 colloqui in 3 mesi. Ogni rifiuto sembrava personale. Ma il rifiuto n.48 ha cambiato tutto — quell'azienda è diventata il posto dove sono passato da analista junior a VP in 4 anni. L'opportunità giusta non si cura delle 47 venute prima.",
         },
         {
           category: "L'insight basato sui dati",
           emoji: "\u{1F4CA}",
-          why: "I numeri costruiscono credibilita. Quando abbini una statistica sorprendente alla tua analisi personale, ti posizioni come qualcuno che porta prove — non solo opinioni. Questi post vengono salvati e condivisi perche contengono informazioni di riferimento.",
+          why: "I numeri costruiscono credibilità. Quando abbini una statistica sorprendente alla tua analisi personale, ti posizioni come qualcuno che porta prove — non solo opinioni. Questi post vengono salvati e condivisi perché contengono informazioni di riferimento.",
           template: "[Statistica sorprendente come gancio]\n\nLa maggior parte delle persone assume [credenza comune].\n\nI dati dicono il contrario:\n\n\u{1F4CA} [Stat 1 + cosa significa]\n\u{1F4CA} [Stat 2 + cosa significa]\n\u{1F4CA} [Stat 3 + cosa significa]\n\nCosa significa per [il tuo settore]:\n\n[La tua analisi — 2-3 frasi]\n\nEcco cosa sto facendo diversamente:\n\n1. [Azione 1]\n2. [Azione 2]\n3. [Azione 3]\n\n[Chiedi ai lettori la loro opinione]",
           example: "Gli acquirenti si informano molto prima di parlare con le vendite. Se i tuoi contenuti LinkedIn rispondono alle loro domande, entri a far parte di quella ricerca. Le aziende che investono oggi in contenuti utili guideranno le conversazioni di domani.",
         },
         {
           category: "Lo starter di conversazione",
           emoji: "\u2753",
-          why: "Le domande abbassano la barriera all'engagement. Rispondere a una domanda sembra piu facile che comporre un commento originale — e l'algoritmo di LinkedIn premia fortemente la velocita dei commenti. Post brevi e incisivi basati su domande raggiungono spesso molte piu persone del previsto.",
-          template: "[Domanda stimolante]\n\nCi penso molto ultimamente.\n\n[Contesto: 2-3 frasi su perche ti importa]\n\nIl mio punto di vista:\n\n[La tua risposta onesta in 3-4 frasi]\n\nMa persone intelligenti non sono d'accordo.\n\nAlcuni dicono [prospettiva 1].\nAltri sostengono [prospettiva 2].\n\nMi piacerebbe sentire la tua:\n\n[Riformula o affina la domanda]\n\nScrivi la tua risposta qui sotto.",
-          example: "Qual e la migliore decisione di carriera che tu abbia mai preso? Non quella ovvia — la piccola scelta, quasi invisibile, che ha cambiato tutto in silenzio. Per me, e stato dire si a un caffe con qualcuno due livelli sopra di me. Quei 30 minuti hanno ridisegnato tutta la mia traiettoria.",
+          why: "Le domande abbassano la barriera all'engagement. Rispondere a una domanda sembra più facile che comporre un commento originale — e l'algoritmo di LinkedIn premia fortemente la velocità dei commenti. Post brevi e incisivi basati su domande raggiungono spesso molte più persone del previsto.",
+          template: "[Domanda stimolante]\n\nCi penso molto ultimamente.\n\n[Contesto: 2-3 frasi su perché ti importa]\n\nIl mio punto di vista:\n\n[La tua risposta onesta in 3-4 frasi]\n\nMa persone intelligenti non sono d'accordo.\n\nAlcuni dicono [prospettiva 1].\nAltri sostengono [prospettiva 2].\n\nMi piacerebbe sentire la tua:\n\n[Riformula o affina la domanda]\n\nScrivi la tua risposta qui sotto.",
+          example: "Qual è la migliore decisione di carriera che tu abbia mai preso? Non quella ovvia — la piccola scelta, quasi invisibile, che ha cambiato tutto in silenzio. Per me, è stato dire sì a un caffè con qualcuno due livelli sopra di me. Quei 30 minuti hanno ridisegnato tutta la mia traiettoria.",
         },
         {
           category: "La lista numerata",
           emoji: "\u{1F4CB}",
-          why: "Le liste sono scansionabili, il che e cruciale quando la maggior parte della lettura LinkedIn avviene su mobile. Offrono valore concentrato in un formato digeribile e vengono salvate frequentemente come materiale di riferimento.",
-          template: "[Numero] [argomento] che [beneficio]:\n\n(Dalla [tua esperienza])\n\n1. [Elemento + una riga]\n2. [Elemento + una riga]\n3. [Elemento + una riga]\n4. [Elemento + una riga]\n5. [Elemento + una riga]\n\nQuello che ha cambiato le cose per me? Il n.[X].\n\n[Breve storia — 2-3 frasi]\n\nQuale ti parla di piu?\n\nSalva per dopo \u2192",
-          example: "7 cose che avrei voluto sapere prima del mio primo ruolo di leadership: 1) Il tuo lavoro non e piu fare le cose — e abilitare gli altri. 2) Il feedback che temi di piu e di solito il piu importante. 3) Il silenzio in riunione non significa accordo. 4) La tua agenda riflette le tue priorita, non la tua to-do list.",
+          why: "Le liste sono scansionabili, il che è cruciale quando la maggior parte della lettura LinkedIn avviene su mobile. Offrono valore concentrato in un formato digeribile e vengono salvate frequentemente come materiale di riferimento.",
+          template: "[Numero] [argomento] che [beneficio]:\n\n(Dalla [tua esperienza])\n\n1. [Elemento + una riga]\n2. [Elemento + una riga]\n3. [Elemento + una riga]\n4. [Elemento + una riga]\n5. [Elemento + una riga]\n\nQuello che ha cambiato le cose per me? Il n.[X].\n\n[Breve storia — 2-3 frasi]\n\nQuale ti parla di più?\n\nSalva per dopo \u2192",
+          example: "7 cose che avrei voluto sapere prima del mio primo ruolo di leadership: 1) Il tuo lavoro non è più fare le cose — è abilitare gli altri. 2) Il feedback che temi di più è di solito il più importante. 3) Il silenzio in riunione non significa accordo. 4) La tua agenda riflette le tue priorità, non la tua to-do list.",
         },
         {
           category: "La presa di posizione",
           emoji: "\u{1F525}",
           why: "Sfidare una credenza popolare fa parlare le persone. Forte accordo e forte disaccordo generano entrambi commenti — e i commenti sono il segnale principale che l'algoritmo usa per decidere chi altro vede il tuo post. La chiave: essere riflessivi, non incendiari.",
-          template: "Opinione impopolare: [La tua posizione]\n\nSo che potrebbe far discutere.\n\nMa ascoltami.\n\n[La saggezza convenzionale]\n\nIl problema:\n\n\u2192 [Motivo 1]\n\u2192 [Motivo 2]\n\u2192 [Motivo 3]\n\nCosa funziona invece:\n\n[La tua alternativa — 2-3 frasi con esempio concreto]\n\nNon dico che [visione convenzionale] sia sempre sbagliata.\n\nMa nella mia esperienza, [conclusione sfumata].\n\nSbaglio? Dimmi perche.",
-          example: "Opinione impopolare: gli eventi di networking sono uno dei modi peggiori per costruire relazioni professionali. Scambiare biglietti da visita con 50 sconosciuti non ti insegna nulla su nessuno di loro. Ho costruito le mie connessioni piu preziose commentando con cura i post di 5 persone ogni giorno per 6 mesi.",
+          template: "Opinione impopolare: [La tua posizione]\n\nSo che potrebbe far discutere.\n\nMa ascoltami.\n\n[La saggezza convenzionale]\n\nIl problema:\n\n\u2192 [Motivo 1]\n\u2192 [Motivo 2]\n\u2192 [Motivo 3]\n\nCosa funziona invece:\n\n[La tua alternativa — 2-3 frasi con esempio concreto]\n\nNon dico che [visione convenzionale] sia sempre sbagliata.\n\nMa nella mia esperienza, [conclusione sfumata].\n\nSbaglio? Dimmi perché.",
+          example: "Opinione impopolare: gli eventi di networking sono uno dei modi peggiori per costruire relazioni professionali. Scambiare biglietti da visita con 50 sconosciuti non ti insegna nulla su nessuno di loro. Ho costruito le mie connessioni più preziose commentando con cura i post di 5 persone ogni giorno per 6 mesi.",
         },
       ],
     },
     whyTheseWork: {
-      title: "Perche questi formati funzionano",
+      title: "Perché questi formati funzionano",
       subtitle:
         "Non sono strutture casuali. Si basano su come l'algoritmo di LinkedIn distribuisce i contenuti e su come le persone leggono sul telefono.",
       items: [
         {
           title: "Guadagnano il clic 'Vedi altro'",
-          desc: "LinkedIn tronca i post dopo ~3 righe. Ogni template si apre con un gancio che crea abbastanza curiosita da guadagnare quel tap. Il tap stesso segnala interesse all'algoritmo, che mostra il tuo post a piu persone.",
+          desc: "LinkedIn tronca i post dopo ~3 righe. Ogni template si apre con un gancio che crea abbastanza curiosità da guadagnare quel tap. Il tap stesso segnala interesse all'algoritmo, che mostra il tuo post a più persone.",
         },
         {
           title: "Lo spazio bianco li rende leggibili",
           desc: "Paragrafi corti e interruzioni di riga mantengono i post scansionabili su mobile — dove avviene oltre il 60% della lettura LinkedIn. I post leggibili vengono letti fino in fondo. I post letti fino in fondo generano engagement.",
         },
         {
-          title: "La specificita batte la genericita",
+          title: "La specificità batte la genericità",
           desc: "Ogni template ha uno spazio per dettagli concreti — numeri reali, esempi veri, framework specifici. I consigli vaghi vengono ignorati. Il contenuto specifico viene salvato.",
         },
         {
           title: "Chiudono con un motivo per interagire",
-          desc: "Ogni template termina con una domanda o CTA che rende il commento naturale. La velocita dei commenti nella prima ora e il fattore piu importante nel determinare se LinkedIn distribuisce ampiamente il tuo post.",
+          desc: "Ogni template termina con una domanda o CTA che rende il commento naturale. La velocità dei commenti nella prima ora è il fattore più importante nel determinare se LinkedIn distribuisce ampiamente il tuo post.",
         },
       ],
     },
@@ -783,15 +783,15 @@ export const translations = {
     faq: [
       {
         question: "Devo copiare questi template parola per parola?",
-        answer: "Usali come framework, non come copioni. La struttura — posizionamento del gancio, lunghezza dei paragrafi, posizionamento del CTA — dovrebbe restare vicina al template. Ma inserisci le tue storie, dati ed esempi. E quello che rende unico il post.",
+        answer: "Usali come framework, non come copioni. La struttura — posizionamento del gancio, lunghezza dei paragrafi, posizionamento del CTA — dovrebbe restare vicina al template. Ma inserisci le tue storie, dati ed esempi. È quello che rende unico il post.",
       },
       {
-        question: "Quale formato genera piu engagement?",
-        answer: "Le storie personali performano costantemente meglio per l'engagement puro. Ma il formato migliore dipende dal tuo obiettivo: i post con dati costruiscono autorita, le domande guidano i commenti, le liste vengono salvate. Un mix equilibrato di tutti e cinque e la strategia piu forte.",
+        question: "Quale formato genera più engagement?",
+        answer: "Le storie personali performano costantemente meglio per l'engagement puro. Ma il formato migliore dipende dal tuo obiettivo: i post con dati costruiscono autorità, le domande guidano i commenti, le liste vengono salvate. Un mix equilibrato di tutti e cinque è la strategia più forte.",
       },
       {
         question: "Quanto dovrebbe essere lungo un post LinkedIn?",
-        answer: "Tra 150 e 300 parole e il punto ideale. Abbastanza lungo per dare valore, abbastanza corto perche le persone leggano fino in fondo. Sotto 100 parole sembra superficiale. Sopra 500 la maggior parte dei lettori si perde prima del CTA.",
+        answer: "Tra 150 e 300 parole è il punto ideale. Abbastanza lungo per dare valore, abbastanza corto perché le persone leggano fino in fondo. Sotto 100 parole sembra superficiale. Sopra 500 la maggior parte dei lettori si perde prima del CTA.",
       },
       {
         question: "Devo usare emoji nei post LinkedIn?",
@@ -799,7 +799,7 @@ export const translations = {
       },
       {
         question: "Come sviluppo il mio stile di scrittura?",
-        answer: "Studia i creator che ammiri e scopri cosa ti piace specificamente del loro stile. Poi sperimenta con toni e formati diversi. La tua voce emerge dalla pratica, non dalla pianificazione. Posty puo accelerare il processo generando piu versioni della stessa idea per vedere quale voce ti corrisponde.",
+        answer: "Studia i creator che ammiri e scopri cosa ti piace specificamente del loro stile. Poi sperimenta con toni e formati diversi. La tua voce emerge dalla pratica, non dalla pianificazione. Posty può accelerare il processo generando più versioni della stessa idea per vedere quale voce ti corrisponde.",
       },
     ],
     breadcrumb: "Esempi di Post LinkedIn",
@@ -812,10 +812,10 @@ export const translations = {
       { label: "Generare contenuti LinkedIn", href: "/generate-linkedin-content" },
       { label: "Prezzi", href: "/subscription" },
     ],
-    exploreMore: "Piu risorse",
+    exploreMore: "Più risorse",
     faqTitle: "Domande frequenti",
     finalCta: {
-      title: "Vai piu veloce di quanto i template permettano",
+      title: "Vai più veloce di quanto i template permettano",
       subtitle:
         "Questi schemi sono efficaci. Posty li applica ai tuoi argomenti e al contesto della tua attività: bozze che puoi modificare, programmare e pubblicare.",
       button: "Genera il tuo primo post gratis",

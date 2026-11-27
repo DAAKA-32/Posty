@@ -137,7 +137,7 @@ const ChatMessage = memo(function ChatMessage({
         {!isUser && (
           <div className="flex items-center gap-2 mb-1.5 px-1">
             <span className="text-xs font-bold tracking-wider bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] animate-shimmer-slow bg-clip-text text-transparent">
-              POSTY
+              Posty
             </span>
             {timestamp && (
               <span className="text-2xs text-text-muted/60">
@@ -302,7 +302,7 @@ export function TypingIndicator() {
       {/* Typing bubble */}
       <div className="flex flex-col items-start">
         <span className="text-xs font-bold tracking-wider text-gray-900 dark:text-gray-100 mb-1.5 px-1">
-          POSTY
+          Posty
         </span>
         <motion.div
           className="px-5 py-3 bg-gradient-to-br from-white to-gray-50 dark:from-dark-card dark:to-dark-elevated border border-gray-200/80 dark:border-dark-border/80 rounded-2xl rounded-bl-sm shadow-md"
@@ -393,7 +393,7 @@ export function GenerationLoader({ phase, message }: { phase: string; message: s
       {/* Phase indicator */}
       <div className="flex flex-col items-start">
         <span className="text-xs font-bold tracking-wider text-gray-900 dark:text-gray-100 mb-1.5 px-1">
-          POSTY
+          Posty
         </span>
         <motion.div
           className="px-4 py-2.5 bg-gradient-to-br from-white to-gray-50 dark:from-dark-card dark:to-dark-elevated border border-gray-200/80 dark:border-dark-border/80 rounded-2xl rounded-bl-sm shadow-md"

@@ -37,6 +37,18 @@ const PRESET_LABELS: Record<RangePreset, string> = {
   custom: "Personnalisé",
 };
 
+const PERIOD_PILLS: RangePreset[] = ["today", "last_7_days", "last_30_days", "last_90_days", "this_month", "custom"];
+const PRESET_SHORT: Partial<Record<RangePreset, string>> = { last_7_days: "7 jours", last_30_days: "30 jours", last_90_days: "90 jours" };
+
+type TabId = "overview" | "conversion" | "sources" | "activity" | "tools";
+const TABS: Array<{ id: TabId; label: string }> = [
+  { id: "overview", label: "Aperçu" },
+  { id: "conversion", label: "Conversion" },
+  { id: "sources", label: "Sources" },
+  { id: "activity", label: "Activité" },
+  { id: "tools", label: "Outils" },
+];
+
 const card = "bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/10 rounded-xl";
 
 // ───────────────────────── Small building blocks ─────────────────────────
@@ -100,6 +112,7 @@ export default function AnalyticsDashboard() {
   const { user, loading: authLoading } = useAuth();
 
   const [preset, setPreset] = useState<RangePreset>("last_30_days");
+  const [tab, setTab] = useState<TabId>("overview");
   const [customStart, setCustomStart] = useState("");
   const [customEnd, setCustomEnd] = useState("");
   const [report, setReport] = useState<ReportResponse | null>(null);
@@ -167,41 +180,46 @@ export default function AnalyticsDashboard() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-        {/* Controls */}
-        <div className="flex flex-wrap items-end gap-3">
-          <label className="text-xs text-gray-500 dark:text-gray-400 flex flex-col gap-1">
-            Période
-            <select className={selectCls} value={preset} onChange={(e) => setPreset(e.target.value as RangePreset)}>
-              {RANGE_PRESETS.map((p) => (
-                <option key={p} value={p}>{PRESET_LABELS[p]}</option>
-              ))}
-            </select>
-          </label>
-          {preset === "custom" && (
-            <>
-              <label className="text-xs text-gray-500 dark:text-gray-400 flex flex-col gap-1">
-                Du
-                <input type="date" className={selectCls} value={customStart} max={customEnd || undefined} onChange={(e) => setCustomStart(e.target.value)} />
-              </label>
-              <label className="text-xs text-gray-500 dark:text-gray-400 flex flex-col gap-1">
-                Au
-                <input type="date" className={selectCls} value={customEnd} min={customStart || undefined} onChange={(e) => setCustomEnd(e.target.value)} />
-              </label>
-            </>
-          )}
-          <button type="button" onClick={() => void loadReport()} className="text-xs font-medium rounded-md border border-gray-200 dark:border-white/10 px-3 py-1.5 hover:bg-gray-100 dark:hover:bg-white/5">
-            Actualiser
-          </button>
-          <div className="text-xs text-gray-500 dark:text-gray-400 ml-auto text-right">
-            {report && (
-              <p>
-                {report.range.start} → {report.range.end} · jours calendaires <strong>UTC</strong>
-              </p>
-            )}
-            <p>
-              Mis à jour {fmtAgo(loadedAt)} · dernier événement agrégé {fmtAgo(report?.updatedAtMs ?? null)} · rafraîchissement manuel (pas de temps réel)
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold">Analytics</h2>
+            <p className="text-sm mt-1 text-gray-500 dark:text-gray-400">
+              {report ? `${report.range.start} → ${report.range.end} · jours UTC` : "Acquisition et conversion de Posty"}
             </p>
           </div>
+          <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
+            <span className="hidden sm:inline">Mis à jour {fmtAgo(loadedAt)}</span>
+            <button type="button" onClick={() => void loadReport()} className="font-medium rounded-full border border-gray-200 dark:border-white/10 px-3.5 py-1.5 hover:bg-gray-100 dark:hover:bg-white/5">
+              Actualiser
+            </button>
+          </div>
+        </div>
+
+        {/* Period */}
+        <div className="flex flex-wrap items-center gap-2">
+          <div role="group" aria-label="Période" className="inline-flex flex-wrap items-center gap-1 rounded-full border border-gray-200 dark:border-white/10 bg-gray-100 dark:bg-white/5 p-1">
+            {PERIOD_PILLS.map((p) => {
+              const on = preset === p;
+              return (
+                <button
+                  key={p}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setPreset(p)}
+                  className={`px-3.5 py-1.5 text-xs font-medium rounded-full whitespace-nowrap transition-colors ${on ? "bg-primary text-white shadow-sm" : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"}`}
+                >
+                  {PRESET_SHORT[p] ?? PRESET_LABELS[p]}
+                </button>
+              );
+            })}
+          </div>
+          {preset === "custom" && (
+            <>
+              <input type="date" aria-label="Du" className={selectCls} value={customStart} max={customEnd || undefined} onChange={(e) => setCustomStart(e.target.value)} />
+              <span className="text-xs text-gray-500">→</span>
+              <input type="date" aria-label="Au" className={selectCls} value={customEnd} min={customStart || undefined} onChange={(e) => setCustomEnd(e.target.value)} />
+            </>
+          )}
         </div>
 
         {preset === "custom" && !customReady && <Notice tone="info">Choisissez une date de début et de fin (début ≤ fin, 366 jours maximum).</Notice>}
@@ -212,7 +230,26 @@ export default function AnalyticsDashboard() {
           </Notice>
         )}
 
-        {report && <ReportBody report={report} rangeQuery={rangeQuery} />}
+        {/* Tabs */}
+        <div role="tablist" aria-label="Sections" className="flex gap-1 overflow-x-auto border-b border-gray-200 dark:border-white/10">
+          {TABS.map((t) => {
+            const on = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                role="tab"
+                type="button"
+                aria-selected={on}
+                onClick={() => setTab(t.id)}
+                className={`px-4 py-2.5 text-sm font-medium whitespace-nowrap -mb-px border-b-2 transition-colors ${on ? "border-primary text-gray-900 dark:text-white" : "border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"}`}
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {report && <ReportBody report={report} rangeQuery={rangeQuery} tab={tab} />}
       </main>
     </div>
   );
@@ -226,7 +263,7 @@ function revenueTotal(r: Record<string, number>) {
   return Object.values(r).reduce((a, b) => a + b, 0);
 }
 
-function ReportBody({ report, rangeQuery }: { report: ReportResponse; rangeQuery: URLSearchParams }) {
+function ReportBody({ report, rangeQuery, tab }: { report: ReportResponse; rangeQuery: URLSearchParams; tab: TabId }) {
   const k = report.kpis;
   const [sortKey, setSortKey] = useState<SortKey>("sessions");
 
@@ -264,229 +301,263 @@ function ReportBody({ report, rangeQuery }: { report: ReportResponse; rangeQuery
       )}
       {report.truncated && <Notice tone="warn">Certains rapports par dimension sont tronqués (volume élevé) : réduisez la période.</Notice>}
 
-      {/* Acquisition KPIs */}
-      <div>
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Acquisition & engagement</h2>
-        <div className="grid [&>*]:min-w-0 grid-cols-2 md:grid-cols-4 gap-3">
-          <Kpi label="Sessions" value={fmtInt(k.sessions)} hint="Nouvelles sessions (inactivité 30 min)" />
-          <Kpi label="Nouveaux visiteurs" value={fmtInt(k.newVisitors)} hint="Première visite dans la période" />
-          <Kpi label="Visiteurs (par jour)" value={fmtInt(k.visitorDays)} hint="Σ des visiteurs distincts de chaque jour" title="Un visiteur vu 3 jours différents compte 3 : ce n'est pas un nombre de personnes uniques sur la période." />
-          <Kpi label="Retours (par jour)" value={fmtInt(k.returningVisitorDays)} hint="Visiteurs déjà connus" />
-          <Kpi label="Pages vues" value={fmtInt(k.pageViews)} />
-          <Kpi label="Pages / session" value={k.pagesPerSession === null ? "—" : k.pagesPerSession.toFixed(2).replace(".", ",")} />
-          <RateKpi label="Sessions engagées" r={k.engagementRate} hint="≥ 2 pages vues ou 1 interaction (clic CTA/plan, FAQ, inscription)" />
-          <Kpi label="Vues page tarifs" value={fmtInt(k.pricingPageViews)} />
-        </div>
-      </div>
-
-      {/* Conversion KPIs */}
-      <div>
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Conversion & revenu</h2>
-        <div className="grid [&>*]:min-w-0 grid-cols-2 md:grid-cols-4 gap-3">
-          <Kpi label="Clics Free / Pro / Max" value={`${fmtInt(k.planClicks.free)} / ${fmtInt(k.planClicks.pro)} / ${fmtInt(k.planClicks.max)}`} hint="Intentions : pas des paiements" />
-          <Kpi label="Inscriptions" value={fmtInt(k.signupsCompleted)} hint={k.accountsCreated === null ? "Comptes créés : indisponible" : `${fmtInt(k.accountsCreated)} comptes créés (toutes sources, consentement ou non)`} />
-          <Kpi label="Activations" value={fmtInt(k.activations)} hint="1er contenu créé" />
+      {tab === "overview" && (
+        <div className="space-y-6">
+        <div className="grid [&>*]:min-w-0 grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+          <Kpi label="Nouveaux visiteurs" value={fmtInt(k.newVisitors)} hint={`${fmtInt(k.sessions)} sessions`} />
+          <Kpi label="Inscriptions" value={fmtInt(k.signupsCompleted)} hint={`${fmtInt(k.activations)} activations`} />
           <Kpi label="Paiements démarrés" value={fmtInt(k.checkoutStarts)} hint={`${fmtInt(k.trialStarts)} essais démarrés`} />
-          <Kpi label="Abonnements confirmés" value={fmtInt(k.paidConversions)} hint="Webhook Stripe vérifié, 1er paiement" />
-          <Kpi label="Renouvellements" value={fmtInt(k.renewals)} hint={`${fmtInt(k.paymentFailures)} échecs · ${fmtInt(k.cancellations)} résiliations`} />
+          <Kpi label="Abonnements confirmés" value={fmtInt(k.paidConversions)} hint="Webhook Stripe vérifié" />
           <Kpi label="Revenu vérifié" value={fmtMoney(k.revenue)} hint="Brut, avant remboursements" />
-          <Kpi label="Attribution des inscriptions" value={fmtRate(report.attribution.coverage)} hint={`${fmtInt(report.attribution.signupsAttributed)} / ${fmtInt(report.attribution.signupsTotal)} liées à une source`} title="Part des inscriptions reliées à un visiteur consentant. Le reste est « non attribué »." />
         </div>
-      </div>
 
-      {/* Cohort rates */}
-      <Section
-        title="Taux de conversion (cohorte d'arrivée)"
-        subtitle="Parmi les visiteurs arrivés pendant la période, part ayant atteint chaque étape à ce jour. Même population et même fenêtre au numérateur et au dénominateur ; les cohortes récentes sont encore immatures."
-      >
-        <div className="grid [&>*]:min-w-0 grid-cols-2 md:grid-cols-4 gap-3">
-          <RateKpi label="Visiteur → inscrit" r={report.rates.visitorToSignup} hint="inscrits / nouveaux visiteurs" />
-          <RateKpi label="Visiteur → payant" r={report.rates.visitorToPaid} hint="payants / nouveaux visiteurs" />
-          <RateKpi label="Inscrit → activé" r={report.rates.signupToActivation} hint="activés / inscrits" />
-          <RateKpi label="Inscrit → payant" r={report.rates.signupToPaid} hint="payants / inscrits" />
-          <RateKpi label="Tarifs → paiement" r={report.rates.pricingToCheckout} hint="paiements démarrés / ont vu les tarifs" />
-          <RateKpi label="Paiement → confirmé" r={report.rates.checkoutCompletion} hint="payants / paiements démarrés" />
-          <RateKpi label="Clic plan → inscrit" r={report.rates.planClickToSignup} hint="inscrits / ont cliqué un plan" />
-        </div>
-      </Section>
-
-      <div className="grid [&>*]:min-w-0 lg:grid-cols-2 gap-6">
-        <Section title="Trafic dans le temps" subtitle="Sessions et nouveaux visiteurs par jour (UTC).">
-          <LineChart
-            title="Trafic par jour"
-            labels={labels}
-            series={[
-              { name: "Sessions", color: "stroke-orange-500", values: report.series.map((d) => d.sessions) },
-              { name: "Nouveaux visiteurs", color: "stroke-sky-500", values: report.series.map((d) => d.newVisitors) },
-            ]}
-          />
-        </Section>
-        <Section title="Inscriptions & abonnements confirmés" subtitle="Événements par jour (jour de l'événement, pas de la cohorte).">
-          <LineChart
-            title="Inscriptions et abonnements par jour"
-            labels={labels}
-            series={[
-              { name: "Inscriptions", color: "stroke-emerald-500", values: report.series.map((d) => d.signups) },
-              { name: "Abonnements confirmés", color: "stroke-violet-500", values: report.series.map((d) => d.paid) },
-            ]}
-          />
-        </Section>
-      </div>
-
-      {/* Funnel */}
-      <Section
-        title="Entonnoir de conversion"
-        subtitle="Personnes distinctes ayant atteint l'étape (non strictement séquentiel : on peut payer depuis une offre in-app sans clic landing). Free n'est pas un paiement."
-      >
-        {report.funnel[0].count === 0 ? (
-          <p className="text-sm text-gray-500 dark:text-gray-400 py-6 text-center">Pas de nouveau visiteur suivi sur la période.</p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs min-w-[640px]">
-              <thead>
-                <tr className="text-left text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-white/10">
-                  <th className="py-2 pr-3 font-medium">Étape</th>
-                  <th className="py-2 pr-3 font-medium w-1/3">Volume</th>
-                  <th className="py-2 pr-3 font-medium text-right">Total</th>
-                  <th className="py-2 pr-3 font-medium text-right">% étape préc.</th>
-                  <th className="py-2 pr-3 font-medium text-right">% du départ</th>
-                  <th className="py-2 pr-3 font-medium text-right">Free</th>
-                  <th className="py-2 pr-3 font-medium text-right">Pro</th>
-                  <th className="py-2 font-medium text-right">Max</th>
-                </tr>
-              </thead>
-              <tbody>
-                {report.funnel.map((f, i) => (
-                  <tr key={f.stage} className="border-b border-gray-50 dark:border-white/5">
-                    <td className="py-2 pr-3 text-gray-800 dark:text-gray-100">{STAGE_LABELS[f.stage]}</td>
-                    <td className="py-2 pr-3">
-                      <div className="h-2.5 rounded-full bg-gray-100 dark:bg-white/5 overflow-hidden" aria-hidden>
-                        <div className="h-full bg-orange-500 rounded-full" style={{ width: `${report.funnel[0].count ? Math.min(100, (f.count / report.funnel[0].count) * 100) : 0}%` }} />
-                      </div>
-                    </td>
-                    <td className="py-2 pr-3 text-right tabular-nums font-medium">{fmtInt(f.count)}</td>
-                    <td className="py-2 pr-3 text-right tabular-nums" title={rateTitle(f.fromPrevious)}>{i === 0 ? "—" : fmtRate(f.fromPrevious)}</td>
-                    <td className="py-2 pr-3 text-right tabular-nums" title={rateTitle(f.fromTop)}>{i === 0 ? "—" : fmtRate(f.fromTop)}</td>
-                    <td className="py-2 pr-3 text-right tabular-nums">{i === 0 ? "—" : fmtInt(f.byPlan.free)}</td>
-                    <td className="py-2 pr-3 text-right tabular-nums">{i === 0 ? "—" : fmtInt(f.byPlan.pro)}</td>
-                    <td className="py-2 text-right tabular-nums">{i === 0 ? "—" : fmtInt(f.byPlan.max)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Section>
-
-      {/* Plans */}
-      <Section title="Plans : Free, Pro, Max" subtitle="Vues et clics = intérêt. Inscriptions / paiements = cohorte rattachée au plan visé ou acheté. Seul un abonnement confirmé par Stripe compte comme conversion payante.">
         <div className="grid [&>*]:min-w-0 lg:grid-cols-2 gap-6">
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs min-w-[460px]">
-              <thead>
-                <tr className="text-left text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-white/10">
-                  <th className="py-2 pr-3 font-medium">Plan</th>
-                  <th className="py-2 pr-3 font-medium text-right">Vues</th>
-                  <th className="py-2 pr-3 font-medium text-right">Clics</th>
-                  <th className="py-2 pr-3 font-medium text-right">Inscrits</th>
-                  <th className="py-2 pr-3 font-medium text-right">Paiements démarrés</th>
-                  <th className="py-2 pr-3 font-medium text-right">Payants</th>
-                  <th className="py-2 font-medium text-right">Clic → payant</th>
-                </tr>
-              </thead>
-              <tbody>
-                {report.plans.map((p) => (
-                  <tr key={p.plan} className="border-b border-gray-50 dark:border-white/5">
-                    <td className="py-2 pr-3"><Pill tone={p.plan === "max" ? "amber" : p.plan === "pro" ? "orange" : "gray"}>{p.plan.toUpperCase()}</Pill></td>
-                    <td className="py-2 pr-3 text-right tabular-nums">{fmtInt(p.views)}</td>
-                    <td className="py-2 pr-3 text-right tabular-nums">{fmtInt(p.clicks)}</td>
-                    <td className="py-2 pr-3 text-right tabular-nums">{fmtInt(p.signups)}</td>
-                    <td className="py-2 pr-3 text-right tabular-nums">{p.plan === "free" ? "—" : fmtInt(p.checkoutStarts)}</td>
-                    <td className="py-2 pr-3 text-right tabular-nums">{p.plan === "free" ? "—" : fmtInt(p.paid)}</td>
-                    <td className="py-2 text-right tabular-nums" title={rateTitle(p.clickToPaid)}>{p.plan === "free" ? "—" : fmtRate(p.clickToPaid)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <LineChart
-            title="Clics par plan et par jour"
-            labels={labels}
-            series={[
-              { name: "Free", color: "stroke-gray-400", values: report.series.map((d) => d.planClicks.free) },
-              { name: "Pro", color: "stroke-orange-500", values: report.series.map((d) => d.planClicks.pro) },
-              { name: "Max", color: "stroke-amber-500", values: report.series.map((d) => d.planClicks.max) },
-            ]}
-            emptyLabel="Aucun clic de plan sur la période"
-          />
+          <Section title="Trafic dans le temps" subtitle="Sessions et nouveaux visiteurs par jour (UTC).">
+            <LineChart
+              title="Trafic par jour"
+              labels={labels}
+              series={[
+                { name: "Sessions", color: "stroke-orange-500", values: report.series.map((d) => d.sessions) },
+                { name: "Nouveaux visiteurs", color: "stroke-sky-500", values: report.series.map((d) => d.newVisitors) },
+              ]}
+            />
+          </Section>
+          <Section title="Inscriptions & abonnements confirmés" subtitle="Événements par jour (jour de l'événement, pas de la cohorte).">
+            <LineChart
+              title="Inscriptions et abonnements par jour"
+              labels={labels}
+              series={[
+                { name: "Inscriptions", color: "stroke-emerald-500", values: report.series.map((d) => d.signups) },
+                { name: "Abonnements confirmés", color: "stroke-violet-500", values: report.series.map((d) => d.paid) },
+              ]}
+            />
+          </Section>
         </div>
-      </Section>
 
-      {/* Sources */}
-      <div className="grid [&>*]:min-w-0 lg:grid-cols-3 gap-6">
-        <Section title="Répartition des sources" subtitle="Part des sessions par source / canal (source de la session).">
+        <Section title="Principales sources" subtitle="Part des sessions par source. Le détail est dans l'onglet Sources.">
           <BarList
-            rows={report.sources.slice(0, 10).map((s) => ({ label: s.label, value: s.sessions, hint: `${fmtInt(s.newVisitors)} nouveaux visiteurs` }))}
+            rows={report.sources.slice(0, 6).map((s) => ({ label: s.label, value: s.sessions, hint: `${fmtInt(s.newVisitors)} nouveaux visiteurs` }))}
             emptyLabel="Aucune session attribuée sur la période"
           />
         </Section>
-        <div className="lg:col-span-2">
-          <Section
-            title="Qualité des sources"
-            subtitle="Inscriptions et paiements = visiteurs arrivés dans la période via cette source (première touche). « direct / none » regroupe aussi les liens sans referrer (apps, assistants IA…) : ce n'est pas une preuve d'absence d'origine."
-            right={
-              <label className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2">
-                Trier par
-                <select className={selectCls} value={sortKey} onChange={(e) => setSortKey(e.target.value as SortKey)}>
-                  <option value="sessions">Sessions</option>
-                  <option value="newVisitors">Nouveaux visiteurs</option>
-                  <option value="signups">Inscriptions</option>
-                  <option value="visitorToSignup">Taux d&apos;inscription</option>
-                  <option value="visitorToPaid">Taux de paiement</option>
-                  <option value="revenue" disabled={!anyRevenueAttributed}>Revenu {anyRevenueAttributed ? "" : "(aucun revenu attribué)"}</option>
-                </select>
-              </label>
-            }
-          >
-            <SourceTable rows={sortedSources} showRevenue={anyRevenueAttributed} />
-          </Section>
         </div>
-      </div>
+      )}
+      {tab === "conversion" && (
+        <div className="space-y-6">
+        {/* Conversion KPIs */}
+        <div>
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Conversion & revenu</h2>
+          <div className="grid [&>*]:min-w-0 grid-cols-2 md:grid-cols-4 gap-3">
+            <Kpi label="Clics Free / Pro / Max" value={`${fmtInt(k.planClicks.free)} / ${fmtInt(k.planClicks.pro)} / ${fmtInt(k.planClicks.max)}`} hint="Intentions : pas des paiements" />
+            <Kpi label="Inscriptions" value={fmtInt(k.signupsCompleted)} hint={k.accountsCreated === null ? "Comptes créés : indisponible" : `${fmtInt(k.accountsCreated)} comptes créés (toutes sources, consentement ou non)`} />
+            <Kpi label="Activations" value={fmtInt(k.activations)} hint="1er contenu créé" />
+            <Kpi label="Paiements démarrés" value={fmtInt(k.checkoutStarts)} hint={`${fmtInt(k.trialStarts)} essais démarrés`} />
+            <Kpi label="Abonnements confirmés" value={fmtInt(k.paidConversions)} hint="Webhook Stripe vérifié, 1er paiement" />
+            <Kpi label="Renouvellements" value={fmtInt(k.renewals)} hint={`${fmtInt(k.paymentFailures)} échecs · ${fmtInt(k.cancellations)} résiliations`} />
+            <Kpi label="Revenu vérifié" value={fmtMoney(k.revenue)} hint="Brut, avant remboursements" />
+            <Kpi label="Attribution des inscriptions" value={fmtRate(report.attribution.coverage)} hint={`${fmtInt(report.attribution.signupsAttributed)} / ${fmtInt(report.attribution.signupsTotal)} liées à une source`} title="Part des inscriptions reliées à un visiteur consentant. Le reste est « non attribué »." />
+          </div>
+        </div>
 
-      <Section title="Campagnes (UTM)" subtitle="Seules les campagnes explicitement balisées (utm_campaign valide) apparaissent. Valeurs normalisées en minuscules, 40 caractères max.">
-        <SourceTable rows={report.campaigns} showRevenue={report.campaigns.some((c) => revenueTotal(c.revenue) > 0)} campaign emptyLabel="Aucune campagne UTM sur la période" />
-      </Section>
+        {/* Cohort rates */}
+        <Section
+          title="Taux de conversion (cohorte d'arrivée)"
+          subtitle="Parmi les visiteurs arrivés pendant la période, part ayant atteint chaque étape à ce jour. Même population et même fenêtre au numérateur et au dénominateur ; les cohortes récentes sont encore immatures."
+        >
+          <div className="grid [&>*]:min-w-0 grid-cols-2 md:grid-cols-4 gap-3">
+            <RateKpi label="Visiteur → inscrit" r={report.rates.visitorToSignup} hint="inscrits / nouveaux visiteurs" />
+            <RateKpi label="Visiteur → payant" r={report.rates.visitorToPaid} hint="payants / nouveaux visiteurs" />
+            <RateKpi label="Inscrit → activé" r={report.rates.signupToActivation} hint="activés / inscrits" />
+            <RateKpi label="Inscrit → payant" r={report.rates.signupToPaid} hint="payants / inscrits" />
+            <RateKpi label="Tarifs → paiement" r={report.rates.pricingToCheckout} hint="paiements démarrés / ont vu les tarifs" />
+            <RateKpi label="Paiement → confirmé" r={report.rates.checkoutCompletion} hint="payants / paiements démarrés" />
+            <RateKpi label="Clic plan → inscrit" r={report.rates.planClickToSignup} hint="inscrits / ont cliqué un plan" />
+          </div>
+        </Section>
 
-      <div className="grid [&>*]:min-w-0 md:grid-cols-3 gap-6">
-        <Section title="Pages d'entrée"><BarList rows={report.landing.slice(0, 8).map((r) => ({ label: r.key, value: r.sessions }))} emptyLabel="Aucune donnée" /></Section>
-        <Section title="Domaines référents"><BarList rows={report.referrers.slice(0, 8).map((r) => ({ label: r.key, value: r.sessions }))} emptyLabel="Aucun referrer externe" /></Section>
-        <Section title="Pays" subtitle="Niveau pays uniquement, via l'en-tête de l'hébergeur (aucune IP stockée)."><BarList rows={report.countries.slice(0, 8).map((r) => ({ label: r.key, value: r.sessions }))} emptyLabel="Pays indisponible" /></Section>
-      </div>
+        {/* Funnel */}
+        <Section
+          title="Entonnoir de conversion"
+          subtitle="Personnes distinctes ayant atteint l'étape (non strictement séquentiel : on peut payer depuis une offre in-app sans clic landing). Free n'est pas un paiement."
+        >
+          {report.funnel[0].count === 0 ? (
+            <p className="text-sm text-gray-500 dark:text-gray-400 py-6 text-center">Pas de nouveau visiteur suivi sur la période.</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs min-w-[640px]">
+                <thead>
+                  <tr className="text-left text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-white/10">
+                    <th className="py-2 pr-3 font-medium">Étape</th>
+                    <th className="py-2 pr-3 font-medium w-1/3">Volume</th>
+                    <th className="py-2 pr-3 font-medium text-right">Total</th>
+                    <th className="py-2 pr-3 font-medium text-right">% étape préc.</th>
+                    <th className="py-2 pr-3 font-medium text-right">% du départ</th>
+                    <th className="py-2 pr-3 font-medium text-right">Free</th>
+                    <th className="py-2 pr-3 font-medium text-right">Pro</th>
+                    <th className="py-2 font-medium text-right">Max</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {report.funnel.map((f, i) => (
+                    <tr key={f.stage} className="border-b border-gray-50 dark:border-white/5">
+                      <td className="py-2 pr-3 text-gray-800 dark:text-gray-100">{STAGE_LABELS[f.stage]}</td>
+                      <td className="py-2 pr-3">
+                        <div className="h-2.5 rounded-full bg-gray-100 dark:bg-white/5 overflow-hidden" aria-hidden>
+                          <div className="h-full bg-orange-500 rounded-full" style={{ width: `${report.funnel[0].count ? Math.min(100, (f.count / report.funnel[0].count) * 100) : 0}%` }} />
+                        </div>
+                      </td>
+                      <td className="py-2 pr-3 text-right tabular-nums font-medium">{fmtInt(f.count)}</td>
+                      <td className="py-2 pr-3 text-right tabular-nums" title={rateTitle(f.fromPrevious)}>{i === 0 ? "—" : fmtRate(f.fromPrevious)}</td>
+                      <td className="py-2 pr-3 text-right tabular-nums" title={rateTitle(f.fromTop)}>{i === 0 ? "—" : fmtRate(f.fromTop)}</td>
+                      <td className="py-2 pr-3 text-right tabular-nums">{i === 0 ? "—" : fmtInt(f.byPlan.free)}</td>
+                      <td className="py-2 pr-3 text-right tabular-nums">{i === 0 ? "—" : fmtInt(f.byPlan.pro)}</td>
+                      <td className="py-2 text-right tabular-nums">{i === 0 ? "—" : fmtInt(f.byPlan.max)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Section>
 
-      <ActivityFeed report={report} rangeQuery={rangeQuery} />
+        {/* Plans */}
+        <Section title="Plans : Free, Pro, Max" subtitle="Vues et clics = intérêt. Inscriptions / paiements = cohorte rattachée au plan visé ou acheté. Seul un abonnement confirmé par Stripe compte comme conversion payante.">
+          <div className="grid [&>*]:min-w-0 lg:grid-cols-2 gap-6">
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs min-w-[460px]">
+                <thead>
+                  <tr className="text-left text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-white/10">
+                    <th className="py-2 pr-3 font-medium">Plan</th>
+                    <th className="py-2 pr-3 font-medium text-right">Vues</th>
+                    <th className="py-2 pr-3 font-medium text-right">Clics</th>
+                    <th className="py-2 pr-3 font-medium text-right">Inscrits</th>
+                    <th className="py-2 pr-3 font-medium text-right">Paiements démarrés</th>
+                    <th className="py-2 pr-3 font-medium text-right">Payants</th>
+                    <th className="py-2 font-medium text-right">Clic → payant</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {report.plans.map((p) => (
+                    <tr key={p.plan} className="border-b border-gray-50 dark:border-white/5">
+                      <td className="py-2 pr-3"><Pill tone={p.plan === "max" ? "amber" : p.plan === "pro" ? "orange" : "gray"}>{p.plan.toUpperCase()}</Pill></td>
+                      <td className="py-2 pr-3 text-right tabular-nums">{fmtInt(p.views)}</td>
+                      <td className="py-2 pr-3 text-right tabular-nums">{fmtInt(p.clicks)}</td>
+                      <td className="py-2 pr-3 text-right tabular-nums">{fmtInt(p.signups)}</td>
+                      <td className="py-2 pr-3 text-right tabular-nums">{p.plan === "free" ? "—" : fmtInt(p.checkoutStarts)}</td>
+                      <td className="py-2 pr-3 text-right tabular-nums">{p.plan === "free" ? "—" : fmtInt(p.paid)}</td>
+                      <td className="py-2 text-right tabular-nums" title={rateTitle(p.clickToPaid)}>{p.plan === "free" ? "—" : fmtRate(p.clickToPaid)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <LineChart
+              title="Clics par plan et par jour"
+              labels={labels}
+              series={[
+                { name: "Free", color: "stroke-gray-400", values: report.series.map((d) => d.planClicks.free) },
+                { name: "Pro", color: "stroke-orange-500", values: report.series.map((d) => d.planClicks.pro) },
+                { name: "Max", color: "stroke-amber-500", values: report.series.map((d) => d.planClicks.max) },
+              ]}
+              emptyLabel="Aucun clic de plan sur la période"
+            />
+          </div>
+        </Section>
 
-      <Section
-        title="Liens balisés"
-        subtitle="Les assistants IA, certaines apps et navigateurs n'envoient pas de referrer : sans balise, la visite tombe en « direct ». Un lien balisé impose la source (priorité maximale) — c'est la seule façon fiable de mesurer ChatGPT, Instagram, une newsletter…"
-      >
-        <LinkBuilder />
-      </Section>
+        </div>
+      )}
+      {tab === "sources" && (
+        <div className="space-y-6">
+        {/* Acquisition KPIs */}
+        <div>
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Acquisition & engagement</h2>
+          <div className="grid [&>*]:min-w-0 grid-cols-2 md:grid-cols-4 gap-3">
+            <Kpi label="Sessions" value={fmtInt(k.sessions)} hint="Nouvelles sessions (inactivité 30 min)" />
+            <Kpi label="Nouveaux visiteurs" value={fmtInt(k.newVisitors)} hint="Première visite dans la période" />
+            <Kpi label="Visiteurs (par jour)" value={fmtInt(k.visitorDays)} hint="Σ des visiteurs distincts de chaque jour" title="Un visiteur vu 3 jours différents compte 3 : ce n'est pas un nombre de personnes uniques sur la période." />
+            <Kpi label="Retours (par jour)" value={fmtInt(k.returningVisitorDays)} hint="Visiteurs déjà connus" />
+            <Kpi label="Pages vues" value={fmtInt(k.pageViews)} />
+            <Kpi label="Pages / session" value={k.pagesPerSession === null ? "—" : k.pagesPerSession.toFixed(2).replace(".", ",")} />
+            <RateKpi label="Sessions engagées" r={k.engagementRate} hint="≥ 2 pages vues ou 1 interaction (clic CTA/plan, FAQ, inscription)" />
+            <Kpi label="Vues page tarifs" value={fmtInt(k.pricingPageViews)} />
+          </div>
+        </div>
 
-      <Section title="Exports CSV" subtitle="Rapports agrégés uniquement (aucun identifiant de visiteur ou de compte), avec la période sélectionnée. Chaque export est journalisé.">
-        <ExportButtons rangeQuery={rangeQuery} />
-      </Section>
+        {/* Sources */}
+        <div className="grid [&>*]:min-w-0 lg:grid-cols-3 gap-6">
+          <Section title="Répartition des sources" subtitle="Part des sessions par source / canal (source de la session).">
+            <BarList
+              rows={report.sources.slice(0, 10).map((s) => ({ label: s.label, value: s.sessions, hint: `${fmtInt(s.newVisitors)} nouveaux visiteurs` }))}
+              emptyLabel="Aucune session attribuée sur la période"
+            />
+          </Section>
+          <div className="lg:col-span-2">
+            <Section
+              title="Qualité des sources"
+              subtitle="Inscriptions et paiements = visiteurs arrivés dans la période via cette source (première touche). « direct / none » regroupe aussi les liens sans referrer (apps, assistants IA…) : ce n'est pas une preuve d'absence d'origine."
+              right={
+                <label className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2">
+                  Trier par
+                  <select className={selectCls} value={sortKey} onChange={(e) => setSortKey(e.target.value as SortKey)}>
+                    <option value="sessions">Sessions</option>
+                    <option value="newVisitors">Nouveaux visiteurs</option>
+                    <option value="signups">Inscriptions</option>
+                    <option value="visitorToSignup">Taux d&apos;inscription</option>
+                    <option value="visitorToPaid">Taux de paiement</option>
+                    <option value="revenue" disabled={!anyRevenueAttributed}>Revenu {anyRevenueAttributed ? "" : "(aucun revenu attribué)"}</option>
+                  </select>
+                </label>
+              }
+            >
+              <SourceTable rows={sortedSources} showRevenue={anyRevenueAttributed} />
+            </Section>
+          </div>
+        </div>
 
-      <Section title="Définitions & limites">
-        <ul className="text-xs text-gray-600 dark:text-gray-300 space-y-1.5 list-disc pl-4">
-          <li><strong>Source d&apos;une session</strong> : UTM → identifiant publicitaire (gclid…) → referrer reconnu → autre site → direct → inconnu. Les domaines sont comparés exactement (ou sous-domaine), jamais par sous-chaîne.</li>
-          <li><strong>Première touche</strong> : source de la toute première session du visiteur, jamais écrasée. Les paiements et inscriptions lui sont rattachés.</li>
-          <li>Le suivi n&apos;existe que pour les visiteurs ayant accepté la catégorie « analytics » du bandeau cookies (et sans signal GPC) : les chiffres sont des minimums.</li>
-          <li>Les liens ouverts depuis un assistant IA n&apos;envoient souvent pas de referrer : ils tombent en « direct ». Pour mesurer ChatGPT & co. fiablement, utilisez des liens balisés (<code>?utm_source=chatgpt.com</code>).</li>
-          {report.unavailable.map((u) => (
-            <li key={u}><strong>Non disponible</strong> : {u}.</li>
-          ))}
-        </ul>
-      </Section>
+        <Section title="Campagnes (UTM)" subtitle="Seules les campagnes explicitement balisées (utm_campaign valide) apparaissent. Valeurs normalisées en minuscules, 40 caractères max.">
+          <SourceTable rows={report.campaigns} showRevenue={report.campaigns.some((c) => revenueTotal(c.revenue) > 0)} campaign emptyLabel="Aucune campagne UTM sur la période" />
+        </Section>
+
+        <div className="grid [&>*]:min-w-0 md:grid-cols-3 gap-6">
+          <Section title="Pages d'entrée"><BarList rows={report.landing.slice(0, 8).map((r) => ({ label: r.key, value: r.sessions }))} emptyLabel="Aucune donnée" /></Section>
+          <Section title="Domaines référents"><BarList rows={report.referrers.slice(0, 8).map((r) => ({ label: r.key, value: r.sessions }))} emptyLabel="Aucun referrer externe" /></Section>
+          <Section title="Pays" subtitle="Niveau pays uniquement, via l'en-tête de l'hébergeur (aucune IP stockée)."><BarList rows={report.countries.slice(0, 8).map((r) => ({ label: r.key, value: r.sessions }))} emptyLabel="Pays indisponible" /></Section>
+        </div>
+
+        </div>
+      )}
+      {tab === "activity" && (
+        <div className="space-y-6">
+        <ActivityFeed report={report} rangeQuery={rangeQuery} />
+
+        </div>
+      )}
+      {tab === "tools" && (
+        <div className="space-y-6">
+        <Section
+          title="Liens balisés"
+          subtitle="Les assistants IA, certaines apps et navigateurs n'envoient pas de referrer : sans balise, la visite tombe en « direct ». Un lien balisé impose la source (priorité maximale) — c'est la seule façon fiable de mesurer ChatGPT, Instagram, une newsletter…"
+        >
+          <LinkBuilder />
+        </Section>
+
+        <Section title="Exports CSV" subtitle="Rapports agrégés uniquement (aucun identifiant de visiteur ou de compte), avec la période sélectionnée. Chaque export est journalisé.">
+          <ExportButtons rangeQuery={rangeQuery} />
+        </Section>
+
+        <Section title="Définitions & limites">
+          <ul className="text-xs text-gray-600 dark:text-gray-300 space-y-1.5 list-disc pl-4">
+            <li><strong>Source d&apos;une session</strong> : UTM → identifiant publicitaire (gclid…) → referrer reconnu → autre site → direct → inconnu. Les domaines sont comparés exactement (ou sous-domaine), jamais par sous-chaîne.</li>
+            <li><strong>Première touche</strong> : source de la toute première session du visiteur, jamais écrasée. Les paiements et inscriptions lui sont rattachés.</li>
+            <li>Le suivi n&apos;existe que pour les visiteurs ayant accepté la catégorie « analytics » du bandeau cookies (et sans signal GPC) : les chiffres sont des minimums.</li>
+            <li>Les liens ouverts depuis un assistant IA n&apos;envoient souvent pas de referrer : ils tombent en « direct ». Pour mesurer ChatGPT & co. fiablement, utilisez des liens balisés (<code>?utm_source=chatgpt.com</code>).</li>
+            {report.unavailable.map((u) => (
+              <li key={u}><strong>Non disponible</strong> : {u}.</li>
+            ))}
+          </ul>
+        </Section>
+        </div>
+      )}
     </>
   );
 }

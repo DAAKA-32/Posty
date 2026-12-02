@@ -2039,6 +2039,15 @@ export const nl = {
     recapFieldAudience: "Doelgroep",
     recapFieldTone: "Toon",
     recapFieldFrequency: "Frequentie",
+    greeting: "Welkom, {name}",
+    timeEstimate: "Ongeveer 2 minuten · {n} vragen",
+    previewTitle: "Je Posty-profiel",
+    previewEmpty: "Nog in te vullen",
+    pressEnter: "Druk op Enter",
+    selectedCount: "{n} geselecteerd",
+    recapStepSaved: "Profiel opgeslagen",
+    recapStepAi: "AI afgestemd op je antwoorden",
+    recapStepSpace: "Werkruimte klaar",
 
     // Onboarding options (translated)
     otherOption: "Anders",

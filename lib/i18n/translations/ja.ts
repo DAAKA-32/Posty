@@ -2039,6 +2039,15 @@ export const ja = {
     recapFieldAudience: "ターゲット",
     recapFieldTone: "トーン",
     recapFieldFrequency: "頻度",
+    greeting: "ようこそ、{name}さん",
+    timeEstimate: "約2分 · {n}問",
+    previewTitle: "あなたのPostyプロフィール",
+    previewEmpty: "未入力",
+    pressEnter: "Enterキーを押す",
+    selectedCount: "{n}件選択中",
+    recapStepSaved: "プロフィールを保存しました",
+    recapStepAi: "回答に合わせてAIを最適化",
+    recapStepSpace: "ワークスペースの準備完了",
 
     // Onboarding options (translated)
     otherOption: "その他",

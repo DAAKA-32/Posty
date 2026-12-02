@@ -1893,6 +1893,15 @@ export const en = {
     recapFieldAudience: "Audience",
     recapFieldTone: "Tone",
     recapFieldFrequency: "Frequency",
+    greeting: "Welcome, {name}",
+    timeEstimate: "About 2 minutes · {n} questions",
+    previewTitle: "Your Posty profile",
+    previewEmpty: "To complete",
+    pressEnter: "Press Enter",
+    selectedCount: "{n} selected",
+    recapStepSaved: "Profile saved",
+    recapStepAi: "AI tuned to your answers",
+    recapStepSpace: "Workspace ready",
 
     // Onboarding options (translated)
     otherOption: "Other",

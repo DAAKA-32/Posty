@@ -2039,6 +2039,15 @@ export const ko = {
     recapFieldAudience: "타겟",
     recapFieldTone: "톤",
     recapFieldFrequency: "빈도",
+    greeting: "환영합니다, {name}님",
+    timeEstimate: "약 2분 · 질문 {n}개",
+    previewTitle: "나의 Posty 프로필",
+    previewEmpty: "입력 필요",
+    pressEnter: "Enter 키를 누르세요",
+    selectedCount: "{n}개 선택됨",
+    recapStepSaved: "프로필 저장됨",
+    recapStepAi: "답변에 맞춰 AI 최적화",
+    recapStepSpace: "작업 공간 준비 완료",
 
     // Onboarding options (translated)
     otherOption: "기타",

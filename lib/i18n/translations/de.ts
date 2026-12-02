@@ -2039,6 +2039,15 @@ export const de = {
     recapFieldAudience: "Zielgruppe",
     recapFieldTone: "Ton",
     recapFieldFrequency: "Häufigkeit",
+    greeting: "Willkommen, {name}",
+    timeEstimate: "Etwa 2 Minuten · {n} Fragen",
+    previewTitle: "Dein Posty-Profil",
+    previewEmpty: "Noch offen",
+    pressEnter: "Drücke Enter",
+    selectedCount: "{n} ausgewählt",
+    recapStepSaved: "Profil gespeichert",
+    recapStepAi: "KI auf deine Antworten abgestimmt",
+    recapStepSpace: "Arbeitsbereich bereit",
 
     // Onboarding options (translated)
     otherOption: "Andere",

@@ -2039,6 +2039,15 @@ export const zh = {
     recapFieldAudience: "受众",
     recapFieldTone: "语气",
     recapFieldFrequency: "频率",
+    greeting: "欢迎，{name}",
+    timeEstimate: "约 2 分钟 · {n} 个问题",
+    previewTitle: "你的 Posty 资料",
+    previewEmpty: "待填写",
+    pressEnter: "按 Enter 键",
+    selectedCount: "已选 {n} 项",
+    recapStepSaved: "资料已保存",
+    recapStepAi: "AI 已根据你的回答定制",
+    recapStepSpace: "工作区已就绪",
 
     // Onboarding options (translated)
     otherOption: "其他",

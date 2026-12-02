@@ -5,6 +5,7 @@ import { AdaptationPlatform, PlatformAdaptation } from "@/types";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { getAuthHeaders } from "@/lib/api/client";
+import { isPlatformVisible } from "@/lib/config/hidden-platforms";
 
 interface PlatformAdapterProps {
   postContent: string;
@@ -12,12 +13,14 @@ interface PlatformAdapterProps {
   className?: string;
 }
 
-const PLATFORMS: { id: AdaptationPlatform; icon: string; label: string }[] = [
+const ALL_ADAPTER_PLATFORMS: { id: AdaptationPlatform; icon: string; label: string }[] = [
   { id: "threads", icon: "🧵", label: "Threads" },
   { id: "facebook", icon: "📘", label: "Facebook" },
   { id: "bluesky", icon: "🦋", label: "Bluesky" },
   { id: "mastodon", icon: "🐘", label: "Mastodon" },
 ];
+
+const PLATFORMS = ALL_ADAPTER_PLATFORMS.filter((p) => isPlatformVisible(p.id));
 
 /**
  * PlatformAdapter Component

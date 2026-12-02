@@ -92,7 +92,7 @@ export default function SchedulePaywallModal({
           </div>
           <div>
             <p className="text-sm font-medium text-gray-900 dark:text-white">Multi-plateformes</p>
-            <p className="text-xs text-gray-500 dark:text-text-muted">LinkedIn, Facebook, Threads, Reddit</p>
+            <p className="text-xs text-gray-500 dark:text-text-muted">LinkedIn</p>
           </div>
         </div>
       </div>

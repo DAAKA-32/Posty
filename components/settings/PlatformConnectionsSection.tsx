@@ -26,6 +26,7 @@ import { isTokenExpired } from "@/lib/platforms/linkedin";
 import { PLATFORM_INFO, Platform, PlanType, getMaxPlatformConnections } from "@/lib/config/plans";
 import { canUsePlatform, canConnectPlatform, getAllPlatformsAccessStatus } from "@/lib/config/permissions";
 import Link from "next/link";
+import { isPlatformVisible } from "@/lib/config/hidden-platforms";
 
 // Platform icon colors for Tailwind classes
 const platformColors: Record<Platform, { text: string; bg: string }> = {
@@ -918,7 +919,9 @@ export default function PlatformConnectionsSection() {
               place (contexts, /api/auth/zernio/*, publish routes, scheduler
               cases) and can be re-enabled by appending them here. Keep an eye
               on Zernio's free tier (2 accounts/profile) as more get enabled. */}
-          {(["linkedin", "threads", "facebook", "bluesky", "mastodon", "discord", "reddit", "threadsz"] as Platform[]).map(renderPlatformCard)}
+          {(["linkedin", "threads", "facebook", "bluesky", "mastodon", "discord", "reddit", "threadsz"] as Platform[])
+            .filter(isPlatformVisible)
+            .map(renderPlatformCard)}
         </div>
 
         {/* Security Notice */}

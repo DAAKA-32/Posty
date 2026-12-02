@@ -11,6 +11,7 @@ import { useSidebar } from "@/contexts/SidebarContext";
 import { useScheduling } from "@/contexts/SchedulingContext";
 import { useLinkedIn } from "@/contexts/LinkedInContext";
 import { useFacebook } from "@/contexts/FacebookContext";
+import { isPlatformVisible } from "@/lib/config/hidden-platforms";
 import { useThreads } from "@/contexts/ThreadsContext";
 import { useSidebarPostsOptional } from "@/contexts/SidebarPostsContext";
 import SlideMenu from "./SlideMenu";
@@ -352,10 +353,11 @@ export default function MainLayout({
     const now = Date.now();
     const expiring: string[] = [];
 
+    // Facebook / Threads stay hidden from the UI for now (see hidden-platforms.ts)
     const connections = [
       { name: "LinkedIn", conn: linkedInConnection },
-      { name: "Facebook", conn: facebookConnection },
-      { name: "Threads", conn: threadsConnection },
+      ...(isPlatformVisible("facebook") ? [{ name: "Facebook", conn: facebookConnection }] : []),
+      ...(isPlatformVisible("threads") ? [{ name: "Threads", conn: threadsConnection }] : []),
     ];
 
     for (const { name, conn } of connections) {

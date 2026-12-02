@@ -11,6 +11,7 @@
 import { Platform } from "@/types";
 import { LinkedInIcon } from "@/components/linkedin/LinkedInConnectButton";
 import { PlanType } from "@/lib/config/plans";
+import { isPlatformVisible } from "@/lib/config/hidden-platforms";
 import {
   ThreadsIcon,
   FacebookIcon,
@@ -29,7 +30,7 @@ export interface PlatformOption {
   minPlan: PlanType;
 }
 
-export const PLATFORMS: PlatformOption[] = [
+const ALL_PLATFORMS: PlatformOption[] = [
   {
     id: "linkedin",
     name: "LinkedIn",
@@ -85,3 +86,6 @@ export const PLATFORMS: PlatformOption[] = [
     minPlan: "pro",
   },
 ];
+
+/** Platforms shown in the UI (hidden ones stay defined above, see hidden-platforms.ts). */
+export const PLATFORMS: PlatformOption[] = ALL_PLATFORMS.filter((p) => isPlatformVisible(p.id));

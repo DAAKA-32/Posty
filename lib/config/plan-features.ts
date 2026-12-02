@@ -160,8 +160,8 @@ export function getUpgradeMessage(
       en: { title: "Improve Post", description: "Upgrade to Pro to improve your existing posts." },
     },
     hasMultiPlatform: {
-      fr: { title: "Multi-plateforme", description: "Passez au plan Max pour adapter vos posts a Threads, Twitter et Facebook." },
-      en: { title: "Multi-platform", description: "Upgrade to Max to adapt your posts to Threads, Twitter and Facebook." },
+      fr: { title: "Multi-plateforme", description: "Passez au plan Max pour adapter vos posts a Bluesky et Mastodon." },
+      en: { title: "Multi-platform", description: "Upgrade to Max to adapt your posts to Bluesky and Mastodon." },
     },
     hasAdaptiveTone: {
       fr: { title: "Ton adaptatif", description: "Passez au plan Pro pour personnaliser le ton de vos posts." },

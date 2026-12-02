@@ -23,6 +23,7 @@ import { isSchedulablePlatform, platformDisplayName } from "@/lib/scheduling/pla
 import { usePlatformSelection } from "@/hooks/gesture/usePlatformSelection";
 import { triggerHaptic } from "@/hooks/ui/useHapticFeedback";
 import { useFacebook } from "@/contexts/FacebookContext";
+import { isPlatformVisible } from "@/lib/config/hidden-platforms";
 import { useThreads } from "@/contexts/ThreadsContext";
 import { useBluesky } from "@/contexts/BlueskyContext";
 import { useMastodon } from "@/contexts/MastodonContext";
@@ -289,7 +290,7 @@ export default function PublishToLinkedInModal({
     ...(blueskyConnected ? ["bluesky" as Platform] : []),
     ...(mastodonConnected ? ["mastodon" as Platform] : []),
     ...(discordConnected ? ["discord" as Platform] : []),
-  ];
+  ].filter(isPlatformVisible);
 
   // Smart platform selection with persistence
   const {
@@ -981,7 +982,7 @@ export default function PublishToLinkedInModal({
     { id: "bluesky" as Platform, name: "Bluesky", limit: blueskyLimit },
     { id: "mastodon" as Platform, name: "Mastodon", limit: mastodonLimit },
     { id: "discord" as Platform, name: "Discord", limit: discordLimit },
-  ].filter((l) => selectedPlatforms.includes(l.id));
+  ].filter((l) => isPlatformVisible(l.id) && selectedPlatforms.includes(l.id));
   const overLimit = activeLimits.find((l) => characterCount > l.limit);
   const isOverLimit = !!overLimit;
   const noPlatformSelected = selectedPlatforms.length === 0;
